@@ -2757,6 +2757,33 @@ h1, h2, h3, h4, span, p, a, button {
     box-sizing: border-box;
 }
 
+.pricing-tiers-grid.pricing-single-tier {
+    grid-template-columns: minmax(0, 520px);
+    max-width: 520px;
+}
+
+.pricing-console-capsule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem auto 0;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.14);
+    color: #f1e8ff;
+    font-weight: 700;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.pricing-console-capsule i {
+    color: var(--moondust-purple);
+}
+
 @media (max-width: 860px) {
     .pricing-tiers-grid {
         grid-template-columns: 1fr;
