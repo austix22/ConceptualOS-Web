@@ -2598,6 +2598,76 @@ i[class*="fa-"] {
     flex-shrink: 0;
 }
 
+/* Hidden Juegos Card & Scrollable SQL Modal */
+.hidden-juegos-card {
+    margin-top: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    opacity: 0.22;
+    transition: opacity 0.25s ease, transform 0.25s var(--spring);
+}
+
+.hidden-juegos-card:hover,
+.hidden-juegos-card:focus-within {
+    opacity: 1;
+}
+
+.sql-modal-shell {
+    width: min(820px, 100%);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sql-modal-scroll-body {
+    padding: 16px 20px;
+    background: var(--surface);
+    border-top: 1.5px solid var(--border-subtle);
+    overflow-y: auto;
+    max-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overscroll-behavior: contain;
+}
+
+.sql-block-card {
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-subtle);
+    background: var(--surface-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.sql-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--surface-inset);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.sql-code-pre {
+    margin: 0;
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    white-space: pre;
+    overflow-x: auto;
+    user-select: text;
+}
+
 /* Toast Notification */
 .os-toast {
     position: fixed;

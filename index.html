@@ -871,6 +871,15 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
+
+                <!-- Tarjeta escondida en Descargas -->
+                <div class="os-panel hidden-juegos-card">
+                    <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted);">Recursos adicionales</span>
+                    <button type="button" class="cos-btn cos-btn-secondary" id="openJuegosModalBtn" style="height:34px;padding:0 14px;font-size:0.78rem;">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Juegos</span>
+                    </button>
+                </div>
             </section>
 
             <!-- ==========================================================
@@ -1167,6 +1176,413 @@
             </div>
             <div id="osDrawerBody" style="display:flex;flex-direction:column;gap:12px;"></div>
         </aside>
+    </div>
+
+    <!-- MODAL SCROLLABLE: JUEGOS (SQL READY TO COPY) -->
+    <div class="ds3-modal-backdrop" id="juegosSqlModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Juegos">
+        <div class="ds3-shell sql-modal-shell">
+            <div class="ds3-header">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="ds3-cartridge-badge" style="background:linear-gradient(135deg,var(--accent),var(--accent-3));">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-family:var(--font-display);font-size:1.06rem;line-height:1.2;">Juegos</h3>
+                        <span style="font-size:0.75rem;color:var(--text-secondary);font-weight:800;">Listo para copiar</span>
+                    </div>
+                </div>
+                <button type="button" class="os-util-btn icon-only" id="juegosSqlCloseTopBtn" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sql-modal-scroll-body">
+                <div class="sql-block-card">
+                    <div class="sql-block-head">
+                        <span>Bloque 1 • Listener</span>
+                        <button type="button" class="sim-mini-btn sql-copy-btn" data-copy-target="sqlBlock1">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                    <pre class="sql-code-pre" id="sqlBlock1">ALTER SYSTEM SET LOCAL_LISTENER = '(ADDRES=(PROTOCOL=TCP)(HOST=localhost)(port=1521))' SCOPE=BOTH;
+ALTER SYSTEM REGISTER;</pre>
+                </div>
+
+                <div class="sql-block-card">
+                    <div class="sql-block-head">
+                        <span>Bloque 2 • Script completo</span>
+                        <button type="button" class="sim-mini-btn sql-copy-btn" data-copy-target="sqlBlock2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                    <pre class="sql-code-pre" id="sqlBlock2">-- Esto lo hacemos con el Usuario: pdb_admin
+-- Con la contraseña: AdminPass123
+
+-- 2. CREACION DE LOS TABLESPACES
+CREATE TABLESPACE TS_EXAMEN_FINAL_DATA
+DATAFILE 'C:\UEMPRESARIAL\EXAMEN_DBA\ADMIN_DB\ts_examen_final_data.dbf'
+SIZE 100M AUTOEXTEND ON
+
+CREATE TABLESPACE TS_EXAMEN_FINAL_INDEX
+DATAFILE 'C:\UEMPRESARIAL\EXAMEN_DBA\ADMIN_DB\ts_examen_final_index.dbf'
+SIZE 100M AUTOEXTEND ON
+
+CREATE TEMPORARY TABLESPACE TS_EXAMEN_FINAL_TEMP
+TEMPFILE 'C:\UEMPRESARIAL\EXAMEN_DBA\ADMIN_DB\ts_examen_final_temp.dbf'
+SIZE 100M AUTOEXTEND ON
+
+CREATE TABLESPACE TS_EXAMEN_FINAL_LOG
+DATAFILE 'C:\UEMPRESARIAL\EXAMEN_DBA\ADMIN_DB\ts_examen_final_log.dbf'
+SIZE 100M AUTOEXTEND ON
+
+-- PARA VERIFICAR TABLESPACES CREADOS
+
+SELECT tablespace_name, status, contents
+from dba_tablespaces
+where tablespace_name like 'TS_EXAMEN_FINAL%'
+
+--------------------------------------------------------------------------------
+
+-- 3. CREACION DEL USUARIO
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_user dba_users.username%TYPE;
+  ex_existe EXCEPTION;
+BEGIN
+  SELECT username INTO v_user
+  FROM dba_users
+  WHERE username = 'PISOMULTITENANTUSER';
+
+  RAISE ex_existe;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    EXECUTE IMMEDIATE 'CREATE USER PisoMultitenantUser IDENTIFIED BY PruebaExamenPass
+      DEFAULT TABLESPACE TS_EXAMEN_FINAL_DATA
+      TEMPORARY TABLESPACE TS_EXAMEN_FINAL_TEMP
+      QUOTA UNLIMITED ON TS_EXAMEN_FINAL_DATA
+      QUOTA UNLIMITED ON TS_EXAMEN_FINAL_INDEX
+      QUOTA UNLIMITED ON TS_EXAMEN_FINAL_LOG';
+
+    EXECUTE IMMEDIATE 'GRANT CONNECT TO PisoMultitenantUser';
+    EXECUTE IMMEDIATE 'GRANT RESOURCE TO PisoMultitenantUser';
+    EXECUTE IMMEDIATE 'GRANT CREATE SESSION TO PisoMultitenantUser';
+    EXECUTE IMMEDIATE 'GRANT UNLIMITED TABLESPACE TO PisoMultitenantUser';
+    EXECUTE IMMEDIATE 'GRANT DBA TO PisoMultitenantUser';
+
+    DBMS_OUTPUT.PUT_LINE('USUARIO CREADO CORRECTAMENTE');
+  WHEN ex_existe THEN
+    DBMS_OUTPUT.PUT_LINE('ESTE USUARIO YA EXISTE');
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ERROR: ' || SQLERRM);
+END;
+/
+
+--------------------------------------------------------------------------------
+
+-- Esto lo hacemos con el Usuario: PISOMULTITENANTUSER
+-- Con la contraseña: PruebaExamenPass
+
+-- 4. SECUENCIAS
+
+CREATE SEQUENCE SEQ_CLIENTES START WITH 1;
+CREATE SEQUENCE SEQ_EMPLEADOS START WITH 1;
+CREATE SEQUENCE SEQ_PRODUCTOS START WITH 1;
+CREATE SEQUENCE SEQ_VENTAS START WITH 1;
+CREATE SEQUENCE SEQ_DETALLE_VENTAS START WITH 1;
+CREATE SEQUENCE SEQ_HISTORIAL START WITH 1;
+
+--------------------------------------------------------------------------------
+
+-- 5. TABLAS
+
+-- TABLA CLIENTES
+CREATE TABLE CLIENTE (
+    id_cliente NUMBER PRIMARY KEY,
+    nombre varchar(50) not null,
+    telefono NUMBER(8)
+) TABLESPACE TS_EXAMEN_FINAL_DATA;
+
+CREATE TABLE EMPLEADO (
+    id_empleado NUMBER PRIMARY KEY,
+    nombre VARCHAR2(50) NOT NULL,
+    puesto VARCHAR2(50) NOT NULL,
+    usuarioBD VARCHAR(50) NOT NULL,
+    claveBD VARCHAR(50) NOT NULL,
+    rolAsignado VARCHAR(50) NOT NULL,
+    perfilAsignado VARCHAR(50) NOT NULL
+) TABLESPACE TS_EXAMEN_FINAL_DATA;
+
+-- TABLA PRODUCTO
+CREATE TABLE PRODUCTO (
+    id_producto NUMBER PRIMARY KEY,
+    nombre_producto varchar2(100) NOT NULL,
+    precio NUMBER(10,2) NOT NULL CHECK (precio &gt; 0),
+    stock NUMBER NOT NULL CHECK(stock &gt; 0)
+) TABLESPACE TS_EXAMEN_FINAL_DATA;
+
+-- TABLA VENTA
+CREATE TABLE VENTA (
+    id_venta NUMBER PRIMARY KEY,
+    id_cliente NUMBER NOT NULL REFERENCES CLIENTE (id_cliente),
+    fecha DATE DEFAULT SYSDATE NOT NULL,
+    total NUMBER (10,2) NOT NULL CHECK (TOTAL &gt; 0)
+) TABLESPACE TS_EXAMEN_FINAL_DATA;
+
+-- TABLA DETALLE DE VENTA
+CREATE TABLE DETALLE_VENTA (
+    id_detalle_venta NUMBER PRIMARY KEY,
+    id_venta NUMBER NOT NULL REFERENCES VENTA (id_venta),
+    id_producto NUMBER NOT NULL REFERENCES PRODUCTO (id_producto),
+    cantidad NUMBER(10,2) NOT NULL CHECK (cantidad &gt; 0),
+    subtotal NUMBER(10,2) NOT NULL CHECK (subtotal &gt; 0)
+) TABLESPACE TS_EXAMEN_FINAL_DATA;
+
+-- HISTORIAL
+CREATE TABLE HISTORIAL (
+    id_historial NUMBER PRIMARY KEY,
+    usuario VARCHAR2(50) NOT NULL,
+    accion VARCHAR2(50) NOT NULL,
+    detalle VARCHAR2(500) NOT NULL
+) TABLESPACE TS_EXAMEN_FINAL_LOG;
+
+--------------------------------------------------------------------------------
+
+-- 4 Inserts
+
+-- Clientes
+INSERT INTO CLIENTE VALUES (SEQ_CLIENTES.NEXTVAL, 'Austin Gonzalez', '11112222');
+INSERT INTO CLIENTE VALUES (SEQ_CLIENTES.NEXTVAL, 'Rodrigo Chavez', '11113333');
+INSERT INTO CLIENTE VALUES (SEQ_CLIENTES.NEXTVAL, 'Carlos Alvarado', '11114444');
+
+-- Productos
+INSERT INTO PRODUCTO VALUES (SEQ_PRODUCTOS.NEXTVAL, 'Atun', '2.50', '10');
+INSERT INTO PRODUCTO VALUES (SEQ_PRODUCTOS.NEXTVAL, 'Fideos', '3.50', '10');
+INSERT INTO PRODUCTO VALUES (SEQ_PRODUCTOS.NEXTVAL, 'Salsa Tomate', '4.50', '10');
+
+-- Ventas
+INSERT INTO VENTA VALUES (SEQ_VENTAS.NEXTVAL, '1', DATE '2026-12-05', '5.00');
+INSERT INTO VENTA VALUES (SEQ_VENTAS.NEXTVAL, '2', DATE '2026-12-05', '7.00');
+INSERT INTO VENTA VALUES (SEQ_VENTAS.NEXTVAL, '3', DATE '2026-12-05', '9.00');
+
+-- Detalle de ventas
+INSERT INTO DETALLE_VENTA VALUES (SEQ_DETALLE_VENTAS.NEXTVAL, 1, 1, 2, 5.50);
+INSERT INTO DETALLE_VENTA VALUES (SEQ_DETALLE_VENTAS.NEXTVAL, 1, 2, 1, 4.00);
+INSERT INTO DETALLE_VENTA VALUES (SEQ_DETALLE_VENTAS.NEXTVAL, 2, 1, 3, 8.25);
+
+--------------------------------------------------------------------------------
+
+-- 5. Trigger
+
+CREATE OR REPLACE TRIGGER TRG_PRODUCTO_HISTORIAL
+FOR INSERT OR UPDATE OR DELETE ON PRODUCTO
+COMPOUND TRIGGER
+  v_accion  VARCHAR2(50);
+  v_detalle VARCHAR2(500);
+
+  AFTER EACH ROW IS
+  BEGIN
+    IF INSERTING THEN
+      v_accion  := 'INSERT';
+      v_detalle := 'ID=' || :NEW.id_producto || ', PROD=' || :NEW.nombre_producto ||
+        ', PRECIO=' || :NEW.precio || ', STOCK=' || :NEW.stock;
+    ELSIF UPDATING THEN
+      v_accion  := 'UPDATE';
+      v_detalle := 'ID=' || :NEW.id_producto || ', PRECIO ' || :OLD.precio || '-&gt;' ||
+        :NEW.precio || ', STOCK ' || :OLD.stock || '-&gt;' || :NEW.stock;
+    ELSIF DELETING THEN
+      v_accion  := 'DELETE';
+      v_detalle := 'ID=' || :OLD.id_producto || ', PROD=' || :OLD.nombre_producto;
+    END IF;
+
+    INSERT INTO HISTORIAL (id_historial, usuario, accion, detalle)
+    VALUES (SEQ_HISTORIAL.NEXTVAL, USER, v_accion, v_detalle);
+  END AFTER EACH ROW;
+END TRG_PRODUCTO_HISTORIAL;
+/
+
+--------------------------------------------------------------------------------
+
+
+-- 6.1. Aqui creo el Perfil de Emplaedo
+CREATE PROFILE PERFIL_EMPLEADO_SUPER LIMIT
+    FAILED_LOGIN_ATTEMPTS 3
+    IDLE_TIME 15;
+
+-- 6.2. Aqui creo el rol
+CREATE ROLE ROL_CAJERO_SUPER;
+
+-- 6.3. y aqui asigno permisos al rol
+GRANT SELECT ON PisoMultitenantUser.PRODUCTO TO ROL_CAJERO_SUPER;
+GRANT SELECT ON PisoMultitenantUser.CLIENTE TO ROL_CAJERO_SUPER;
+GRANT SELECT, INSERT ON PisoMultitenantUser.VENTA TO ROL_CAJERO_SUPER;
+GRANT SELECT, INSERT ON PisoMultitenantUser.DETALLE_VENTA TO ROL_CAJERO_SUPER;
+
+-- 6.4. Creacion de los Usuarios
+CREATE USER CAJERO_1 IDENTIFIED BY Clave123
+    DEFAULT TABLESPACE TS_EXAMEN_FINAL_DATA
+    TEMPORARY TABLESPACE TS_EXAMEN_FINAL_TEMP
+    PROFILE PERFIL_EMPLEADO_SUPER;
+
+CREATE USER CAJERO_2 IDENTIFIED BY Clave123
+    DEFAULT TABLESPACE TS_EXAMEN_FINAL_DATA
+    TEMPORARY TABLESPACE TS_EXAMEN_FINAL_TEMP
+    PROFILE PERFIL_EMPLEADO_SUPER;
+
+CREATE USER CAJERO_3 IDENTIFIED BY Clave123
+    DEFAULT TABLESPACE TS_EXAMEN_FINAL_DATA
+    TEMPORARY TABLESPACE TS_EXAMEN_FINAL_TEMP
+    PROFILE PERFIL_EMPLEADO_SUPER;
+
+GRANT CREATE SESSION TO CAJERO_1, CAJERO_2, CAJERO_3;
+GRANT ROL_CAJERO_SUPER TO CAJERO_1, CAJERO_2, CAJERO_3;
+
+-- 6.5. Insert de Empleados
+INSERT INTO EMPLEADO (id_empleado, nombre, puesto, usuarioBD, claveBD, rolAsignado, perfilAsignado)
+VALUES (SEQ_EMPLEADOS.NEXTVAL, 'Carlos Perez', 'Cajero', 'CAJERO_1', 'Clave123', 'ROL_CAJERO_SUPER', 'PERFIL_EMPLEADO_SUPER');
+
+INSERT INTO EMPLEADO (id_empleado, nombre, puesto, usuarioBD, claveBD, rolAsignado, perfilAsignado)
+VALUES (SEQ_EMPLEADOS.NEXTVAL, 'Ana Lopez', 'Cajero', 'CAJERO_2', 'Clave123', 'ROL_CAJERO_SUPER', 'PERFIL_EMPLEADO_SUPER');
+
+INSERT INTO EMPLEADO (id_empleado, nombre, puesto, usuarioBD, claveBD, rolAsignado, perfilAsignado)
+VALUES (SEQ_EMPLEADOS.NEXTVAL, 'Luis Mora', 'Cajero', 'CAJERO_3', 'Clave123', 'ROL_CAJERO_SUPER', 'PERFIL_EMPLEADO_SUPER');
+
+-- 6.5. Por si acaso una verificacion
+SELECT username, profile, account_status
+FROM dba_users
+WHERE username LIKE 'CAJERO_%';
+
+SELECT grantee, granted_role
+FROM dba_role_privs
+WHERE grantee LIKE 'CAJERO_%';
+
+--------------------------------------------------------------------------------
+
+-- 7. Procedimineto Almacenado
+CREATE OR REPLACE PROCEDURE VENDER_PRODUCTO (
+    p_id_producto IN PRODUCTO.id_producto%TYPE,
+    p_cantidad    IN NUMBER,
+    p_id_cliente  IN CLIENTE.id_cliente%TYPE,
+    p_mensaje     OUT VARCHAR2
+) IS
+    v_precio   PRODUCTO.precio%TYPE;
+    v_stock    PRODUCTO.stock%TYPE;
+    v_nombre   PRODUCTO.nombre_producto%TYPE;
+    v_cliente  CLIENTE.id_cliente%TYPE;
+    v_total    VENTA.total%TYPE;
+    v_id_venta VENTA.id_venta%TYPE;
+BEGIN
+    IF p_cantidad IS NULL OR p_cantidad &lt;= 0 THEN
+        p_mensaje := 'ERROR: La cantidad debe ser mayor a 0.';
+        DBMS_OUTPUT.PUT_LINE(p_mensaje);
+        RETURN;
+    END IF;
+
+-- Verificar que el cliente exista
+    SELECT id_cliente
+      INTO v_cliente
+      FROM CLIENTE
+     WHERE id_cliente = p_id_cliente;
+
+-- Verificar existencia del producto y disponibilidad de stock
+    SELECT nombre_producto, precio, stock
+      INTO v_nombre, v_precio, v_stock
+      FROM PRODUCTO
+     WHERE id_producto = p_id_producto;
+
+    IF v_stock &lt; p_cantidad THEN
+        p_mensaje := 'ERROR: Stock insuficiente para ' || v_nombre || '. Disponible: ' || v_stock || ', solicitado: ' || p_cantidad;
+        DBMS_OUTPUT.PUT_LINE(p_mensaje);
+        RETURN;
+    END IF;
+
+    v_total    := ROUND(v_precio * p_cantidad, 2);
+    v_id_venta := SEQ_VENTAS.NEXTVAL;
+
+-- Insertar en VENTA
+    INSERT INTO VENTA (id_venta, id_cliente, fecha, total)
+    VALUES (v_id_venta, p_id_cliente, SYSDATE, v_total);
+
+-- Insertar en DETALLE_VENTA
+    INSERT INTO DETALLE_VENTA (id_detalle_venta, id_venta, id_producto, cantidad, subtotal)
+    VALUES (SEQ_DETALLE_VENTAS.NEXTVAL, v_id_venta, p_id_producto, p_cantidad, v_total);
+
+-- Descontar inventario en PRODUCTO
+    UPDATE PRODUCTO
+       SET stock = stock - p_cantidad
+     WHERE id_producto = p_id_producto;
+
+    COMMIT;
+
+    p_mensaje := 'EXITO: Venta ' || v_id_venta || ' registrada (' || p_cantidad || ' x ' || v_nombre || '). Total: ' || TO_CHAR(v_total, '9999990.00');
+    DBMS_OUTPUT.PUT_LINE(p_mensaje);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        ROLLBACK;
+        p_mensaje := 'ERROR: Cliente o producto no encontrado.';
+        DBMS_OUTPUT.PUT_LINE(p_mensaje);
+    WHEN OTHERS THEN
+        ROLLBACK;
+        p_mensaje := 'ERROR inesperado: ' || SQLERRM;
+        DBMS_OUTPUT.PUT_LINE(p_mensaje);
+END VENDER_PRODUCTO;
+/
+
+--------------------------------------------------------------------------------
+
+-- 8.1. vista materializada
+CREATE MATERIALIZED VIEW MV_VENTAS_MENSUALES
+TABLESPACE TS_EXAMEN_FINAL_DATA
+BUILD IMMEDIATE
+REFRESH COMPLETE ON DEMAND
+AS
+SELECT
+    TO_CHAR(fecha, 'YYYY-MM') AS mes,
+    COUNT(id_venta) AS total_ventas,
+    SUM(total) AS monto_total
+FROM VENTA
+GROUP BY TO_CHAR(fecha, 'YYYY-MM');
+
+-- 8.2. vista normal
+CREATE OR REPLACE VIEW VW_HISTORIAL_COMPRAS AS
+SELECT
+    c.id_cliente,
+    c.nombre AS cliente,
+    v.id_venta,
+    v.fecha,
+    p.nombre_producto,
+    dv.cantidad,
+    dv.subtotal,
+    v.total AS total_venta
+FROM CLIENTE c
+JOIN VENTA v ON c.id_cliente = v.id_cliente
+JOIN DETALLE_VENTA dv ON v.id_venta = dv.id_venta
+JOIN PRODUCTO p ON dv.id_producto = p.id_producto;
+
+
+-- Ver vista materializada
+SELECT * FROM MV_VENTAS_MENSUALES ORDER BY mes;
+
+-- Ver vista normal
+SELECT * FROM VW_HISTORIAL_COMPRAS ORDER BY id_venta DESC, id_cliente;</pre>
+                </div>
+            </div>
+
+            <div class="ds3-footer">
+                <button type="button" class="ds3-footer-btn close-btn" id="juegosSqlCloseBtn">
+                    <span class="nintendo-badge-key">B</span>
+                    <span>Cerrar</span>
+                </button>
+                <button type="button" class="ds3-footer-btn launch-btn" id="juegosSqlCopyAllBtn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar todo</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Preloaded Native Console SFX -->

@@ -1495,6 +1495,7 @@
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
         if (e.key === 'Escape' || e.key.toLowerCase() === 'b') {
+            if (juegosModalBackdrop?.classList.contains('open')) { e.preventDefault(); closeJuegosModal(); return; }
             if (drawerBackdrop?.classList.contains('open')) { e.preventDefault(); closeDrawer(); return; }
             if (ds3Backdrop?.classList.contains('open')) { e.preventDefault(); closeDs3Modal(); return; }
         }
@@ -1521,7 +1522,50 @@
     });
 
     /* ----------------------------------------------------------------------
-       17. Boot Hydration
+       17. Hidden Juegos SQL Modal (Open, Scroll, Copy)
+       ---------------------------------------------------------------------- */
+    const juegosModalBackdrop = document.getElementById('juegosSqlModalBackdrop');
+    const openJuegosModal = () => {
+        if (!juegosModalBackdrop) return;
+        juegosModalBackdrop.classList.add('open');
+        juegosModalBackdrop.setAttribute('aria-hidden', 'false');
+        playSfx('open', 0.65);
+    };
+    const closeJuegosModal = () => {
+        if (!juegosModalBackdrop || !juegosModalBackdrop.classList.contains('open')) return;
+        juegosModalBackdrop.classList.remove('open');
+        juegosModalBackdrop.setAttribute('aria-hidden', 'true');
+        playSfx('click2', 0.65);
+    };
+    const copyTextToClipboard = (text, label) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                playSfx('click1');
+                showToast(label || 'Texto copiado');
+            }).catch(() => {});
+        }
+    };
+
+    document.getElementById('openJuegosModalBtn')?.addEventListener('click', openJuegosModal);
+    document.getElementById('juegosSqlCloseBtn')?.addEventListener('click', closeJuegosModal);
+    document.getElementById('juegosSqlCloseTopBtn')?.addEventListener('click', closeJuegosModal);
+    juegosModalBackdrop?.addEventListener('click', (e) => {
+        if (e.target === juegosModalBackdrop) closeJuegosModal();
+    });
+    document.querySelectorAll('.sql-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetEl = document.getElementById(btn.getAttribute('data-copy-target'));
+            if (targetEl) copyTextToClipboard(targetEl.textContent, 'Bloque copiado');
+        });
+    });
+    document.getElementById('juegosSqlCopyAllBtn')?.addEventListener('click', () => {
+        const b1 = document.getElementById('sqlBlock1')?.textContent || '';
+        const b2 = document.getElementById('sqlBlock2')?.textContent || '';
+        copyTextToClipboard(`${b1}\n\n${b2}`, 'Todo el script copiado');
+    });
+
+    /* ----------------------------------------------------------------------
+       18. Boot Hydration
        ---------------------------------------------------------------------- */
     updateDockSvgStrokes();
     focusSimGame(0, true);
