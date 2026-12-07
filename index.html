@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Nintendo Console OS Stylesheet -->
-    <link rel="stylesheet" href="cos-nintendo.css?v=4.0.0">
+    <link rel="stylesheet" href="cos-nintendo.css?v=4.2.0">
 </head>
 
 <body>
@@ -46,8 +46,9 @@
         </defs>
     </svg>
 
-    <!-- Dynamic Ambient Backdrop (Switch Clean / Cocoon 3DS / Glass Orbs) -->
+    <!-- Animated Interactive Dot Grid + Layered Lighting Backdrop -->
     <div class="os-backdrop" aria-hidden="true">
+        <canvas class="os-dot-grid-canvas" id="osDotGridCanvas"></canvas>
         <div class="os-backdrop-pattern"></div>
         <div class="os-orb os-orb-1"></div>
         <div class="os-orb os-orb-2"></div>
@@ -58,6 +59,18 @@
     <div class="os-toast" id="osToast" role="status" aria-live="polite">
         <i class="fa-solid fa-sparkles"></i>
         <span id="osToastText">COS OS listo</span>
+    </div>
+
+    <!-- Floating RetroAchievements Unlock Notification Banner -->
+    <div class="ra-unlock-toast" id="raUnlockToast" role="status" aria-live="polite">
+        <div class="ra-badge-icon" style="width:42px;height:42px;background:linear-gradient(135deg,#F59E0B,#FBBF24);">
+            <i class="fa-solid fa-trophy" id="raToastIcon"></i>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:0.66rem;font-weight:900;letter-spacing:0.08em;color:#F59E0B;" data-i18n="ra_unlocked_label">LOGRO DESBLOQUEADO</span>
+            <strong id="raToastTitle" style="font-size:0.88rem;line-height:1.2;">Primer campeón</strong>
+            <span id="raToastPts" style="font-size:0.72rem;font-weight:800;color:var(--text-secondary);">+5 PTS • RetroAchievements</span>
+        </div>
     </div>
 
     <!-- Main Interactive Console OS Shell -->
@@ -78,27 +91,26 @@
                 </span>
             </div>
 
-            <!-- Live OS Customization Controls (Interactive Nintendo Switch / 3DS Engine) -->
+            <!-- Live OS Customization Controls -->
             <div class="topbar-cluster os-live-controls">
-                <!-- Shell Style: Switch vs Cocoon 3DS -->
                 <div class="os-seg-toggle" role="group" aria-label="Estilo visual">
                     <button type="button" class="os-seg-btn active" data-shell-set="switch">
-                        <i class="fa-solid fa-gamepad"></i> Switch
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Switch</span>
                     </button>
                     <button type="button" class="os-seg-btn" data-shell-set="cocoon">
-                        <i class="fa-solid fa-layer-group"></i> 3DS
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>3DS</span>
                     </button>
                 </div>
 
-                <!-- Surface Material: Opaque vs Glass -->
                 <div class="os-seg-toggle" role="group" aria-label="Acabado de superficie">
                     <button type="button" class="os-seg-btn active" data-surface-set="opaque" data-i18n="ctrl_opaque">Opaco</button>
                     <button type="button" class="os-seg-btn" data-surface-set="glass">Glass</button>
                 </div>
 
-                <!-- Accent Color Picker -->
                 <div class="accent-picker" role="group" aria-label="Color de acento">
-                    <button type="button" class="accent-swatch active" data-accent-set="cyan" style="background:#00A8D6;--swatch-color:#00A8D6;" title="Horizon Cyan" aria-label="Cian"></button>
+                    <button type="button" class="accent-swatch active" data-accent-set="cyan" style="background:#00A4D4;--swatch-color:#00A4D4;" title="Horizon Cyan" aria-label="Cian"></button>
                     <button type="button" class="accent-swatch" data-accent-set="coral" style="background:#F43F5E;--swatch-color:#F43F5E;" title="Coral Red" aria-label="Coral"></button>
                     <button type="button" class="accent-swatch" data-accent-set="mint" style="background:#10B981;--swatch-color:#10B981;" title="Cocoon Mint" aria-label="Menta"></button>
                     <button type="button" class="accent-swatch" data-accent-set="amber" style="background:#F59E0B;--swatch-color:#F59E0B;" title="Gold Amber" aria-label="Ámbar"></button>
@@ -109,10 +121,10 @@
 
             <!-- Right System Utilities -->
             <div class="topbar-cluster">
-                <button type="button" class="os-util-btn" id="themeToggleBtn" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema">
+                <button type="button" class="os-util-btn icon-only" id="themeToggleBtn" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema">
                     <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
                 </button>
-                <button type="button" class="os-util-btn active-state" id="sfxToggleBtn" title="Sonidos táctiles de interfaz" aria-label="Sonidos de interfaz">
+                <button type="button" class="os-util-btn icon-only active-state" id="sfxToggleBtn" title="Sonidos táctiles de interfaz" aria-label="Sonidos de interfaz">
                     <i class="fa-solid fa-volume-high" id="sfxToggleIcon"></i>
                 </button>
                 <button type="button" class="os-util-btn" id="langToggleBtn" title="Cambiar idioma / Change language">
@@ -120,11 +132,11 @@
                     <span id="langText">EN</span>
                 </button>
                 <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer"
-                    class="os-util-btn yt-btn" title="YouTube oficial" aria-label="YouTube">
+                    class="os-util-btn icon-only yt-btn" title="YouTube oficial" aria-label="YouTube">
                     <i class="fa-brands fa-youtube"></i>
                 </a>
                 <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer"
-                    class="os-util-btn kofi-btn" title="Apoyar en Ko-fi" aria-label="Ko-fi">
+                    class="os-util-btn icon-only kofi-btn" title="Apoyar en Ko-fi" aria-label="Ko-fi">
                     <i class="fa-solid fa-mug-hot"></i>
                 </a>
                 <div class="os-status-clock" aria-hidden="true">
@@ -167,38 +179,45 @@
                                 <span class="btn-keycap">Y</span>
                                 <span data-i18n="cta_explore">Explorar funciones</span>
                             </button>
-                            <a href="wallpaper.html" class="cos-btn cos-btn-secondary">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                <span data-i18n="nav_wallpaper">Live Wallpaper</span>
-                            </a>
+                            <button type="button" class="cos-btn cos-btn-secondary" data-open-drawer="guide">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span data-i18n="cta_quickstart">Guía rápida</span>
+                            </button>
                         </div>
 
                         <div class="home-metrics-row">
-                            <div class="os-panel metric-chip">
-                                <i class="fa-solid fa-gamepad metric-chip-icon"></i>
-                                <strong data-i18n="m1_title">100% Controles</strong>
+                            <button type="button" class="os-panel metric-chip" data-jump-view="1">
+                                <div class="metric-chip-head">
+                                    <i class="fa-solid fa-gamepad metric-chip-icon"></i>
+                                    <strong data-i18n="m1_title">100% Controles</strong>
+                                </div>
                                 <span data-i18n="m1_sub">Cruceta, sticks y atajos</span>
-                            </div>
-                            <div class="os-panel metric-chip">
-                                <i class="fa-solid fa-trophy metric-chip-icon"></i>
-                                <strong data-i18n="m2_title">RetroAchievements</strong>
+                            </button>
+                            <button type="button" class="os-panel metric-chip" data-jump-view="3">
+                                <div class="metric-chip-head">
+                                    <i class="fa-solid fa-trophy metric-chip-icon"></i>
+                                    <strong data-i18n="m2_title">RetroAchievements</strong>
+                                </div>
                                 <span data-i18n="m2_sub">Motor oficial rcheevos</span>
-                            </div>
-                            <div class="os-panel metric-chip">
-                                <i class="fa-solid fa-shield-halved metric-chip-icon"></i>
-                                <strong data-i18n="m3_title">Sin anuncios</strong>
+                            </button>
+                            <button type="button" class="os-panel metric-chip" data-jump-view="4">
+                                <div class="metric-chip-head">
+                                    <i class="fa-solid fa-shield-halved metric-chip-icon"></i>
+                                    <strong data-i18n="m3_title">Sin anuncios</strong>
+                                </div>
                                 <span data-i18n="m3_sub">Gratis desde el día 1</span>
-                            </div>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Interactive COS OS Mini-Console Preview (No static screenshots!) -->
+                    <!-- Interactive COS OS Mini-Console Preview -->
                     <div class="os-panel console-sim-frame" aria-label="Vista previa interactiva de COS Launcher">
                         <div class="sim-header">
-                            <div class="sim-user-pill">
+                            <button type="button" class="sim-user-pill" data-open-drawer="profile" title="Abrir perfil del jugador">
                                 <span class="sim-avatar"><i class="fa-solid fa-user-astronaut"></i></span>
-                                <span data-i18n="sim_label">Demo Interactiva • COS OS</span>
-                            </div>
+                                <span data-i18n="sim_label">Perfil • COS OS</span>
+                                <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.6;"></i>
+                            </button>
                             <div class="sim-layout-controls">
                                 <button type="button" class="sim-mini-btn active" id="simRowBtn">1×N</button>
                                 <button type="button" class="sim-mini-btn" id="simGridBtn">2×3</button>
@@ -217,7 +236,6 @@
                             </div>
                         </div>
 
-                        <!-- Interactive Game Tiles -->
                         <div class="sim-games-stage" id="simGamesStage">
                             <button type="button" class="sim-game-tile focused is-fav" data-game-idx="0"
                                 data-title="Aetherium: Zero" data-time="24h 15m" data-platform="Handheld OS"
@@ -295,9 +313,10 @@
                                     <span data-i18n="sim_btn_fav">Favorito</span>
                                 </button>
                             </div>
-                            <span style="font-size:0.72rem;font-weight:800;color:var(--text-muted);" data-i18n="sim_tip">
-                                Prueba los estilos arriba ↑
-                            </span>
+                            <button type="button" class="sim-mini-btn" data-open-drawer="devices">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <span data-i18n="sim_devices_btn">Dispositivos</span>
+                            </button>
                         </div>
 
                         <!-- Nintendo 3-Dot Launch Splash -->
@@ -316,11 +335,11 @@
             </section>
 
             <!-- ==========================================================
-                 PANEL 1: FUNCIONES (8 Features + Live Interactive Inspector)
+                 PANEL 1: FUNCIONES (8 Features + Live Interactive Lab)
                  ========================================================== -->
             <section class="os-view" id="view-features" data-view-index="1" aria-label="Funciones">
-                <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-                    <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="view-header-row">
+                    <div class="view-header-left">
                         <span class="view-kicker"><i class="fa-solid fa-cubes"></i> <span data-i18n="nav_features">Funciones</span></span>
                         <h2 class="view-title" data-i18n="features_title">Diseñado para <span class="accent-gradient-text">dispositivos portátiles</span></h2>
                     </div>
@@ -334,7 +353,7 @@
                     <div class="features-deck-grid" id="featuresDeck">
                         <button type="button" class="feature-tile selected" data-feat-idx="0">
                             <span class="feature-tile-icon"><i class="fa-solid fa-gamepad"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f1_title">Navegación con controles</h3>
                                 <p data-i18n="f1_desc">Recorre la interfaz con tus controles y disfruta de una navegación fluida e intuitiva.</p>
                             </div>
@@ -342,7 +361,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="1">
                             <span class="feature-tile-icon"><i class="fa-solid fa-trophy"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f4_title">Sistema de Logros Integrado</h3>
                                 <p data-i18n="f4_desc">Conecta con RetroAchievements para desbloquear logros y seguir tu progreso.</p>
                             </div>
@@ -350,7 +369,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="2">
                             <span class="feature-tile-icon"><i class="fa-solid fa-microchip"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f3_title">COS HUB</h3>
                                 <p data-i18n="f3_desc">Abre una superposición flotante con herramientas y accesos rápidos mientras juegas.</p>
                             </div>
@@ -358,7 +377,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="3">
                             <span class="feature-tile-icon"><i class="fa-solid fa-images"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f2_title">Recursos y copias de seguridad</h3>
                                 <p data-i18n="f2_desc">Descarga recursos gráficos de forma automática o manual, e importa o exporta copias de seguridad.</p>
                             </div>
@@ -366,7 +385,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="4">
                             <span class="feature-tile-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f5_title">Seguimiento de Tiempo de Juego</h3>
                                 <p data-i18n="f5_desc">Consulta cuánto tiempo has dedicado a cada juego.</p>
                             </div>
@@ -374,7 +393,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="5">
                             <span class="feature-tile-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f7_title">Central de descargas</h3>
                                 <p data-i18n="f7_desc">Enlaces de descarga directos y oficiales de los emuladores.</p>
                             </div>
@@ -382,7 +401,7 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="6">
                             <span class="feature-tile-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f8_title">Parcheador de ROMs</h3>
                                 <p data-i18n="f8_desc">Parchea tus juegos en vivo de forma nativa sin necesidad de aplicaciones externas.</p>
                             </div>
@@ -390,14 +409,14 @@
 
                         <button type="button" class="feature-tile" data-feat-idx="7">
                             <span class="feature-tile-icon"><i class="fa-solid fa-clapperboard"></i></span>
-                            <div>
+                            <div class="feature-tile-body">
                                 <h3 data-i18n="f9_title">Videos de inicio</h3>
                                 <p data-i18n="f9_desc">Asigna clips de vídeo de inicio personalizados a cada consola para una entrada más cinematográfica a los juegos.</p>
                             </div>
                         </button>
                     </div>
 
-                    <!-- Live Interactive Feature Inspector -->
+                    <!-- Live Interactive Feature Lab -->
                     <aside class="os-panel feature-inspector" id="featureInspector">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                             <span class="hub-status-pill" id="inspectorBadge">
@@ -408,12 +427,12 @@
                         </div>
 
                         <div class="inspector-demo-canvas" id="inspectorDemoCanvas">
-                            <!-- Dynamically populated interactive micro-demos -->
+                            <!-- Interactive micro-demos rendered dynamically -->
                         </div>
 
-                        <div style="display:flex;flex-direction:column;gap:6px;">
-                            <h3 id="inspectorTitle" style="font-family:var(--font-display);font-size:1.15rem;">Navegación con controles</h3>
-                            <p id="inspectorDesc" style="font-size:0.86rem;line-height:1.58;color:var(--text-secondary);">
+                        <div style="display:flex;flex-direction:column;gap:5px;">
+                            <h3 id="inspectorTitle" style="font-family:var(--font-display);font-size:1.12rem;line-height:1.25;">Navegación con controles</h3>
+                            <p id="inspectorDesc" style="font-size:0.84rem;line-height:1.56;color:var(--text-secondary);">
                                 Recorre la interfaz con tus controles y disfruta de una navegación fluida e intuitiva.
                             </p>
                         </div>
@@ -433,22 +452,26 @@
             </section>
 
             <!-- ==========================================================
-                 PANEL 2: COS HUB OVERLAY (7-Tab Live Interactive Sandbox)
+                 PANEL 2: COS HUB OVERLAY (7-Tab Live Sandbox + Pop-out)
                  ========================================================== -->
             <section class="os-view" id="view-hub" data-view-index="2" aria-label="COS HUB">
                 <div class="split-showcase">
-                    <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;">
                         <span class="view-kicker"><i class="fa-solid fa-microchip"></i> <span data-i18n="hub_subtitle">ACCESOS RÁPIDOS DURANTE LA PARTIDA</span></span>
                         <h2 class="view-title" data-i18n="hub_title"><span class="accent-gradient-text">COS HUB</span> Overlay</h2>
                         <p class="view-lead" data-i18n="hub_desc">
                             COS HUB abre un panel flotante sobre el juego para consultar logros, cambiar ajustes del sistema, revisar el estado del dispositivo y acceder a herramientas rápidas sin salir de la partida.
                         </p>
-                        <ul class="check-pills-list">
+                        <ul class="check-pills-list" style="width:100%;">
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="hub_check1">Acceso rápido en pantalla durante tus partidas.</span></li>
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="hub_check2">Controla volumen, brillo y No molestar.</span></li>
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="hub_check3">Consulta controles, batería y estado del dispositivo.</span></li>
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="hub_check4">Toma notas o consulta guías con el navegador integrado.</span></li>
                         </ul>
+                        <button type="button" class="cos-btn cos-btn-secondary" data-open-drawer="hub-shortcuts" style="margin-top:4px;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span data-i18n="hub_drawer_btn">Ver atajos de mando del Overlay</span>
+                        </button>
                     </div>
 
                     <!-- Interactive 7-Tab COS HUB Console Overlay -->
@@ -476,8 +499,18 @@
                                 <div class="ds3-cartridge-badge" style="width:58px;height:58px;background:linear-gradient(135deg,#0284C7,#2DD4BF);font-size:1.5rem;">
                                     <i class="fa-solid fa-meteor"></i>
                                 </div>
-                                <h3 style="font-family:var(--font-display);font-size:1.3rem;">Aetherium: Zero</h3>
+                                <h3 style="font-family:var(--font-display);font-size:1.25rem;line-height:1.2;">Aetherium: Zero</h3>
                                 <span style="font-size:0.78rem;color:var(--text-secondary);font-weight:700;" data-i18n="hub_p_session">Sesión activa • 01:14:22 • 60 FPS</span>
+                                <div style="display:flex;gap:8px;margin-top:2px;">
+                                    <button type="button" class="sim-prompt-btn" id="hubShotBtn">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span data-i18n="hub_btn_shot">Capturar momento</span>
+                                    </button>
+                                    <button type="button" class="sim-prompt-btn" id="hubQuickAchBtn">
+                                        <i class="fa-solid fa-trophy"></i>
+                                        <span data-i18n="hub_btn_ach">Simular logro</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Tab 1: Logros -->
@@ -508,20 +541,20 @@
                                 <div class="hub-tools-grid">
                                     <div class="hub-tool-card">
                                         <div class="hub-tool-row">
-                                            <span><i class="fa-solid fa-volume-high" style="color:var(--accent);"></i> <span data-i18n="hub_vol">Volumen</span></span>
+                                            <span class="hub-tool-label"><i class="fa-solid fa-volume-high" style="color:var(--accent);"></i> <span data-i18n="hub_vol">Volumen</span></span>
                                             <span id="hubVolVal">75%</span>
                                         </div>
                                         <input type="range" class="hub-range" id="hubVolSlider" min="0" max="100" value="75" aria-label="Volumen">
                                     </div>
                                     <div class="hub-tool-card">
                                         <div class="hub-tool-row">
-                                            <span><i class="fa-solid fa-sun" style="color:var(--accent);"></i> <span data-i18n="hub_bright">Brillo</span></span>
+                                            <span class="hub-tool-label"><i class="fa-solid fa-sun" style="color:var(--accent);"></i> <span data-i18n="hub_bright">Brillo</span></span>
                                             <span id="hubBrightVal">85%</span>
                                         </div>
                                         <input type="range" class="hub-range" id="hubBrightSlider" min="35" max="100" value="85" aria-label="Brillo">
                                     </div>
                                     <button type="button" class="hub-dnd-btn active" id="hubDndBtn">
-                                        <i class="fa-solid fa-moon" style="font-size:1.1rem;"></i>
+                                        <i class="fa-solid fa-moon" style="font-size:1.08rem;"></i>
                                         <div>
                                             <div style="font-weight:800;font-size:0.8rem;" data-i18n="hub_dnd">No molestar</div>
                                             <div style="font-size:0.72rem;opacity:0.85;" id="hubDndState" data-i18n="hub_on">Activado</div>
@@ -529,7 +562,7 @@
                                     </button>
                                     <div class="hub-tool-card">
                                         <div class="hub-tool-row">
-                                            <span><i class="fa-solid fa-note-sticky" style="color:var(--accent);"></i> <span data-i18n="hub_notes">Notas</span></span>
+                                            <span class="hub-tool-label"><i class="fa-solid fa-note-sticky" style="color:var(--accent);"></i> <span data-i18n="hub_notes">Notas</span></span>
                                         </div>
                                         <input type="text" class="hub-note-input" id="hubNoteInput" value="Ataque especial: fase 2" aria-label="Notas del juego">
                                     </div>
@@ -578,39 +611,67 @@
                             <!-- Tab 5: Controles y Batería -->
                             <div class="hub-pane" data-hub-pane="5">
                                 <span class="hub-status-pill"><i class="fa-solid fa-gamepad"></i> <span data-i18n="hub_p_pad">CONTROLES</span></span>
-                                <div class="hub-tool-card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:16px;">
-                                    <div style="display:flex;align-items:center;gap:14px;">
-                                        <div class="eshop-icon" style="width:44px;height:44px;"><i class="fa-solid fa-gamepad"></i></div>
+                                <div class="hub-tool-card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:15px;">
+                                    <div style="display:flex;align-items:center;gap:13px;">
+                                        <div class="eshop-icon"><i class="fa-solid fa-gamepad"></i></div>
                                         <div>
-                                            <strong style="font-size:0.95rem;" data-i18n="hub_pad_name">Control Bluetooth / USB-C</strong>
-                                            <div style="font-size:0.78rem;color:#10B981;font-weight:800;margin-top:2px;">
-                                                <i class="fa-solid fa-battery-three-quarters"></i> <span data-i18n="hub_pad_bat">Batería del control: 85%</span>
+                                            <strong style="font-size:0.92rem;" data-i18n="hub_pad_name">Control Bluetooth / USB-C</strong>
+                                            <div style="display:inline-flex;align-items:center;gap:6px;font-size:0.77rem;color:#10B981;font-weight:800;margin-top:3px;">
+                                                <i class="fa-solid fa-battery-three-quarters"></i>
+                                                <span data-i18n="hub_pad_bat">Batería del control: 85%</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <span class="version-pill">100% Nativo</span>
+                                    <button type="button" class="sim-prompt-btn" id="hubRumbleBtn">
+                                        <i class="fa-solid fa-wave-square"></i>
+                                        <span data-i18n="hub_rumble">Probar</span>
+                                    </button>
                                 </div>
                             </div>
 
-                            <!-- Tab 6: Estado del Dispositivo -->
+                            <!-- Tab 6: Estado del Dispositivo (with SVG Rings) -->
                             <div class="hub-pane" data-hub-pane="6">
                                 <span class="hub-status-pill"><i class="fa-solid fa-microchip"></i> <span data-i18n="hub_p_hw">ESTADO DEL DISPOSITIVO</span></span>
                                 <div class="hw-stats-grid">
                                     <div class="hw-stat-card">
-                                        <span><i class="fa-solid fa-temperature-half"></i> <span data-i18n="hw_bat">Temp. Batería</span></span>
-                                        <strong id="hwBatVal">34°C</strong>
+                                        <div class="hw-stat-meta">
+                                            <span><i class="fa-solid fa-temperature-half"></i> <span data-i18n="hw_bat">Temp. Batería</span></span>
+                                            <strong>34°C</strong>
+                                        </div>
+                                        <svg class="hw-ring" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-inset)" stroke-width="3.6" />
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent-3)" stroke-width="3.6" stroke-dasharray="88" stroke-dashoffset="48" stroke-linecap="round" />
+                                        </svg>
                                     </div>
                                     <div class="hw-stat-card">
-                                        <span><i class="fa-solid fa-microchip"></i> <span data-i18n="hw_cpu">Temp. CPU</span></span>
-                                        <strong id="hwCpuVal">42°C</strong>
+                                        <div class="hw-stat-meta">
+                                            <span><i class="fa-solid fa-microchip"></i> <span data-i18n="hw_cpu">Temp. CPU</span></span>
+                                            <strong>42°C</strong>
+                                        </div>
+                                        <svg class="hw-ring" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-inset)" stroke-width="3.6" />
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent)" stroke-width="3.6" stroke-dasharray="88" stroke-dashoffset="38" stroke-linecap="round" />
+                                        </svg>
                                     </div>
                                     <div class="hw-stat-card">
-                                        <span><i class="fa-solid fa-hard-drive"></i> <span data-i18n="hw_sto">Almacenamiento</span></span>
-                                        <strong>45 GB / 256 GB</strong>
+                                        <div class="hw-stat-meta">
+                                            <span><i class="fa-solid fa-hard-drive"></i> <span data-i18n="hw_sto">Almacenamiento</span></span>
+                                            <strong>45 / 256 GB</strong>
+                                        </div>
+                                        <svg class="hw-ring" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-inset)" stroke-width="3.6" />
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent-2)" stroke-width="3.6" stroke-dasharray="88" stroke-dashoffset="70" stroke-linecap="round" />
+                                        </svg>
                                     </div>
                                     <div class="hw-stat-card">
-                                        <span><i class="fa-solid fa-memory"></i> <span data-i18n="hw_ram">Memoria RAM</span></span>
-                                        <strong>4.5 GB / 12 GB</strong>
+                                        <div class="hw-stat-meta">
+                                            <span><i class="fa-solid fa-memory"></i> <span data-i18n="hw_ram">Memoria RAM</span></span>
+                                            <strong>4.5 / 12 GB</strong>
+                                        </div>
+                                        <svg class="hw-ring" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-inset)" stroke-width="3.6" />
+                                            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent)" stroke-width="3.6" stroke-dasharray="88" stroke-dashoffset="54" stroke-linecap="round" />
+                                        </svg>
                                     </div>
                                 </div>
                             </div>
@@ -624,13 +685,13 @@
                  ========================================================== -->
             <section class="os-view" id="view-achievements" data-view-index="3" aria-label="Logros">
                 <div class="split-showcase">
-                    <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;">
                         <span class="view-kicker"><i class="fa-solid fa-trophy"></i> <span data-i18n="ach_subtitle">SISTEMA DE LOGROS</span></span>
                         <h2 class="view-title" data-i18n="ach_title">Integración con <span class="accent-gradient-text">RetroAchievements</span></h2>
                         <p class="view-lead" data-i18n="ach_desc">
                             Revive tus juegos favoritos con la emoción de los logros modernos. COS Launcher se conecta de forma directa con tu cuenta de RetroAchievements utilizando el motor oficial <strong>rcheevos</strong>, permitiéndote competir, sumar puntos y llevar un registro de tus hazañas.
                         </p>
-                        <ul class="check-pills-list">
+                        <ul class="check-pills-list" style="width:100%;">
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="ach_check1">Sincronización de perfil y lista de logros.</span></li>
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="ach_check2">Integración nativa con el motor rcheevos.</span></li>
                             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="ach_check3">Seguimiento de porcentaje completado.</span></li>
@@ -647,8 +708,8 @@
                                         <i class="fa-solid fa-trophy"></i>
                                     </div>
                                     <div>
-                                        <h3 id="raSelectedTitle" style="font-family:var(--font-display);font-size:1.06rem;">Primer campeón</h3>
-                                        <p id="raSelectedDesc" style="font-size:0.8rem;color:var(--text-secondary);font-weight:700;">Gana tu primera batalla</p>
+                                        <h3 id="raSelectedTitle" style="font-family:var(--font-display);font-size:1.05rem;line-height:1.25;">Primer campeón</h3>
+                                        <p id="raSelectedDesc" style="font-size:0.8rem;color:var(--text-secondary);font-weight:700;margin-top:2px;">Gana tu primera batalla</p>
                                     </div>
                                 </div>
                                 <span class="ra-pts-pill" id="raSelectedPts">5 PTS</span>
@@ -662,8 +723,14 @@
                             </div>
                         </div>
 
-                        <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);" data-i18n="ra_hint">
-                            Toca cualquier trofeo para inspeccionarlo:
+                        <div class="ra-controls-row">
+                            <span style="font-size:0.75rem;font-weight:800;color:var(--text-muted);" data-i18n="ra_hint">
+                                Toca cualquier trofeo para inspeccionarlo:
+                            </span>
+                            <button type="button" class="sim-prompt-btn" id="raSimulateUnlockBtn">
+                                <i class="fa-solid fa-bell"></i>
+                                <span data-i18n="ra_sim_btn">Simular notificación</span>
+                            </button>
                         </div>
 
                         <div class="ra-trophy-grid" id="raTrophyGrid">
@@ -686,33 +753,40 @@
                  PANEL 4: DESCARGAS, PRECIO GRATIS & LIVE WALLPAPER
                  ========================================================== -->
             <section class="os-view" id="view-downloads" data-view-index="4" aria-label="Descargas">
-                <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-                    <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="view-header-row">
+                    <div class="view-header-left">
                         <span class="view-kicker"><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="dl_subtitle">DESCARGAS OFICIALES</span></span>
                         <h2 class="view-title" data-i18n="dl_title">Obtén <span class="accent-gradient-text">COS Launcher y Complementos</span></h2>
                     </div>
-                    <p class="view-lead" style="font-size:0.88rem;max-width:46ch;" data-i18n="dl_desc">
-                        Descarga COS Launcher desde Google Play y añade secciones adicionales con el complemento oficial de tienda.
-                    </p>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <button type="button" class="sim-prompt-btn" data-open-drawer="guide">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span data-i18n="dl_guide_btn">Guía de instalación</span>
+                        </button>
+                        <button type="button" class="sim-prompt-btn" data-open-drawer="devices">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <span data-i18n="sim_devices_btn">Dispositivos</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="downloads-layout">
                     <!-- Card 1: COS Launcher (Google Play) -->
                     <article class="os-panel eshop-card">
                         <div style="display:flex;flex-direction:column;gap:12px;">
-                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                            <div class="eshop-card-top">
                                 <span class="eshop-badge" data-i18n="dl_store_badge">TIENDA OFICIAL</span>
                                 <div class="eshop-icon"><i class="fa-brands fa-google-play"></i></div>
                             </div>
                             <div>
-                                <h3 style="font-family:var(--font-display);font-size:1.15rem;" data-i18n="dl_cos_title">COS Launcher</h3>
-                                <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:3px;" data-i18n="dl_store_desc">Instala y actualiza la app desde Google Play.</p>
+                                <h3 style="font-family:var(--font-display);font-size:1.12rem;line-height:1.2;" data-i18n="dl_cos_title">COS Launcher</h3>
+                                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;" data-i18n="dl_store_desc">Instala y actualiza la app desde Google Play.</p>
                             </div>
                             <div class="eshop-specs">
-                                <div><i class="fa-solid fa-tag"></i> <span data-i18n="dl_spec_version"><strong>Versión:</strong> v1.1.0 Platinum</span></div>
-                                <div><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="dl_spec_req"><strong>Requisitos:</strong> Android 9.0+</span></div>
-                                <div><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="dl_spec_updates"><strong>Actualizaciones:</strong> Automáticas</span></div>
-                                <div><i class="fa-solid fa-shield-halved"></i> <span data-i18n="dl_spec_protect"><strong>Seguridad:</strong> Play Protect</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-tag"></i> <span data-i18n="dl_spec_version"><strong>Versión:</strong> v1.1.0 Platinum</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="dl_spec_req"><strong>Requisitos:</strong> Android 9.0+</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="dl_spec_updates"><strong>Actualizaciones:</strong> Automáticas</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="dl_spec_protect"><strong>Seguridad:</strong> Play Protect</span></div>
                             </div>
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer"
@@ -725,18 +799,18 @@
                     <!-- Card 2: COS Store Complements -->
                     <article class="os-panel eshop-card">
                         <div style="display:flex;flex-direction:column;gap:12px;">
-                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                            <div class="eshop-card-top">
                                 <span class="eshop-badge" data-i18n="dl_complements_badge">COMPLEMENTOS</span>
                                 <div class="eshop-icon"><i class="fa-solid fa-store"></i></div>
                             </div>
                             <div>
-                                <h3 style="font-family:var(--font-display);font-size:1.15rem;" data-i18n="dl_complements_title">COS Store Complements</h3>
-                                <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:3px;" data-i18n="dl_complements_desc">Añade más secciones a la tienda.</p>
+                                <h3 style="font-family:var(--font-display);font-size:1.12rem;line-height:1.2;" data-i18n="dl_complements_title">COS Store Complements</h3>
+                                <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;" data-i18n="dl_complements_desc">Añade más secciones a la tienda.</p>
                             </div>
                             <div class="eshop-specs">
-                                <div><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="dl_complements_type"><strong>Tipo:</strong> Plugin oficial COS</span></div>
-                                <div><i class="fa-solid fa-plus"></i> <span data-i18n="dl_complements_extra"><strong>Extra:</strong> Sonidos, Emuladores, Ports</span></div>
-                                <div><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="dl_complements_setup"><strong>Ajuste:</strong> Automático al instalar</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="dl_complements_type"><strong>Tipo:</strong> Plugin oficial COS</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-plus"></i> <span data-i18n="dl_complements_extra"><strong>Extra:</strong> Sonidos, Emuladores, Ports</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="dl_complements_setup"><strong>Ajuste:</strong> Automático al instalar</span></div>
                             </div>
                         </div>
                         <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk"
@@ -746,32 +820,38 @@
                         </a>
                     </article>
 
-                    <!-- Card 3: Juega Gratis ($0 + $1.50 USD >2 consoles) -->
+                    <!-- Card 3: Juega Gratis ($0 + Interactive Console Estimator) -->
                     <article class="os-panel eshop-card">
                         <div style="display:flex;flex-direction:column;gap:10px;">
-                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                            <div class="eshop-card-top">
                                 <span class="eshop-badge free-badge" data-i18n="pricing_free_badge">GRATIS</span>
-                                <div class="price-hero-line">
-                                    <strong>$0</strong>
-                                </div>
+                                <div class="price-hero-line"><strong>$0</strong></div>
                             </div>
                             <div>
-                                <h3 style="font-family:var(--font-display);font-size:1.1rem;" data-i18n="pricing_free_title">Edición Estándar</h3>
-                                <p style="font-size:0.79rem;color:var(--text-secondary);margin-top:2px;" data-i18n="pricing_desc">COS Launcher es 100% funcional y libre de anuncios desde el primer segundo.</p>
+                                <h3 style="font-family:var(--font-display);font-size:1.1rem;line-height:1.2;" data-i18n="pricing_free_title">Edición Estándar</h3>
+                                <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:3px;" data-i18n="pricing_desc">COS Launcher es 100% funcional y libre de anuncios desde el primer segundo.</p>
                             </div>
-                            <div class="eshop-specs" style="font-size:0.78rem;gap:5px;">
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f1"><strong>Juegos ilimitados</strong> en tu biblioteca</span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f2">Hasta <strong>2 consolas</strong> configuradas</span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f3">Navegación nativa con <strong>mandos</strong></span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f4">Scraping de <strong>metadatos y recursos</strong></span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f5">Menú <strong>Overlay</strong> en partida</span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f6"><strong>100% libre de anuncios</strong></span></div>
-                                <div><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f7">Cambio de nombres estándar</span></div>
+                            <div class="eshop-specs" style="font-size:0.77rem;gap:5px;">
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f1"><strong>Juegos ilimitados</strong> en tu biblioteca</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f2">Hasta <strong>2 consolas</strong> configuradas</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f3">Navegación nativa con <strong>mandos</strong></span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f4">Scraping de <strong>metadatos y recursos</strong></span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f5">Menú <strong>Overlay</strong> en partida</span></div>
+                                <div class="eshop-spec-row"><i class="fa-solid fa-circle-check"></i> <span data-i18n="pricing_f6"><strong>100% libre de anuncios</strong></span></div>
                             </div>
                         </div>
-                        <div class="console-upgrade-capsule" data-i18n="pricing_console_capsule">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>Por $1.50 USD puedes agregar más de 2 consolas.</span>
+
+                        <!-- Interactive Console Count Estimator -->
+                        <div class="console-calc-box">
+                            <div class="console-calc-top">
+                                <span data-i18n="calc_label">¿Cuántas consolas usas?</span>
+                                <span id="calcCountBadge" style="color:var(--accent);">2</span>
+                            </div>
+                            <input type="range" class="hub-range" id="calcConsoleSlider" min="1" max="12" value="2" aria-label="Cantidad de consolas">
+                            <div class="console-calc-result" id="calcResultText">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>$0 Gratis • Por $1.50 USD agregas más de 2 consolas.</span>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -780,7 +860,7 @@
                 <div class="os-panel wp-teaser-strip">
                     <canvas class="wp-mini-canvas" id="wpMiniCanvas" aria-hidden="true"></canvas>
                     <div class="wp-teaser-info">
-                        <div class="eshop-icon" style="flex-shrink:0;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="eshop-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                         <div>
                             <h4 data-i18n="wp_home_teaser_title">Lleva este fondo interactivo a tu teléfono con Conceptual Live Wallpaper</h4>
                             <p data-i18n="wp_home_teaser_desc">Mismo motor de partículas, 6 estilos únicos, optimizado para cualquier pantalla y cero consumo de batería en reposo.</p>
@@ -798,17 +878,23 @@
                  ========================================================== -->
             <section class="os-view" id="view-info" data-view-index="5" aria-label="Información y Preguntas Frecuentes">
                 <div class="info-grid">
-                    <!-- Left: 7 FAQs in Nintendo Settings Accordion -->
+                    <!-- Left: 7 FAQs with Interactive Category Filters -->
                     <div class="os-panel faq-console-panel">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                        <div class="faq-filter-row">
                             <span class="view-kicker"><i class="fa-solid fa-circle-question"></i> <span data-i18n="faq_subtitle">RESOLVEMOS TUS DUDAS</span></span>
-                            <span style="font-size:0.74rem;font-weight:800;color:var(--text-muted);">7 FAQ</span>
+                            <div class="os-seg-toggle" id="faqFilterBar" role="group" aria-label="Filtrar preguntas">
+                                <button type="button" class="os-seg-btn active" data-faq-filter="all" data-i18n="faq_f_all">Todas</button>
+                                <button type="button" class="os-seg-btn" data-faq-filter="device" data-i18n="faq_f_dev">Dispositivos</button>
+                                <button type="button" class="os-seg-btn" data-faq-filter="features" data-i18n="faq_f_feat">Funciones</button>
+                                <button type="button" class="os-seg-btn" data-faq-filter="price" data-i18n="faq_f_price">Precio</button>
+                            </div>
                         </div>
-                        <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:6px;" data-i18n="faq_title">
+
+                        <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:4px;" data-i18n="faq_title">
                             Preguntas <span class="accent-gradient-text">Frecuentes</span>
                         </h2>
 
-                        <div class="faq-accordion-item open">
+                        <div class="faq-accordion-item open" data-faq-cat="device">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q1">¿Qué dispositivos y versiones de Android son compatibles?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -818,7 +904,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="device">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q2">¿Cómo funciona la navegación con controles?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -828,7 +914,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="features">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q3">¿La aplicación incluye juegos o emuladores?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -838,7 +924,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="price">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q4">¿Es segura la instalación desde Google Play Store?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -848,7 +934,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="features">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q5">¿Cómo funciona la integración con RetroAchievements (Logros)?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -858,7 +944,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="features">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q6">¿Cómo funciona la descarga de recursos e información de los juegos?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -868,7 +954,7 @@
                             </div>
                         </div>
 
-                        <div class="faq-accordion-item">
+                        <div class="faq-accordion-item" data-faq-cat="price">
                             <button type="button" class="faq-q-btn">
                                 <span data-i18n="faq_q7">¿COS Launcher es gratis o tiene compras dentro de la app?</span>
                                 <i class="fa-solid fa-chevron-down chevron"></i>
@@ -882,10 +968,16 @@
                     <!-- Right: About + Ko-fi + Footer Legal -->
                     <div class="about-kofi-stack">
                         <div class="os-panel about-card">
-                            <h3 style="font-family:var(--font-display);font-size:1.18rem;" data-i18n="about_title">
-                                Acerca de <span class="accent-gradient-text">COS Launcher</span>
-                            </h3>
-                            <p style="font-size:0.83rem;line-height:1.6;color:var(--text-secondary);" data-i18n="about_desc">
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <h3 style="font-family:var(--font-display);font-size:1.15rem;" data-i18n="about_title">
+                                    Acerca de <span class="accent-gradient-text">COS Launcher</span>
+                                </h3>
+                                <button type="button" class="sim-mini-btn" data-open-drawer="devices">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                    <span data-i18n="sim_devices_btn">Dispositivos</span>
+                                </button>
+                            </div>
+                            <p style="font-size:0.82rem;line-height:1.58;color:var(--text-secondary);" data-i18n="about_desc">
                                 Creemos que encender tu dispositivo y ponerte a jugar debería ser algo inmediato, sin interfaces saturadas, configuraciones complejas ni distracciones innecesarias. COS Launcher transforma cualquier dispositivo Android en un entorno de consola limpio y directo, donde tu colección de juegos y logros se sienten integrados de forma natural con tus controles.
                             </p>
                             <div class="pill-tags-row">
@@ -896,10 +988,10 @@
                         </div>
 
                         <div class="os-panel kofi-card">
-                            <h3 style="font-family:var(--font-display);font-size:1.18rem;" data-i18n="kofi_title">
+                            <h3 style="font-family:var(--font-display);font-size:1.15rem;" data-i18n="kofi_title">
                                 Apoya el <span class="accent-gradient-text">proyecto</span>
                             </h3>
-                            <p style="font-size:0.83rem;line-height:1.6;color:var(--text-secondary);" data-i18n="kofi_desc">
+                            <p style="font-size:0.82rem;line-height:1.58;color:var(--text-secondary);" data-i18n="kofi_desc">
                                 Desarrollar COS Launcher y pulir cada detalle requiere muchas horas de código, pruebas y optimización; si la app te resulta útil en tus partidas, invitarme a un café en Ko-fi ayuda a seguir mejorándola.
                             </p>
                             <div class="pill-tags-row">
@@ -943,9 +1035,7 @@
                 <span class="dock-hint-item"><span class="nintendo-badge-key">←</span><span class="nintendo-badge-key">→</span> <span data-i18n="hint_move">Mover</span></span>
             </div>
 
-            <!-- ONE Unified Capsule containing all applet icons (no individual bubbles, accent-gradient outer stroke on active) -->
             <div class="os-unified-dock" id="osUnifiedDock" role="tablist">
-                <!-- 0: Inicio (House icon with purple resting border -> accent gradient when active) -->
                 <button type="button" class="dock-applet-btn active" data-view-target="0" role="tab" aria-selected="true">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <path class="dock-outer-stroke" data-rest-color="#8B5CF6" d="M7 19.5L20 8L33 19.5V31.5C33 32.88 31.88 34 30.5 34H9.5C8.12 34 7 32.88 7 31.5V19.5Z" stroke="url(#cosAccentRingGrad)" stroke-width="3.2" stroke-linejoin="round" fill="var(--surface)" />
@@ -954,7 +1044,6 @@
                     <span class="dock-applet-label" data-i18n="dock_home">Inicio</span>
                 </button>
 
-                <!-- 1: Funciones (Grid/Sparkle icon with blue resting border) -->
                 <button type="button" class="dock-applet-btn" data-view-target="1" role="tab" aria-selected="false">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <rect class="dock-outer-stroke" data-rest-color="#3B82F6" x="7" y="7" width="26" height="26" rx="8" stroke="#3B82F6" stroke-width="3.2" fill="var(--surface)" />
@@ -966,7 +1055,6 @@
                     <span class="dock-applet-label" data-i18n="nav_features">Funciones</span>
                 </button>
 
-                <!-- 2: COS HUB (Layered Overlay icon with cyan resting border) -->
                 <button type="button" class="dock-applet-btn" data-view-target="2" role="tab" aria-selected="false">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <rect class="dock-outer-stroke" data-rest-color="#06B6D4" x="6.5" y="9.5" width="27" height="21" rx="7" stroke="#06B6D4" stroke-width="3.2" fill="var(--surface)" />
@@ -976,7 +1064,6 @@
                     <span class="dock-applet-label" data-i18n="nav_cos_hub">COS HUB</span>
                 </button>
 
-                <!-- 3: Logros (Trophy icon with amber resting border) -->
                 <button type="button" class="dock-applet-btn" data-view-target="3" role="tab" aria-selected="false">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <path class="dock-outer-stroke" data-rest-color="#F59E0B" d="M12 9H28V17C28 21.4 24.4 25 20 25C15.6 25 12 21.4 12 17V9Z" stroke="#F59E0B" stroke-width="3.2" stroke-linejoin="round" fill="var(--surface)" />
@@ -985,7 +1072,6 @@
                     <span class="dock-applet-label" data-i18n="nav_achievements">Logros</span>
                 </button>
 
-                <!-- 4: Descargas (eShop Bag icon with coral/orange resting border) -->
                 <button type="button" class="dock-applet-btn" data-view-target="4" role="tab" aria-selected="false">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <rect class="dock-outer-stroke" data-rest-color="#F97316" x="8" y="13" width="24" height="20" rx="6" stroke="#F97316" stroke-width="3.2" fill="var(--surface)" />
@@ -995,7 +1081,6 @@
                     <span class="dock-applet-label" data-i18n="nav_download">Descargas</span>
                 </button>
 
-                <!-- 5: Info & FAQ (Emerald resting border) -->
                 <button type="button" class="dock-applet-btn" data-view-target="5" role="tab" aria-selected="false">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <circle class="dock-outer-stroke" data-rest-color="#10B981" cx="20" cy="20" r="13" stroke="#10B981" stroke-width="3.2" fill="var(--surface)" />
@@ -1007,7 +1092,6 @@
 
                 <span class="dock-divider" aria-hidden="true"></span>
 
-                <!-- Direct Link to Conceptual Live Wallpaper -->
                 <a href="wallpaper.html" class="dock-applet-btn" title="Conceptual Live Wallpaper">
                     <svg class="dock-svg-icon" viewBox="0 0 40 40" fill="none">
                         <rect class="dock-outer-stroke" data-rest-color="#EC4899" x="7.5" y="7.5" width="25" height="25" rx="8" stroke="#EC4899" stroke-width="3.2" fill="var(--surface)" />
@@ -1024,7 +1108,7 @@
         </nav>
     </div>
 
-    <!-- INTERACTIVE NINTENDO 3DS GAME OPTIONS MODAL (Demo inside Home Simulator) -->
+    <!-- INTERACTIVE NINTENDO 3DS GAME OPTIONS MODAL -->
     <div class="ds3-modal-backdrop" id="ds3ModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Opciones de juego estilo Nintendo 3DS">
         <div class="ds3-shell">
             <div class="ds3-header">
@@ -1033,11 +1117,11 @@
                         <i class="fa-solid fa-meteor" id="ds3CartridgeIcon"></i>
                     </div>
                     <div>
-                        <h3 id="ds3GameTitle" style="font-family:var(--font-display);font-size:1.08rem;">Aetherium: Zero</h3>
-                        <span id="ds3GameMeta" style="font-size:0.76rem;color:var(--text-secondary);font-weight:800;">Nintendo 3DS Style Options • 24h 15m</span>
+                        <h3 id="ds3GameTitle" style="font-family:var(--font-display);font-size:1.06rem;line-height:1.2;">Aetherium: Zero</h3>
+                        <span id="ds3GameMeta" style="font-size:0.75rem;color:var(--text-secondary);font-weight:800;">Nintendo 3DS Options • 24h 15m</span>
                     </div>
                 </div>
-                <button type="button" class="os-util-btn" id="ds3ModalFavBtn" aria-label="Favorito">
+                <button type="button" class="os-util-btn icon-only" id="ds3ModalFavBtn" aria-label="Favorito">
                     <i class="fa-solid fa-star" style="color:#F59E0B;"></i>
                 </button>
             </div>
@@ -1049,9 +1133,7 @@
                 <button type="button" class="ds3-tab-btn" data-ds3-tab="3" data-i18n="ds3_t3">Gestión</button>
             </div>
 
-            <div class="ds3-body" id="ds3ModalBody">
-                <!-- Populated dynamically per tab -->
-            </div>
+            <div class="ds3-body" id="ds3ModalBody"></div>
 
             <div class="ds3-footer">
                 <button type="button" class="ds3-footer-btn close-btn" id="ds3CloseBtn">
@@ -1066,13 +1148,34 @@
         </div>
     </div>
 
+    <!-- INTERACTIVE SLIDE-OVER CONSOLE DRAWER (Profile / Setup Guide / Compatible Devices / Hub Shortcuts) -->
+    <div class="os-drawer-backdrop" id="osDrawerBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <aside class="os-drawer-panel">
+            <div class="drawer-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="eshop-icon" id="osDrawerIcon" style="width:38px;height:38px;font-size:1rem;">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div>
+                        <h3 id="osDrawerTitle" style="font-family:var(--font-display);font-size:1.05rem;line-height:1.2;">Guía rápida</h3>
+                        <span id="osDrawerSubtitle" style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);">COS Launcher • Android 9.0+</span>
+                    </div>
+                </div>
+                <button type="button" class="os-util-btn icon-only" id="osDrawerCloseBtn" aria-label="Cerrar panel">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="osDrawerBody" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </aside>
+    </div>
+
     <!-- Preloaded Native Console SFX -->
     <audio id="sfxClick1" src="m4a/click_1.m4a" preload="auto"></audio>
     <audio id="sfxClick2" src="m4a/click_2.m4a" preload="auto"></audio>
     <audio id="sfxJuegoAbrir" src="m4a/juegoabrir.mp3" preload="auto"></audio>
 
     <!-- Nintendo Console OS Interactive Engine -->
-    <script src="cos-nintendo.js?v=4.0.0"></script>
+    <script src="cos-nintendo.js?v=4.2.0"></script>
 </body>
 
 </html>

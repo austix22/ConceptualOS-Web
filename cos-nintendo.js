@@ -1,5 +1,6 @@
 /* ==========================================================================
-   COS LAUNCHER — Interactive Nintendo Console OS Engine (v4.0)
+   COS LAUNCHER — Interactive Nintendo Console OS Engine (v4.2)
+   Animated Dot Grid + Interactive Drawers + Live Mini-Labs + Bilingual ES/EN
    ========================================================================== */
 
 (() => {
@@ -8,7 +9,112 @@
     const root = document.documentElement;
 
     /* ----------------------------------------------------------------------
-       1. Native Tactile SFX Engine (using repository audio assets)
+       1. Interactive Animated Dot Grid Canvas (60fps, Accent Spotlight + Drift)
+       ---------------------------------------------------------------------- */
+    const initAnimatedDotGrid = () => {
+        const canvas = document.getElementById('osDotGridCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pointer = { x: -9999, y: -9999, active: false };
+        const spacing = 26;
+        let cachedAccent = '#00A4D4';
+        let cachedDot = 'rgba(24, 34, 56, 0.16)';
+
+        const refreshThemeColors = () => {
+            const style = getComputedStyle(root);
+            cachedAccent = style.getPropertyValue('--accent').trim() || '#00A4D4';
+            cachedDot = style.getPropertyValue('--dot-color').trim() || 'rgba(24, 34, 56, 0.16)';
+        };
+
+        const resize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            refreshThemeColors();
+        };
+
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+        });
+
+        // Observe theme/accent attribute mutations to update canvas palette instantly
+        new MutationObserver(refreshThemeColors).observe(root, {
+            attributes: true,
+            attributeFilter: ['data-theme', 'data-accent', 'data-shell', 'data-surface']
+        });
+
+        resize();
+
+        let startTs = performance.now();
+        const draw = (now) => {
+            const t = (now - startTs) * 0.001;
+            ctx.clearRect(0, 0, width, height);
+
+            // Smooth diagonal drift modulo spacing
+            const offsetX = (t * 9) % spacing;
+            const offsetY = (t * 9) % spacing;
+            const cols = Math.ceil(width / spacing) + 2;
+            const rows = Math.ceil(height / spacing) + 2;
+            const glowRadius = 175;
+
+            for (let row = -1; row < rows; row++) {
+                const y = row * spacing + offsetY;
+                for (let col = -1; col < cols; col++) {
+                    const x = col * spacing + offsetX;
+
+                    // Subtle rolling wave radius modulation
+                    const wave = Math.sin((col * 0.38) + (row * 0.32) - t * 1.45);
+                    let r = 1.28 + wave * 0.34;
+                    let prox = 0;
+
+                    if (pointer.active) {
+                        const dx = x - pointer.x;
+                        const dy = y - pointer.y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < glowRadius * glowRadius) {
+                            prox = 1 - Math.sqrt(distSq) / glowRadius;
+                            prox = prox * prox;
+                            r += prox * 2.05;
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, Math.max(0.6, r), 0, Math.PI * 2);
+                    if (prox > 0.05) {
+                        ctx.fillStyle = cachedAccent;
+                        ctx.globalAlpha = 0.16 + prox * 0.56;
+                    } else {
+                        ctx.fillStyle = cachedDot;
+                        ctx.globalAlpha = 0.72 + wave * 0.22;
+                    }
+                    ctx.fill();
+                }
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(draw);
+        };
+
+        requestAnimationFrame(draw);
+    };
+
+    initAnimatedDotGrid();
+
+    /* ----------------------------------------------------------------------
+       2. Native Tactile SFX Engine
        ---------------------------------------------------------------------- */
     let sfxEnabled = true;
     const sfxPool = {
@@ -17,7 +123,7 @@
         open: document.getElementById('sfxJuegoAbrir')
     };
 
-    const playSfx = (key, vol = 0.65) => {
+    const playSfx = (key, vol = 0.62) => {
         if (!sfxEnabled) return;
         const base = sfxPool[key];
         if (!base) return;
@@ -30,7 +136,7 @@
     };
 
     /* ----------------------------------------------------------------------
-       2. System Toast Helper
+       3. System Toast & Floating Achievement Notification
        ---------------------------------------------------------------------- */
     const toastEl = document.getElementById('osToast');
     const toastText = document.getElementById('osToastText');
@@ -41,27 +147,39 @@
         toastText.textContent = msg;
         toastEl.classList.add('visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('visible');
-        }, 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+    };
+
+    const raToastEl = document.getElementById('raUnlockToast');
+    let raToastTimer = null;
+    const triggerAchievementPopup = (title, pts, iconClass = 'fa-trophy') => {
+        if (!raToastEl) return;
+        const ic = document.getElementById('raToastIcon');
+        const ti = document.getElementById('raToastTitle');
+        const pt = document.getElementById('raToastPts');
+        if (ic) ic.className = `fa-solid ${iconClass}`;
+        if (ti) ti.textContent = title;
+        if (pt) pt.textContent = `+${pts} • RetroAchievements`;
+        raToastEl.classList.add('visible');
+        playSfx('open', 0.7);
+        clearTimeout(raToastTimer);
+        raToastTimer = setTimeout(() => raToastEl.classList.remove('visible'), 2900);
     };
 
     /* ----------------------------------------------------------------------
-       3. Live System Clock
+       4. Live System Clock
        ---------------------------------------------------------------------- */
     const clockEl = document.getElementById('osClockText');
     const updateClock = () => {
         if (!clockEl) return;
         const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        clockEl.textContent = `${hh}:${mm}`;
+        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     };
     updateClock();
     setInterval(updateClock, 20000);
 
     /* ----------------------------------------------------------------------
-       4. Full ES / EN Translations Dictionary (All existing content preserved)
+       5. Full ES / EN Translations Dictionary
        ---------------------------------------------------------------------- */
     const i18n = {
         es: {
@@ -72,6 +190,7 @@
             hero_desc: 'COS Launcher reúne tus juegos de Android y emuladores en una biblioteca organizada. Disfruta de navegación con controles, logros de RetroAchievements y accesos rápidos durante tus partidas con COS HUB.',
             cta_download: 'Obtener COS Launcher',
             cta_explore: 'Explorar funciones',
+            cta_quickstart: 'Guía rápida',
             nav_wallpaper: 'Live Wallpaper',
             m1_title: '100% Controles',
             m1_sub: 'Cruceta, sticks y atajos',
@@ -79,12 +198,12 @@
             m2_sub: 'Motor oficial rcheevos',
             m3_title: 'Sin anuncios',
             m3_sub: 'Gratis desde el día 1',
-            sim_label: 'Demo Interactiva • COS OS',
+            sim_label: 'Perfil • COS OS',
             sim_options_short: 'Opciones',
             sim_btn_launch: 'Iniciar',
             sim_btn_3ds: 'Opciones 3DS',
             sim_btn_fav: 'Favorito',
-            sim_tip: 'Prueba los estilos arriba ↑',
+            sim_devices_btn: 'Dispositivos',
             sim_launching: 'Iniciando software...',
             nav_features: 'Funciones',
             features_title: 'Diseñado para <span class="accent-gradient-text">dispositivos portátiles</span>',
@@ -114,8 +233,11 @@
             hub_check2: 'Controla volumen, brillo y No molestar.',
             hub_check3: 'Consulta controles, batería y estado del dispositivo.',
             hub_check4: 'Toma notas o consulta guías con el navegador integrado.',
+            hub_drawer_btn: 'Ver atajos de mando del Overlay',
             hub_p_playing: 'JUGANDO A',
             hub_p_session: 'Sesión activa • 01:14:22 • 60 FPS',
+            hub_btn_shot: 'Capturar momento',
+            hub_btn_ach: 'Simular logro',
             hub_p_ach: 'LOGROS EN PARTIDA',
             hub_p_sys: 'HERRAMIENTAS DE SISTEMA',
             hub_vol: 'Volumen',
@@ -131,6 +253,7 @@
             hub_p_pad: 'CONTROLES',
             hub_pad_name: 'Control Bluetooth / USB-C',
             hub_pad_bat: 'Batería del control: 85%',
+            hub_rumble: 'Probar',
             hub_p_hw: 'ESTADO DEL DISPOSITIVO',
             hw_bat: 'Temp. Batería',
             hw_cpu: 'Temp. CPU',
@@ -146,9 +269,11 @@
             ach_t1: 'Primer campeón',
             ach_d1: 'Gana tu primera batalla',
             ra_hint: 'Toca cualquier trofeo para inspeccionarlo:',
+            ra_sim_btn: 'Simular notificación',
+            ra_unlocked_label: 'LOGRO DESBLOQUEADO',
             dl_subtitle: 'DESCARGAS OFICIALES',
             dl_title: 'Obtén <span class="accent-gradient-text">COS Launcher y Complementos</span>',
-            dl_desc: 'Descarga COS Launcher desde Google Play y añade secciones adicionales con el complemento oficial de tienda.',
+            dl_guide_btn: 'Guía de instalación',
             dl_store_badge: 'TIENDA OFICIAL',
             dl_cos_title: 'COS Launcher',
             dl_store_desc: 'Instala y actualiza la app desde Google Play.',
@@ -173,13 +298,16 @@
             pricing_f4: 'Scraping de <strong>metadatos y recursos</strong>',
             pricing_f5: 'Menú <strong>Overlay</strong> en partida',
             pricing_f6: '<strong>100% libre de anuncios</strong>',
-            pricing_f7: 'Cambio de nombres estándar',
-            pricing_console_capsule: '<i class="fa-solid fa-plus"></i><span>Por $1.50 USD puedes agregar más de 2 consolas.</span>',
+            calc_label: '¿Cuántas consolas usas?',
             wp_home_teaser_title: 'Lleva este fondo interactivo a tu teléfono con Conceptual Live Wallpaper',
             wp_home_teaser_desc: 'Mismo motor de partículas, 6 estilos únicos, optimizado para cualquier pantalla y cero consumo de batería en reposo.',
             wp_home_teaser_btn: 'Ver Conceptual Live Wallpaper',
             faq_subtitle: 'RESOLVEMOS TUS DUDAS',
             faq_title: 'Preguntas <span class="accent-gradient-text">Frecuentes</span>',
+            faq_f_all: 'Todas',
+            faq_f_dev: 'Dispositivos',
+            faq_f_feat: 'Funciones',
+            faq_f_price: 'Precio',
             faq_q1: '¿Qué dispositivos y versiones de Android son compatibles?',
             faq_a1: 'COS Launcher es compatible con Android 9.0 (Pie) en adelante. Está optimizado para funcionar con máxima fluidez tanto en consolas portátiles dedicadas (Ayn Odin, Retroid Pocket, Anbernic, Logitech G Cloud) como en smartphones, tablets y dispositivos Android TV.',
             faq_q2: '¿Cómo funciona la navegación con controles?',
@@ -231,6 +359,7 @@
             hero_desc: 'COS Launcher brings your Android games and emulators together in one organized library. Enjoy controller-friendly navigation, RetroAchievements, and quick in-game access with COS HUB.',
             cta_download: 'Get COS Launcher',
             cta_explore: 'Explore features',
+            cta_quickstart: 'Quick guide',
             nav_wallpaper: 'Live Wallpaper',
             m1_title: '100% Controller',
             m1_sub: 'D-pad, sticks & shortcuts',
@@ -238,12 +367,12 @@
             m2_sub: 'Official rcheevos engine',
             m3_title: 'Zero ads',
             m3_sub: 'Free from day one',
-            sim_label: 'Interactive Demo • COS OS',
+            sim_label: 'Profile • COS OS',
             sim_options_short: 'Options',
             sim_btn_launch: 'Launch',
             sim_btn_3ds: '3DS Options',
             sim_btn_fav: 'Favorite',
-            sim_tip: 'Try live themes above ↑',
+            sim_devices_btn: 'Devices',
             sim_launching: 'Starting software...',
             nav_features: 'Features',
             features_title: 'Designed for <span class="accent-gradient-text">handheld devices</span>',
@@ -273,8 +402,11 @@
             hub_check2: 'Adjust volume, brightness, and Do Not Disturb.',
             hub_check3: 'Check controller, battery, and device status.',
             hub_check4: 'Take notes or look up guides with the built-in browser.',
+            hub_drawer_btn: 'View Overlay controller shortcuts',
             hub_p_playing: 'NOW PLAYING',
             hub_p_session: 'Active session • 01:14:22 • 60 FPS',
+            hub_btn_shot: 'Capture moment',
+            hub_btn_ach: 'Simulate trophy',
             hub_p_ach: 'IN-GAME ACHIEVEMENTS',
             hub_p_sys: 'SYSTEM TOOLS',
             hub_vol: 'Volume',
@@ -290,6 +422,7 @@
             hub_p_pad: 'CONTROLLERS',
             hub_pad_name: 'Bluetooth / USB-C Controller',
             hub_pad_bat: 'Controller battery: 85%',
+            hub_rumble: 'Test',
             hub_p_hw: 'DEVICE STATUS',
             hw_bat: 'Battery Temp',
             hw_cpu: 'CPU Temp',
@@ -305,9 +438,11 @@
             ach_t1: 'First Champion',
             ach_d1: 'Win your first battle',
             ra_hint: 'Tap any trophy to inspect it:',
+            ra_sim_btn: 'Simulate pop-up',
+            ra_unlocked_label: 'ACHIEVEMENT UNLOCKED',
             dl_subtitle: 'OFFICIAL DOWNLOADS',
             dl_title: 'Get <span class="accent-gradient-text">COS Launcher & Add-ons</span>',
-            dl_desc: 'Download COS Launcher on Google Play and expand store sections with the official complements add-on.',
+            dl_guide_btn: 'Install guide',
             dl_store_badge: 'OFFICIAL STORE',
             dl_cos_title: 'COS Launcher',
             dl_store_desc: 'Install and update the app from Google Play.',
@@ -332,13 +467,16 @@
             pricing_f4: 'Scraping of <strong>metadata & resources</strong>',
             pricing_f5: 'In-game <strong>Overlay</strong> menu',
             pricing_f6: '<strong>100% ad-free</strong>',
-            pricing_f7: 'Standard name editing',
-            pricing_console_capsule: '<i class="fa-solid fa-plus"></i><span>For $1.50 USD, you can add more than 2 consoles.</span>',
+            calc_label: 'How many consoles do you use?',
             wp_home_teaser_title: 'Bring this interactive background to your phone with Conceptual Live Wallpaper',
             wp_home_teaser_desc: 'Same particle engine, 6 unique styles, optimized for every screen and zero idle battery drain.',
             wp_home_teaser_btn: 'View Conceptual Live Wallpaper',
             faq_subtitle: 'EVERYTHING YOU NEED TO KNOW',
             faq_title: 'Frequently Asked <span class="accent-gradient-text">Questions</span>',
+            faq_f_all: 'All',
+            faq_f_dev: 'Devices',
+            faq_f_feat: 'Features',
+            faq_f_price: 'Pricing',
             faq_q1: 'Which devices and Android versions are supported?',
             faq_a1: 'COS Launcher supports Android 9.0 (Pie) and above. It is optimized to run smoothly on dedicated gaming handhelds (Ayn Odin, Retroid Pocket, Anbernic, Logitech G Cloud) as well as smartphones, tablets, and Android TV devices.',
             faq_q2: 'How does controller navigation work?',
@@ -393,14 +531,13 @@
         const dict = i18n[lang];
         document.querySelectorAll('[data-i18n]').forEach((el) => {
             const key = el.getAttribute('data-i18n');
-            if (dict[key] !== undefined) {
-                el.innerHTML = dict[key];
-            }
+            if (dict[key] !== undefined) el.innerHTML = dict[key];
         });
         if (langTextEl) langTextEl.textContent = lang === 'es' ? 'EN' : 'ES';
         renderFeatureInspector(selectedFeatureIdx);
         renderRaSelection(selectedRaIdx);
         renderDs3Tab(activeDs3Tab);
+        updateConsoleCalculator();
     };
 
     document.getElementById('langToggleBtn')?.addEventListener('click', () => {
@@ -410,7 +547,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       5. Live OS Appearance Engine (Shell, Surface, Theme, Accent + Dock SVG)
+       6. Live Appearance Engine (Shell, Surface, Theme, Accent + Dock SVG)
        ---------------------------------------------------------------------- */
     const updateDockSvgStrokes = () => {
         document.querySelectorAll('#osUnifiedDock .dock-applet-btn').forEach((btn) => {
@@ -419,7 +556,7 @@
             const innerAccent = btn.querySelectorAll('.dock-inner-accent');
             const innerFill = btn.querySelectorAll('.dock-inner-fill');
             if (!outer) return;
-            const restColor = outer.getAttribute('data-rest-color') || '#00A8D6';
+            const restColor = outer.getAttribute('data-rest-color') || '#00A4D4';
             if (isActive) {
                 outer.setAttribute('stroke', 'url(#cosAccentRingGrad)');
                 innerAccent.forEach((p) => p.setAttribute('stroke', 'var(--accent)'));
@@ -432,18 +569,14 @@
         });
     };
 
-    // Hover preview on dock icon outer stroke -> morphs to accent gradient on hover too!
     document.querySelectorAll('#osUnifiedDock .dock-applet-btn').forEach((btn) => {
         btn.addEventListener('mouseenter', () => {
             const outer = btn.querySelector('.dock-outer-stroke');
             if (outer) outer.setAttribute('stroke', 'url(#cosAccentRingGrad)');
         });
-        btn.addEventListener('mouseleave', () => {
-            updateDockSvgStrokes();
-        });
+        btn.addEventListener('mouseleave', updateDockSvgStrokes);
     });
 
-    // Shell Style (Switch Horizon vs Cocoon 3DS)
     document.querySelectorAll('[data-shell-set]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const val = btn.getAttribute('data-shell-set');
@@ -456,7 +589,6 @@
         });
     });
 
-    // Surface Material (Opaque vs Glass)
     document.querySelectorAll('[data-surface-set]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const val = btn.getAttribute('data-surface-set');
@@ -469,7 +601,6 @@
         });
     });
 
-    // Accent Color Picker
     document.querySelectorAll('[data-accent-set]').forEach((swatch) => {
         swatch.addEventListener('click', () => {
             const accent = swatch.getAttribute('data-accent-set');
@@ -480,31 +611,24 @@
         });
     });
 
-    // Light / Dark Theme Toggle
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeToggleIcon = document.getElementById('themeToggleIcon');
     const toggleTheme = () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        if (themeToggleIcon) {
-            themeToggleIcon.className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
+        if (themeToggleIcon) themeToggleIcon.className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         playSfx('click1');
         showToast(next === 'dark'
             ? (currentLang === 'es' ? 'Tema: Negro Consola' : 'Theme: Basic Black')
             : (currentLang === 'es' ? 'Tema: Blanco Horizon' : 'Theme: Basic White'));
     };
-    themeToggleBtn?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
 
-    // SFX Toggle
     const sfxToggleBtn = document.getElementById('sfxToggleBtn');
     const sfxToggleIcon = document.getElementById('sfxToggleIcon');
     sfxToggleBtn?.addEventListener('click', () => {
         sfxEnabled = !sfxEnabled;
         sfxToggleBtn.classList.toggle('active-state', sfxEnabled);
-        if (sfxToggleIcon) {
-            sfxToggleIcon.className = sfxEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-        }
+        if (sfxToggleIcon) sfxToggleIcon.className = sfxEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
         if (sfxEnabled) playSfx('click1');
         showToast(sfxEnabled
             ? (currentLang === 'es' ? 'Sonidos táctiles activados' : 'Tactile UI sounds ON')
@@ -512,7 +636,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       6. Console View Switcher (6 Views + Hash Support + Keyboard L/R)
+       7. Console View Switcher (6 Views + Hash Support)
        ---------------------------------------------------------------------- */
     const views = Array.from(document.querySelectorAll('.os-view'));
     const dockBtns = Array.from(document.querySelectorAll('#osUnifiedDock [data-view-target]'));
@@ -525,9 +649,7 @@
 
         views.forEach((v, i) => {
             v.classList.remove('active', 'enter-right', 'enter-left');
-            if (i === idx) {
-                v.classList.add('active', dirClass);
-            }
+            if (i === idx) v.classList.add('active', dirClass);
         });
 
         dockBtns.forEach((b) => {
@@ -544,36 +666,174 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    dockBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            switchView(Number(btn.getAttribute('data-view-target')));
-        });
-    });
-
-    document.querySelectorAll('[data-jump-view]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            switchView(Number(btn.getAttribute('data-jump-view')));
-        });
-    });
-
+    dockBtns.forEach((btn) => btn.addEventListener('click', () => switchView(Number(btn.getAttribute('data-view-target')))));
+    document.querySelectorAll('[data-jump-view]').forEach((btn) => btn.addEventListener('click', () => switchView(Number(btn.getAttribute('data-jump-view')))));
     document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchView(0));
 
-    // Preserve old anchor URLs (#features, #neural-overlay, #achievements, #download, #faq, #about, #kofi)
-    const hashToView = {
-        '#features': 1,
-        '#neural-overlay': 2,
-        '#achievements': 3,
-        '#download': 4,
-        '#faq': 5,
-        '#about': 5,
-        '#kofi': 5
-    };
+    const hashToView = { '#features': 1, '#neural-overlay': 2, '#achievements': 3, '#download': 4, '#faq': 5, '#about': 5, '#kofi': 5 };
     if (window.location.hash && hashToView[window.location.hash] !== undefined) {
         switchView(hashToView[window.location.hash], false);
     }
 
     /* ----------------------------------------------------------------------
-       7. Home Interactive COS OS Simulator + Nintendo 3DS Options Modal
+       8. Interactive Slide-Over Console Drawers (Profile, Guide, Devices, Shortcuts)
+       ---------------------------------------------------------------------- */
+    const drawerBackdrop = document.getElementById('osDrawerBackdrop');
+    const drawerIcon = document.getElementById('osDrawerIcon');
+    const drawerTitle = document.getElementById('osDrawerTitle');
+    const drawerSub = document.getElementById('osDrawerSubtitle');
+    const drawerBody = document.getElementById('osDrawerBody');
+
+    const openDrawer = (type) => {
+        if (!drawerBackdrop || !drawerBody) return;
+        const isEs = currentLang === 'es';
+        let icon = 'fa-rocket';
+        let title = '';
+        let sub = '';
+        let html = '';
+
+        if (type === 'profile') {
+            icon = 'fa-user-astronaut';
+            title = isEs ? 'Perfil del Jugador' : 'Player Profile';
+            sub = 'COS OS • v1.1.0 Platinum';
+            html = `
+                <div class="hub-tool-card" style="gap:10px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                        <strong style="font-size:0.95rem;">Austin • Handheld Player</strong>
+                        <span class="version-pill">LVL 24</span>
+                    </div>
+                    <div class="hw-stats-grid">
+                        <div class="hw-stat-card" style="padding:10px;">
+                            <div class="hw-stat-meta"><span>${isEs ? 'Tiempo total' : 'Total playtime'}</span><strong>112h 32m</strong></div>
+                        </div>
+                        <div class="hw-stat-card" style="padding:10px;">
+                            <div class="hw-stat-meta"><span>${isEs ? 'Logros RA' : 'RA Trophies'}</span><strong>148 🏆</strong></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer-step-card">
+                    <span class="drawer-step-num"><i class="fa-solid fa-gamepad"></i></span>
+                    <div>
+                        <strong style="font-size:0.86rem;">${isEs ? 'Juego más jugado' : 'Most played title'}</strong>
+                        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Chrono Meadow • 41h 05m</p>
+                    </div>
+                </div>
+                <div class="drawer-step-card">
+                    <span class="drawer-step-num"><i class="fa-solid fa-palette"></i></span>
+                    <div>
+                        <strong style="font-size:0.86rem;">${isEs ? 'Personalización en vivo' : 'Live customization'}</strong>
+                        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">${isEs ? 'Cambia entre Switch / 3DS, Opaco / Glass y 6 colores de acento desde la barra superior.' : 'Switch between Switch / 3DS, Opaque / Glass, and 6 accent colors in the top bar.'}</p>
+                    </div>
+                </div>
+            `;
+        } else if (type === 'guide') {
+            icon = 'fa-list-check';
+            title = isEs ? 'Guía Rápida de Inicio' : 'Quick Start Guide';
+            sub = isEs ? 'Configura tu consola en 4 pasos' : 'Set up your console in 4 steps';
+            const steps = isEs ? [
+                ['Instala COS Launcher', 'Descárgalo gratis desde Google Play Store (Android 9.0+, 100% sin anuncios).'],
+                ['Agrega tus consolas y ROMs', 'Selecciona las carpetas de tus juegos y asigna tus emuladores instalados.'],
+                ['Descarga carátulas y logros', 'Conecta ScreenScraper / SteamGridDB y tu cuenta de RetroAchievements.'],
+                ['Juega con tu mando + COS HUB', 'Usa cruceta, sticks y abre COS HUB en partida para ajustes rápidos.']
+            ] : [
+                ['Install COS Launcher', 'Download free from Google Play Store (Android 9.0+, 100% ad-free).'],
+                ['Add consoles & ROM folders', 'Pick your game directories and link your installed emulators.'],
+                ['Fetch artwork & trophies', 'Connect ScreenScraper / SteamGridDB and your RetroAchievements account.'],
+                ['Play with gamepad + COS HUB', 'Navigate natively and summon COS HUB in-game for quick controls.']
+            ];
+            html = steps.map((s, i) => `
+                <div class="drawer-step-card">
+                    <span class="drawer-step-num">${i + 1}</span>
+                    <div>
+                        <strong style="font-size:0.88rem;">${s[0]}</strong>
+                        <p style="font-size:0.79rem;color:var(--text-secondary);margin-top:3px;line-height:1.45;">${s[1]}</p>
+                    </div>
+                </div>
+            `).join('') + `
+                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="cos-btn cos-btn-primary" style="width:100%;margin-top:4px;">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span>${isEs ? 'Ir a Google Play Store' : 'Open Google Play Store'}</span>
+                </a>
+            `;
+        } else if (type === 'devices') {
+            icon = 'fa-mobile-screen';
+            title = isEs ? 'Dispositivos Compatibles' : 'Supported Devices';
+            sub = 'Android 9.0 (Pie) → Android 15+';
+            const devs = isEs ? [
+                ['Ayn Odin / Odin 2', 'Soporte nativo completo de sticks, gatillos y modo consola.'],
+                ['Retroid Pocket (3+ / 4 / 5)', 'Optimizado para pantallas panorámicas portátiles y 60 FPS fluidos.'],
+                ['Anbernic Android (RG556 / Cube)', 'Navegación total con cruceta y accesos rápidos en partida.'],
+                ['Logitech G Cloud & Tablets', 'Interfaz adaptable en fila 1×N o cuadrícula completa 2×/3×.'],
+                ['Smartphones + Mando USB-C/BT', 'Compatible con Backbone, Razer Kishi, DualSense y mandos Xbox.'],
+                ['Android TV / TV Box', 'Control total desde el sofá sin necesidad de tocar pantalla.']
+            ] : [
+                ['Ayn Odin / Odin 2', 'Full native analog stick, trigger, and console-mode navigation.'],
+                ['Retroid Pocket (3+ / 4 / 5)', 'Tuned for widescreen handheld displays and smooth 60 FPS browsing.'],
+                ['Anbernic Android (RG556 / Cube)', 'Complete D-pad navigation with quick in-game overlay tools.'],
+                ['Logitech G Cloud & Tablets', 'Adaptive 1×N horizontal row or full-height 2×/3× grid layouts.'],
+                ['Smartphones + USB-C/BT Pads', 'Works seamlessly with Backbone, Razer Kishi, DualSense & Xbox pads.'],
+                ['Android TV / TV Boxes', 'Couch-friendly navigation with zero touchscreen dependency.']
+            ];
+            html = devs.map((d) => `
+                <div class="drawer-step-card">
+                    <span class="drawer-step-num"><i class="fa-solid fa-check"></i></span>
+                    <div>
+                        <strong style="font-size:0.86rem;">${d[0]}</strong>
+                        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;line-height:1.42;">${d[1]}</p>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            icon = 'fa-gamepad';
+            title = isEs ? 'Atajos de Mando & Overlay' : 'Gamepad & Overlay Shortcuts';
+            sub = 'COS OS + COS HUB';
+            const keys = isEs ? [
+                ['L1 / R1', 'Cambiar rápidamente entre pestañas del sistema y COS HUB'],
+                ['Cruceta / Stick', 'Desplazar foco por juegos, logros y ajustes'],
+                ['Botón A', 'Iniciar juego o confirmar acción seleccionada'],
+                ['Botón + / Start', 'Abrir ventana de opciones estilo Nintendo 3DS'],
+                ['Botón Y', 'Marcar o quitar juego de favoritos']
+            ] : [
+                ['L1 / R1', 'Quickly switch between system and COS HUB tabs'],
+                ['D-Pad / Stick', 'Move focus across games, trophies, and settings'],
+                ['Button A', 'Launch selected game or confirm action'],
+                ['Button + / Start', 'Open Nintendo 3DS style game options window'],
+                ['Button Y', 'Toggle favorite status on selected game']
+            ];
+            html = keys.map((k) => `
+                <div class="drawer-step-card" style="align-items:center;">
+                    <span class="version-pill" style="min-width:86px;">${k[0]}</span>
+                    <span style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);">${k[1]}</span>
+                </div>
+            `).join('');
+        }
+
+        if (drawerIcon) drawerIcon.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+        if (drawerTitle) drawerTitle.textContent = title;
+        if (drawerSub) drawerSub.textContent = sub;
+        drawerBody.innerHTML = html;
+        drawerBackdrop.classList.add('open');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+        playSfx('open', 0.6);
+    };
+
+    const closeDrawer = () => {
+        if (!drawerBackdrop || !drawerBackdrop.classList.contains('open')) return;
+        drawerBackdrop.classList.remove('open');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+        playSfx('click2', 0.6);
+    };
+
+    document.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+        btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+    });
+    document.getElementById('osDrawerCloseBtn')?.addEventListener('click', closeDrawer);
+    drawerBackdrop?.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer();
+    });
+
+    /* ----------------------------------------------------------------------
+       9. Home Interactive COS OS Simulator + Nintendo 3DS Options Modal
        ---------------------------------------------------------------------- */
     const simTiles = Array.from(document.querySelectorAll('.sim-game-tile'));
     const simStage = document.getElementById('simGamesStage');
@@ -606,9 +866,7 @@
         }
         if (simSplashTitle) simSplashTitle.textContent = tile.dataset.title;
         simSplash.classList.add('active');
-        setTimeout(() => {
-            simSplash.classList.remove('active');
-        }, 1450);
+        setTimeout(() => simSplash.classList.remove('active'), 1450);
     };
 
     const toggleFavSimGame = () => {
@@ -616,18 +874,13 @@
         if (!tile) return;
         const isFav = tile.classList.toggle('is-fav');
         playSfx('click1');
-        showToast(isFav
-            ? `${tile.dataset.title} ★`
-            : (currentLang === 'es' ? `Quitado de favoritos` : `Removed from favorites`));
+        showToast(isFav ? `${tile.dataset.title} ★` : (currentLang === 'es' ? 'Quitado de favoritos' : 'Removed from favorites'));
     };
 
     simTiles.forEach((tile, idx) => {
         tile.addEventListener('click', () => {
-            if (focusedGameIdx === idx) {
-                launchSimGame();
-            } else {
-                focusSimGame(idx);
-            }
+            if (focusedGameIdx === idx) launchSimGame();
+            else focusSimGame(idx);
         });
     });
 
@@ -648,7 +901,7 @@
     document.getElementById('simLaunchBtn')?.addEventListener('click', launchSimGame);
     document.getElementById('simFavBtn')?.addEventListener('click', toggleFavSimGame);
 
-    // Nintendo 3DS Style Game Options Modal
+    // Nintendo 3DS Modal
     const ds3Backdrop = document.getElementById('ds3ModalBackdrop');
     const ds3Body = document.getElementById('ds3ModalBody');
     const ds3Tabs = Array.from(document.querySelectorAll('[data-ds3-tab]'));
@@ -656,56 +909,16 @@
 
     const ds3TabActions = {
         es: [
-            [
-                { icon: 'fa-pen', label: 'Renombrar título' },
-                { icon: 'fa-star', label: 'Alternar favorito' },
-                { icon: 'fa-clock', label: 'Registro de actividad' },
-                { icon: 'fa-trophy', label: 'Ver logros RA' }
-            ],
-            [
-                { icon: 'fa-wand-magic-sparkles', label: 'Scraping automático' },
-                { icon: 'fa-image', label: 'Cambiar carátula' },
-                { icon: 'fa-panorama', label: 'Cambiar banner' },
-                { icon: 'fa-clapperboard', label: 'Video de inicio' }
-            ],
-            [
-                { icon: 'fa-microchip', label: 'Elegir núcleo / emulador' },
-                { icon: 'fa-band-aid', label: 'Parchear ROM (IPS/BPS)' },
-                { icon: 'fa-gamepad', label: 'Perfil de control' },
-                { icon: 'fa-bolt', label: 'Lanzamiento directo' }
-            ],
-            [
-                { icon: 'fa-folder-open', label: 'Ver ruta del archivo' },
-                { icon: 'fa-cloud-arrow-up', label: 'Exportar copia local' },
-                { icon: 'fa-eye-slash', label: 'Ocultar de la fila' },
-                { icon: 'fa-rotate-left', label: 'Restablecer caché' }
-            ]
+            [{ icon: 'fa-pen', label: 'Renombrar título' }, { icon: 'fa-star', label: 'Alternar favorito' }, { icon: 'fa-clock', label: 'Registro de actividad' }, { icon: 'fa-trophy', label: 'Ver logros RA' }],
+            [{ icon: 'fa-wand-magic-sparkles', label: 'Scraping automático' }, { icon: 'fa-image', label: 'Cambiar carátula' }, { icon: 'fa-panorama', label: 'Cambiar banner' }, { icon: 'fa-clapperboard', label: 'Video de inicio' }],
+            [{ icon: 'fa-microchip', label: 'Elegir núcleo / emulador' }, { icon: 'fa-band-aid', label: 'Parchear ROM (IPS/BPS)' }, { icon: 'fa-gamepad', label: 'Perfil de control' }, { icon: 'fa-bolt', label: 'Lanzamiento directo' }],
+            [{ icon: 'fa-folder-open', label: 'Ver ruta del archivo' }, { icon: 'fa-cloud-arrow-up', label: 'Exportar copia local' }, { icon: 'fa-eye-slash', label: 'Ocultar de la fila' }, { icon: 'fa-rotate-left', label: 'Restablecer caché' }]
         ],
         en: [
-            [
-                { icon: 'fa-pen', label: 'Rename title' },
-                { icon: 'fa-star', label: 'Toggle favorite' },
-                { icon: 'fa-clock', label: 'Activity log' },
-                { icon: 'fa-trophy', label: 'View RA trophies' }
-            ],
-            [
-                { icon: 'fa-wand-magic-sparkles', label: 'Auto-scrape art' },
-                { icon: 'fa-image', label: 'Change box art' },
-                { icon: 'fa-panorama', label: 'Change banner' },
-                { icon: 'fa-clapperboard', label: 'Startup video' }
-            ],
-            [
-                { icon: 'fa-microchip', label: 'Choose core / emulator' },
-                { icon: 'fa-band-aid', label: 'Patch ROM (IPS/BPS)' },
-                { icon: 'fa-gamepad', label: 'Controller profile' },
-                { icon: 'fa-bolt', label: 'Direct launch' }
-            ],
-            [
-                { icon: 'fa-folder-open', label: 'Inspect file path' },
-                { icon: 'fa-cloud-arrow-up', label: 'Export local backup' },
-                { icon: 'fa-eye-slash', label: 'Hide from row' },
-                { icon: 'fa-rotate-left', label: 'Reset cache' }
-            ]
+            [{ icon: 'fa-pen', label: 'Rename title' }, { icon: 'fa-star', label: 'Toggle favorite' }, { icon: 'fa-clock', label: 'Activity log' }, { icon: 'fa-trophy', label: 'View RA trophies' }],
+            [{ icon: 'fa-wand-magic-sparkles', label: 'Auto-scrape art' }, { icon: 'fa-image', label: 'Change box art' }, { icon: 'fa-panorama', label: 'Change banner' }, { icon: 'fa-clapperboard', label: 'Startup video' }],
+            [{ icon: 'fa-microchip', label: 'Choose core / emulator' }, { icon: 'fa-band-aid', label: 'Patch ROM (IPS/BPS)' }, { icon: 'fa-gamepad', label: 'Controller profile' }, { icon: 'fa-bolt', label: 'Direct launch' }],
+            [{ icon: 'fa-folder-open', label: 'Inspect file path' }, { icon: 'fa-cloud-arrow-up', label: 'Export local backup' }, { icon: 'fa-eye-slash', label: 'Hide from row' }, { icon: 'fa-rotate-left', label: 'Reset cache' }]
         ]
     };
 
@@ -733,8 +946,7 @@
         if (!tile || !ds3Backdrop) return;
         document.getElementById('ds3GameTitle').textContent = tile.dataset.title;
         document.getElementById('ds3GameMeta').textContent = `Nintendo 3DS Options • ${tile.dataset.time}`;
-        const badge = document.getElementById('ds3CartridgeBadge');
-        badge.style.background = tile.dataset.color;
+        document.getElementById('ds3CartridgeBadge').style.background = tile.dataset.color;
         document.getElementById('ds3CartridgeIcon').className = `fa-solid ${tile.dataset.icon}`;
         renderDs3Tab(0);
         ds3Backdrop.classList.add('open');
@@ -753,22 +965,12 @@
     document.getElementById('simOpen3dsBtn')?.addEventListener('click', openDs3Modal);
     document.getElementById('ds3CloseBtn')?.addEventListener('click', closeDs3Modal);
     document.getElementById('ds3ModalFavBtn')?.addEventListener('click', toggleFavSimGame);
-    document.getElementById('ds3LaunchNowBtn')?.addEventListener('click', () => {
-        closeDs3Modal();
-        launchSimGame();
-    });
-    ds3Backdrop?.addEventListener('click', (e) => {
-        if (e.target === ds3Backdrop) closeDs3Modal();
-    });
-    ds3Tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            playSfx('click1');
-            renderDs3Tab(Number(btn.getAttribute('data-ds3-tab')));
-        });
-    });
+    document.getElementById('ds3LaunchNowBtn')?.addEventListener('click', () => { closeDs3Modal(); launchSimGame(); });
+    ds3Backdrop?.addEventListener('click', (e) => { if (e.target === ds3Backdrop) closeDs3Modal(); });
+    ds3Tabs.forEach((btn) => btn.addEventListener('click', () => { playSfx('click1'); renderDs3Tab(Number(btn.getAttribute('data-ds3-tab'))); }));
 
     /* ----------------------------------------------------------------------
-       8. Features Interactive Master-Detail Inspector (8 Micro-Demos)
+       10. Features Interactive Master-Detail Lab (8 Playable Micro-Demos)
        ---------------------------------------------------------------------- */
     const featureTiles = Array.from(document.querySelectorAll('#featuresDeck .feature-tile'));
     const inspectorCanvas = document.getElementById('inspectorDemoCanvas');
@@ -792,54 +994,67 @@
     const renderFeatureDemo = (idx) => {
         if (!inspectorCanvas) return;
         const isEs = currentLang === 'es';
+
         if (idx === 0) {
             inspectorCanvas.innerHTML = `
                 <div class="demo-gamepad-pad">
                     <div class="demo-dpad">
-                        <div></div><div class="demo-dpad-cell" data-k="up">▲</div><div></div>
-                        <div class="demo-dpad-cell" data-k="left">◀</div><div class="demo-dpad-cell lit">●</div><div class="demo-dpad-cell" data-k="right">▶</div>
-                        <div></div><div class="demo-dpad-cell" data-k="down">▼</div><div></div>
+                        <div></div><div class="demo-dpad-cell" data-lbl="D-Pad ↑">▲</div><div></div>
+                        <div class="demo-dpad-cell" data-lbl="D-Pad ←">◀</div><div class="demo-dpad-cell lit" data-lbl="Stick">●</div><div class="demo-dpad-cell" data-lbl="D-Pad →">▶</div>
+                        <div></div><div class="demo-dpad-cell" data-lbl="D-Pad ↓">▼</div><div></div>
                     </div>
                     <div class="demo-abxy">
-                        <div></div><button type="button" class="demo-btn-dot" data-ab="X">X</button><div></div>
-                        <button type="button" class="demo-btn-dot" data-ab="Y">Y</button><div></div><button type="button" class="demo-btn-dot lit" data-ab="A">A</button>
-                        <div></div><button type="button" class="demo-btn-dot" data-ab="B">B</button><div></div>
+                        <div></div><button type="button" class="demo-btn-dot" data-lbl="X">X</button><div></div>
+                        <button type="button" class="demo-btn-dot" data-lbl="Y">Y</button><div></div><button type="button" class="demo-btn-dot lit" data-lbl="A">A</button>
+                        <div></div><button type="button" class="demo-btn-dot" data-lbl="B">B</button><div></div>
                     </div>
                 </div>
-                <span style="font-size:0.75rem;font-weight:800;color:var(--text-secondary);">${isEs ? 'Toca los botones para probar la respuesta táctil' : 'Tap buttons to test tactile controller response'}</span>
+                <span id="demoPadReadout" style="font-size:0.76rem;font-weight:800;color:var(--accent);">
+                    ${isEs ? 'Entrada activa: Botón A (Confirmar)' : 'Active input: Button A (Confirm)'}
+                </span>
             `;
             inspectorCanvas.querySelectorAll('.demo-btn-dot, .demo-dpad-cell').forEach((b) => {
                 b.addEventListener('click', () => {
                     inspectorCanvas.querySelectorAll('.lit').forEach((x) => x.classList.remove('lit'));
                     b.classList.add('lit');
+                    const ro = document.getElementById('demoPadReadout');
+                    if (ro) ro.textContent = `${isEs ? 'Entrada activa:' : 'Active input:'} ${b.dataset.lbl}`;
                     playSfx('click1');
                 });
             });
         } else if (idx === 1) {
             inspectorCanvas.innerHTML = `
-                <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+                <div style="width:100%;display:flex;flex-direction:column;gap:11px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                        <strong style="font-size:0.88rem;"><i class="fa-solid fa-trophy" style="color:#F59E0B;"></i> RetroAchievements • rcheevos</strong>
+                        <strong style="display:inline-flex;align-items:center;gap:7px;font-size:0.86rem;"><i class="fa-solid fa-trophy" style="color:#F59E0B;"></i> RetroAchievements • rcheevos</strong>
                         <span class="ra-pts-pill">250 PTS</span>
                     </div>
                     <div class="demo-progress-bar"><div class="demo-progress-fill" style="width:72%;"></div></div>
-                    <button type="button" class="sim-prompt-btn" style="align-self:flex-start;" id="jumpToRaDemo">
-                        <span class="nintendo-badge-key">A</span> ${isEs ? 'Abrir panel de logros' : 'Open achievements panel'}
-                    </button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="sim-prompt-btn" id="demoSimAchBtn">
+                            <i class="fa-solid fa-bell"></i> ${isEs ? 'Simular logro' : 'Simulate trophy'}
+                        </button>
+                        <button type="button" class="sim-prompt-btn" id="jumpToRaDemo">
+                            <span class="nintendo-badge-key">A</span> ${isEs ? 'Abrir Logros' : 'Open Trophies'}
+                        </button>
+                    </div>
                 </div>
             `;
+            document.getElementById('demoSimAchBtn')?.addEventListener('click', () => {
+                triggerAchievementPopup(isEs ? 'Corona Legendaria' : 'Legendary Crown', '30 PTS', 'fa-crown');
+            });
             document.getElementById('jumpToRaDemo')?.addEventListener('click', () => switchView(3));
         } else if (idx === 2) {
             inspectorCanvas.innerHTML = `
                 <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;">
                         <span class="mini-tag-pill"><i class="fa-solid fa-volume-high"></i> ${isEs ? 'Volumen' : 'Volume'}</span>
                         <span class="mini-tag-pill"><i class="fa-solid fa-sun"></i> ${isEs ? 'Brillo' : 'Brightness'}</span>
                         <span class="mini-tag-pill"><i class="fa-solid fa-music"></i> ${isEs ? 'Música' : 'Music'}</span>
                         <span class="mini-tag-pill"><i class="fa-solid fa-microchip"></i> CPU 42°C</span>
                     </div>
                     <button type="button" class="sim-prompt-btn" id="jumpToHubDemo">
-                        <span class="nintendo-badge-key">A</span> ${isEs ? 'Probar COS HUB interactivo' : 'Try interactive COS HUB'}
+                        <span class="nintendo-badge-key">A</span> ${isEs ? 'Probar COS HUB de 7 pestañas' : 'Try 7-tab COS HUB'}
                     </button>
                 </div>
             `;
@@ -847,74 +1062,153 @@
         } else if (idx === 3) {
             inspectorCanvas.innerHTML = `
                 <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
-                    <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:800;">
+                    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:800;">
                         <span><i class="fa-solid fa-cloud-arrow-down" style="color:var(--accent);"></i> ScreenScraper & SteamGridDB</span>
-                        <span id="scrapePct">100%</span>
+                        <span id="scrapeStatus" style="color:var(--accent);">${isEs ? 'Listo' : 'Ready'}</span>
                     </div>
-                    <div class="demo-progress-bar"><div class="demo-progress-fill" id="scrapeBar" style="width:100%;"></div></div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <span class="mini-tag-pill">HD BoxArt</span>
-                        <span class="mini-tag-pill">ClearLogo</span>
-                        <span class="mini-tag-pill">${isEs ? 'Copia .zip' : 'Backup .zip'}</span>
+                    <div class="demo-progress-bar"><div class="demo-progress-fill" id="scrapeBar" style="width:35%;"></div></div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <span class="mini-tag-pill">HD BoxArt</span>
+                            <span class="mini-tag-pill">ClearLogo</span>
+                            <span class="mini-tag-pill">Backup .zip</span>
+                        </div>
+                        <button type="button" class="sim-prompt-btn" id="runScrapeSim">
+                            <i class="fa-solid fa-rotate"></i> ${isEs ? 'Escanear' : 'Scan'}
+                        </button>
                     </div>
                 </div>
             `;
+            document.getElementById('runScrapeSim')?.addEventListener('click', () => {
+                playSfx('click1');
+                const bar = document.getElementById('scrapeBar');
+                const st = document.getElementById('scrapeStatus');
+                if (bar) bar.style.width = '100%';
+                if (st) st.textContent = isEs ? '100% • Recursos guardados' : '100% • Assets saved';
+            });
         } else if (idx === 4) {
-            const heights = [42, 74, 58, 90, 66, 82, 48];
-            const days = isEs ? ['L', 'M', 'X', 'J', 'V', 'S', 'D'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+            const days = isEs
+                ? [{ d: 'L', h: 42, lbl: '1h 20m • Skyward Kart DX' }, { d: 'M', h: 74, lbl: '2h 45m • Aetherium: Zero' }, { d: 'X', h: 58, lbl: '2h 05m • Chrono Meadow' }, { d: 'J', h: 92, lbl: '3h 40m • Chrono Meadow' }, { d: 'V', h: 66, lbl: '2h 15m • Starlight Odyssey' }, { d: 'S', h: 84, lbl: '3h 10m • Aetherium: Zero' }, { d: 'D', h: 52, lbl: '1h 50m • Ocean Breeze Golf' }]
+                : [{ d: 'M', h: 42, lbl: '1h 20m • Skyward Kart DX' }, { d: 'T', h: 74, lbl: '2h 45m • Aetherium: Zero' }, { d: 'W', h: 58, lbl: '2h 05m • Chrono Meadow' }, { d: 'T', h: 92, lbl: '3h 40m • Chrono Meadow' }, { d: 'F', h: 66, lbl: '2h 15m • Starlight Odyssey' }, { d: 'S', h: 84, lbl: '3h 10m • Aetherium: Zero' }, { d: 'S', h: 52, lbl: '1h 50m • Ocean Breeze Golf' }];
             inspectorCanvas.innerHTML = `
                 <div class="demo-bars">
-                    ${heights.map((h, i) => `
-                        <div class="demo-bar-col">
-                            <div class="demo-bar-fill" style="height:${h}%;"></div>
-                            <span>${days[i]}</span>
-                        </div>
+                    ${days.map((item, i) => `
+                        <button type="button" class="demo-bar-col ${i === 3 ? 'active' : ''}" data-day-idx="${i}">
+                            <div class="demo-bar-fill" style="height:${item.h}%;"></div>
+                            <span>${item.d}</span>
+                        </button>
                     `).join('')}
                 </div>
-                <span style="font-size:0.76rem;font-weight:800;color:var(--accent);">${isEs ? 'Activity Log semanal • 23h 32m' : 'Weekly Activity Log • 23h 32m'}</span>
+                <span id="demoActivityReadout" style="font-size:0.76rem;font-weight:800;color:var(--accent);">${days[3].lbl}</span>
             `;
+            inspectorCanvas.querySelectorAll('.demo-bar-col').forEach((col) => {
+                col.addEventListener('click', () => {
+                    playSfx('click1', 0.5);
+                    inspectorCanvas.querySelectorAll('.demo-bar-col').forEach((c) => c.classList.remove('active'));
+                    col.classList.add('active');
+                    const d = days[Number(col.dataset.dayIdx)];
+                    const ro = document.getElementById('demoActivityReadout');
+                    if (ro && d) ro.textContent = d.lbl;
+                });
+            });
         } else if (idx === 5) {
+            const cats = isEs
+                ? { hand: ['PPSSPP • Oficial', 'MelonDS • Oficial', 'Pizza Boy • Oficial'], home: ['Dolphin • Oficial', 'DuckStation • Oficial', 'RetroArch • Oficial'] }
+                : { hand: ['PPSSPP • Official', 'MelonDS • Official', 'Pizza Boy • Official'], home: ['Dolphin • Official', 'DuckStation • Official', 'RetroArch • Official'] };
             inspectorCanvas.innerHTML = `
-                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                    <div class="hub-tool-card" style="flex-direction:row;justify-content:space-between;align-items:center;">
-                        <span style="font-size:0.8rem;font-weight:800;"><i class="fa-solid fa-circle-check" style="color:#10B981;"></i> RetroArch / Dolphin / PPSSPP</span>
-                        <span class="version-pill">${isEs ? 'Oficial' : 'Official'}</span>
+                <div style="width:100%;display:flex;flex-direction:column;gap:9px;">
+                    <div class="os-seg-toggle" style="align-self:center;">
+                        <button type="button" class="os-seg-btn active" data-emu-cat="hand">${isEs ? 'Portátiles' : 'Handhelds'}</button>
+                        <button type="button" class="os-seg-btn" data-emu-cat="home">${isEs ? 'Sobremesa' : 'Home Consoles'}</button>
                     </div>
-                    <span style="font-size:0.75rem;color:var(--text-secondary);font-weight:700;text-align:center;">
-                        ${isEs ? 'Acceso directo a repositorios y descargas oficiales.' : 'Direct access to official emulator releases.'}
-                    </span>
+                    <div id="emuCatList" style="display:flex;flex-direction:column;gap:6px;">
+                        ${cats.hand.map((e) => `<div class="hub-tool-card" style="flex-direction:row;justify-content:space-between;align-items:center;padding:8px 11px;"><span style="font-size:0.77rem;font-weight:800;"><i class="fa-solid fa-circle-check" style="color:#10B981;"></i> ${e}</span><span class="version-pill">OK</span></div>`).join('')}
+                    </div>
                 </div>
             `;
+            inspectorCanvas.querySelectorAll('[data-emu-cat]').forEach((b) => {
+                b.addEventListener('click', () => {
+                    playSfx('click1');
+                    inspectorCanvas.querySelectorAll('[data-emu-cat]').forEach((x) => x.classList.remove('active'));
+                    b.classList.add('active');
+                    const list = cats[b.dataset.emuCat];
+                    const el = document.getElementById('emuCatList');
+                    if (el) el.innerHTML = list.map((e) => `<div class="hub-tool-card" style="flex-direction:row;justify-content:space-between;align-items:center;padding:8px 11px;"><span style="font-size:0.77rem;font-weight:800;"><i class="fa-solid fa-circle-check" style="color:#10B981;"></i> ${e}</span><span class="version-pill">OK</span></div>`).join('');
+                });
+            });
         } else if (idx === 6) {
             inspectorCanvas.innerHTML = `
                 <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
-                    <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:800;">
-                        <span>IPS / BPS / xDelta</span>
-                        <span id="patchStatus" style="color:var(--accent);">${isEs ? 'Listo para parchear' : 'Ready to patch'}</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div class="os-seg-toggle">
+                            <button type="button" class="os-seg-btn active" data-pf="IPS">IPS</button>
+                            <button type="button" class="os-seg-btn" data-pf="BPS">BPS</button>
+                            <button type="button" class="os-seg-btn" data-pf="xDelta">xDelta</button>
+                        </div>
+                        <span id="patchStatus" style="font-size:0.75rem;font-weight:800;color:var(--accent);">${isEs ? 'Listo' : 'Ready'}</span>
                     </div>
-                    <div class="demo-progress-bar"><div class="demo-progress-fill" id="patchFill" style="width:24%;"></div></div>
+                    <div class="demo-progress-bar"><div class="demo-progress-fill" id="patchFill" style="width:18%;"></div></div>
                     <button type="button" class="sim-prompt-btn" id="runPatchSim" style="align-self:flex-start;">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> ${isEs ? 'Simular parcheo en vivo' : 'Simulate live patch'}
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ${isEs ? 'Aplicar parche en vivo' : 'Apply live patch'}
                     </button>
                 </div>
             `;
+            let pf = 'IPS';
+            inspectorCanvas.querySelectorAll('[data-pf]').forEach((b) => {
+                b.addEventListener('click', () => {
+                    playSfx('click1');
+                    pf = b.dataset.pf;
+                    inspectorCanvas.querySelectorAll('[data-pf]').forEach((x) => x.classList.remove('active'));
+                    b.classList.add('active');
+                    const bar = document.getElementById('patchFill');
+                    const st = document.getElementById('patchStatus');
+                    if (bar) bar.style.width = '18%';
+                    if (st) st.textContent = `${pf} ${isEs ? 'listo' : 'ready'}`;
+                });
+            });
             document.getElementById('runPatchSim')?.addEventListener('click', () => {
-                playSfx('click1');
+                playSfx('open', 0.6);
                 const bar = document.getElementById('patchFill');
                 const st = document.getElementById('patchStatus');
                 if (bar) bar.style.width = '100%';
-                if (st) st.textContent = isEs ? '¡Parche aplicado!' : 'Patch applied!';
+                if (st) st.textContent = `${pf} ✓ CRC OK`;
             });
         } else {
             inspectorCanvas.innerHTML = `
-                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
-                    <div class="eshop-icon" style="width:56px;height:56px;font-size:1.4rem;">
-                        <i class="fa-solid fa-clapperboard"></i>
-                    </div>
-                    <strong style="font-family:var(--font-display);font-size:0.95rem;">${isEs ? 'Intro cinematográfica por consola' : 'Per-console cinematic boot clip'}</strong>
+                <div class="demo-boot-stage" id="demoBootStage">
+                    <i class="fa-solid fa-clapperboard" style="font-size:1.35rem;color:var(--accent-2);"></i>
+                    <strong id="bootLabel" style="font-family:var(--font-display);font-size:0.9rem;">Horizon Boot Intro</strong>
                     <div class="nintendo-3dots"><span></span><span></span><span></span></div>
                 </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                    <div class="os-seg-toggle">
+                        <button type="button" class="os-seg-btn active" data-boot="Horizon Boot Intro">Horizon</button>
+                        <button type="button" class="os-seg-btn" data-boot="Aero Glass Intro">Aero</button>
+                        <button type="button" class="os-seg-btn" data-boot="3DS Classic Chime">3DS</button>
+                    </div>
+                    <button type="button" class="sim-prompt-btn" id="playBootSim">
+                        <i class="fa-solid fa-play"></i> ${isEs ? 'Reproducir' : 'Preview'}
+                    </button>
+                </div>
             `;
+            inspectorCanvas.querySelectorAll('[data-boot]').forEach((b) => {
+                b.addEventListener('click', () => {
+                    playSfx('click1');
+                    inspectorCanvas.querySelectorAll('[data-boot]').forEach((x) => x.classList.remove('active'));
+                    b.classList.add('active');
+                    const lbl = document.getElementById('bootLabel');
+                    if (lbl) lbl.textContent = b.dataset.boot;
+                });
+            });
+            document.getElementById('playBootSim')?.addEventListener('click', () => {
+                playSfx('open', 0.7);
+                const st = document.getElementById('demoBootStage');
+                if (st) {
+                    st.classList.remove('booting');
+                    void st.offsetWidth;
+                    st.classList.add('booting');
+                }
+            });
         }
     };
 
@@ -926,30 +1220,16 @@
         if (inspectorTitle) inspectorTitle.textContent = dict[meta.keyT];
         if (inspectorDesc) inspectorDesc.textContent = dict[meta.keyD];
         if (inspectorCounter) inspectorCounter.textContent = `0${selectedFeatureIdx + 1} / 0${featureMeta.length}`;
-        if (inspectorBadge) {
-            inspectorBadge.innerHTML = `<i class="fa-solid ${meta.icon}"></i><span>${currentLang === 'es' ? 'INTERACTIVO' : 'INTERACTIVE'}</span>`;
-        }
+        if (inspectorBadge) inspectorBadge.innerHTML = `<i class="fa-solid ${meta.icon}"></i><span>${currentLang === 'es' ? 'INTERACTIVO' : 'INTERACTIVE'}</span>`;
         renderFeatureDemo(selectedFeatureIdx);
     };
 
-    featureTiles.forEach((tile) => {
-        tile.addEventListener('click', () => {
-            playSfx('click1');
-            renderFeatureInspector(Number(tile.getAttribute('data-feat-idx')));
-        });
-    });
-
-    document.getElementById('inspectorPrevBtn')?.addEventListener('click', () => {
-        playSfx('click1');
-        renderFeatureInspector(selectedFeatureIdx - 1);
-    });
-    document.getElementById('inspectorNextBtn')?.addEventListener('click', () => {
-        playSfx('click1');
-        renderFeatureInspector(selectedFeatureIdx + 1);
-    });
+    featureTiles.forEach((tile) => tile.addEventListener('click', () => { playSfx('click1'); renderFeatureInspector(Number(tile.getAttribute('data-feat-idx'))); }));
+    document.getElementById('inspectorPrevBtn')?.addEventListener('click', () => { playSfx('click1'); renderFeatureInspector(selectedFeatureIdx - 1); });
+    document.getElementById('inspectorNextBtn')?.addEventListener('click', () => { playSfx('click1'); renderFeatureInspector(selectedFeatureIdx + 1); });
 
     /* ----------------------------------------------------------------------
-       9. COS HUB Live Interactive 7-Tab Overlay + Real Audio Player
+       11. COS HUB 7-Tab Overlay + Audio Player + Quick Actions
        ---------------------------------------------------------------------- */
     const hubTabBtns = Array.from(document.querySelectorAll('[data-hub-tab]'));
     const hubPanes = Array.from(document.querySelectorAll('[data-hub-pane]'));
@@ -963,7 +1243,19 @@
         });
     });
 
-    // Volume & Brightness Sliders
+    document.getElementById('hubShotBtn')?.addEventListener('click', () => {
+        playSfx('click1');
+        showToast(currentLang === 'es' ? 'Captura guardada en COS OS' : 'Capture saved to COS OS');
+    });
+    document.getElementById('hubQuickAchBtn')?.addEventListener('click', () => {
+        triggerAchievementPopup(currentLang === 'es' ? 'Primer campeón' : 'First Champion', '5 PTS', 'fa-trophy');
+    });
+    document.getElementById('hubRumbleBtn')?.addEventListener('click', () => {
+        playSfx('click1');
+        if (navigator.vibrate) navigator.vibrate([25, 30, 25]);
+        showToast(currentLang === 'es' ? 'Control respondiendo • 85% batería' : 'Controller responsive • 85% battery');
+    });
+
     const hubVolSlider = document.getElementById('hubVolSlider');
     const hubVolVal = document.getElementById('hubVolVal');
     const hubBgAudio = document.getElementById('hubBgAudio');
@@ -981,7 +1273,6 @@
         if (hubWindow) hubWindow.style.filter = `brightness(${0.55 + (val / 100) * 0.48})`;
     });
 
-    // Do Not Disturb Toggle
     const hubDndBtn = document.getElementById('hubDndBtn');
     const hubDndState = document.getElementById('hubDndState');
     hubDndBtn?.addEventListener('click', () => {
@@ -994,7 +1285,6 @@
         playSfx('click1');
     });
 
-    // Real Audio Player inside COS HUB
     const hubTracks = [
         { title: 'COS Ambient Theme', src: 'm4a/cos_launcher_background.m4a' },
         { title: 'Modern Videogames', src: 'm4a/davinci_modern_videogames.mp3' }
@@ -1009,9 +1299,7 @@
 
     const fmtSec = (s) => {
         if (!Number.isFinite(s)) return '00:00';
-        const m = Math.floor(s / 60);
-        const sec = Math.floor(s % 60);
-        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
     };
 
     const setPlayingUi = (playing) => {
@@ -1026,11 +1314,8 @@
         if (hubBgAudio) {
             hubBgAudio.src = tr.src;
             hubBgAudio.volume = hubVolSlider ? Number(hubVolSlider.value) / 100 : 0.75;
-            if (autoPlay) {
-                hubBgAudio.play().then(() => setPlayingUi(true)).catch(() => setPlayingUi(false));
-            } else {
-                setPlayingUi(false);
-            }
+            if (autoPlay) hubBgAudio.play().then(() => setPlayingUi(true)).catch(() => setPlayingUi(false));
+            else setPlayingUi(false);
         }
     };
 
@@ -1044,34 +1329,21 @@
             setPlayingUi(false);
         }
     });
-
-    document.getElementById('hubPrevTrack')?.addEventListener('click', () => {
-        playSfx('click1');
-        loadHubTrack(currentTrackIdx - 1, hubBgAudio && !hubBgAudio.paused);
-    });
-    document.getElementById('hubNextTrack')?.addEventListener('click', () => {
-        playSfx('click1');
-        loadHubTrack(currentTrackIdx + 1, hubBgAudio && !hubBgAudio.paused);
-    });
+    document.getElementById('hubPrevTrack')?.addEventListener('click', () => { playSfx('click1'); loadHubTrack(currentTrackIdx - 1, hubBgAudio && !hubBgAudio.paused); });
+    document.getElementById('hubNextTrack')?.addEventListener('click', () => { playSfx('click1'); loadHubTrack(currentTrackIdx + 1, hubBgAudio && !hubBgAudio.paused); });
 
     hubBgAudio?.addEventListener('timeupdate', () => {
         if (!hubBgAudio.duration) return;
-        const pct = (hubBgAudio.currentTime / hubBgAudio.duration) * 100;
-        if (hubMusicSeek) hubMusicSeek.value = pct.toFixed(1);
+        if (hubMusicSeek) hubMusicSeek.value = ((hubBgAudio.currentTime / hubBgAudio.duration) * 100).toFixed(1);
         if (hubTimeText) hubTimeText.textContent = `${fmtSec(hubBgAudio.currentTime)} / ${fmtSec(hubBgAudio.duration)}`;
     });
-
-    hubBgAudio?.addEventListener('ended', () => {
-        loadHubTrack(currentTrackIdx + 1, true);
-    });
-
+    hubBgAudio?.addEventListener('ended', () => loadHubTrack(currentTrackIdx + 1, true));
     hubMusicSeek?.addEventListener('input', () => {
-        if (!hubBgAudio || !hubBgAudio.duration) return;
-        hubBgAudio.currentTime = (Number(hubMusicSeek.value) / 100) * hubBgAudio.duration;
+        if (hubBgAudio && hubBgAudio.duration) hubBgAudio.currentTime = (Number(hubMusicSeek.value) / 100) * hubBgAudio.duration;
     });
 
     /* ----------------------------------------------------------------------
-       10. RetroAchievements Interactive 10-Trophy Deck
+       12. RetroAchievements Interactive 10-Trophy Deck + Popup Simulator
        ---------------------------------------------------------------------- */
     const raData = [
         { icon: 'fa-trophy', pts: '5 PTS', pct: 50, cnt: '25 / 50', es: ['Primer campeón', 'Gana tu primera batalla'], en: ['First Champion', 'Win your first battle'] },
@@ -1087,44 +1359,63 @@
     ];
 
     const raBtns = Array.from(document.querySelectorAll('#raTrophyGrid .ra-trophy-btn'));
-    const raIcon = document.getElementById('raSelectedIcon');
-    const raTitle = document.getElementById('raSelectedTitle');
-    const raDesc = document.getElementById('raSelectedDesc');
-    const raPts = document.getElementById('raSelectedPts');
-    const raFill = document.getElementById('raProgressFill');
-    const raCount = document.getElementById('raProgressCount');
     let selectedRaIdx = 0;
 
     const renderRaSelection = (idx) => {
         selectedRaIdx = ((idx % raData.length) + raData.length) % raData.length;
         const item = raData[selectedRaIdx];
         raBtns.forEach((b, i) => b.classList.toggle('selected', i === selectedRaIdx));
-        if (raIcon) {
-            raIcon.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
-            raIcon.style.transform = 'scale(1.14)';
-            setTimeout(() => { raIcon.style.transform = 'scale(1)'; }, 180);
+        const iconEl = document.getElementById('raSelectedIcon');
+        if (iconEl) {
+            iconEl.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+            iconEl.style.transform = 'scale(1.14)';
+            setTimeout(() => { iconEl.style.transform = 'scale(1)'; }, 180);
         }
-        if (raTitle) raTitle.textContent = item[currentLang][0];
-        if (raDesc) raDesc.textContent = item[currentLang][1];
-        if (raPts) raPts.textContent = item.pts;
-        if (raFill) raFill.style.width = `${item.pct}%`;
-        if (raCount) raCount.textContent = item.cnt;
+        const t = document.getElementById('raSelectedTitle');
+        const d = document.getElementById('raSelectedDesc');
+        const p = document.getElementById('raSelectedPts');
+        const f = document.getElementById('raProgressFill');
+        const c = document.getElementById('raProgressCount');
+        if (t) t.textContent = item[currentLang][0];
+        if (d) d.textContent = item[currentLang][1];
+        if (p) p.textContent = item.pts;
+        if (f) f.style.width = `${item.pct}%`;
+        if (c) c.textContent = item.cnt;
     };
 
-    raBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            playSfx('click1', 0.6);
-            renderRaSelection(Number(btn.getAttribute('data-ra-idx')));
-        });
+    raBtns.forEach((btn) => btn.addEventListener('click', () => { playSfx('click1', 0.6); renderRaSelection(Number(btn.getAttribute('data-ra-idx'))); }));
+    document.getElementById('raSimulateUnlockBtn')?.addEventListener('click', () => {
+        const item = raData[selectedRaIdx];
+        triggerAchievementPopup(item[currentLang][0], item.pts, item.icon);
     });
 
     /* ----------------------------------------------------------------------
-       11. FAQ Nintendo Settings Accordion
+       13. Interactive Console Count Calculator (Downloads View)
+       ---------------------------------------------------------------------- */
+    const calcSlider = document.getElementById('calcConsoleSlider');
+    const calcCountBadge = document.getElementById('calcCountBadge');
+    const calcResultText = document.getElementById('calcResultText');
+
+    const updateConsoleCalculator = () => {
+        if (!calcSlider || !calcCountBadge || !calcResultText) return;
+        const count = Number(calcSlider.value);
+        const isEs = currentLang === 'es';
+        calcCountBadge.textContent = count >= 12 ? '12+' : String(count);
+        if (count <= 2) {
+            calcResultText.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${isEs ? '$0 Gratis • Por $1.50 USD agregas más de 2 consolas.' : '$0 Free • Add more than 2 consoles for $1.50 USD.'}</span>`;
+        } else {
+            calcResultText.innerHTML = `<i class="fa-solid fa-plus"></i><span>${isEs ? 'Pago único de $1.50 USD • Consolas ilimitadas y 0 anuncios.' : 'One-time $1.50 USD • Unlimited consoles & zero ads.'}</span>`;
+        }
+    };
+
+    calcSlider?.addEventListener('input', updateConsoleCalculator);
+
+    /* ----------------------------------------------------------------------
+       14. FAQ Category Filters + Accordion
        ---------------------------------------------------------------------- */
     const faqItems = Array.from(document.querySelectorAll('.faq-accordion-item'));
     faqItems.forEach((item) => {
-        const qBtn = item.querySelector('.faq-q-btn');
-        qBtn?.addEventListener('click', () => {
+        item.querySelector('.faq-q-btn')?.addEventListener('click', () => {
             const wasOpen = item.classList.contains('open');
             faqItems.forEach((other) => other.classList.remove('open'));
             if (!wasOpen) item.classList.add('open');
@@ -1132,8 +1423,26 @@
         });
     });
 
+    document.querySelectorAll('[data-faq-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-faq-filter');
+            document.querySelectorAll('[data-faq-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+            let openedFirst = false;
+            faqItems.forEach((item) => {
+                const match = cat === 'all' || item.getAttribute('data-faq-cat') === cat;
+                item.classList.toggle('hidden-by-filter', !match);
+                item.classList.remove('open');
+                if (match && !openedFirst) {
+                    item.classList.add('open');
+                    openedFirst = true;
+                }
+            });
+            playSfx('click1', 0.55);
+        });
+    });
+
     /* ----------------------------------------------------------------------
-       12. Mini Particle Canvas inside Live Wallpaper Teaser Strip
+       15. Mini Particle Canvas inside Live Wallpaper Teaser Strip
        ---------------------------------------------------------------------- */
     const wpCanvas = document.getElementById('wpMiniCanvas');
     const wpCtx = wpCanvas ? wpCanvas.getContext('2d') : null;
@@ -1159,7 +1468,7 @@
     const tickWpCanvas = () => {
         if (wpCanvas && wpCtx && activeViewIdx === 4 && wpCanvas.width > 0) {
             wpCtx.clearRect(0, 0, wpCanvas.width, wpCanvas.height);
-            const accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#00A8D6';
+            const accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#00A4D4';
             wpCtx.fillStyle = accent;
             wpParticles.forEach((p) => {
                 p.y -= p.vy;
@@ -1179,31 +1488,25 @@
     requestAnimationFrame(tickWpCanvas);
 
     /* ----------------------------------------------------------------------
-       13. Console Keyboard Navigation (L/R tabs, Arrows, A/B, T Shell, D Theme)
+       16. Console Keyboard Navigation
        ---------------------------------------------------------------------- */
     document.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
         if (e.key === 'Escape' || e.key.toLowerCase() === 'b') {
-            if (ds3Backdrop?.classList.contains('open')) {
-                e.preventDefault();
-                closeDs3Modal();
-                return;
-            }
+            if (drawerBackdrop?.classList.contains('open')) { e.preventDefault(); closeDrawer(); return; }
+            if (ds3Backdrop?.classList.contains('open')) { e.preventDefault(); closeDs3Modal(); return; }
         }
 
         const key = e.key.toLowerCase();
-        if (key === 'l' || key === 'q') {
-            switchView(activeViewIdx - 1);
-        } else if (key === 'r' || key === 'e') {
-            switchView(activeViewIdx + 1);
-        } else if (key === 't') {
+        if (key === 'l' || key === 'q') switchView(activeViewIdx - 1);
+        else if (key === 'r' || key === 'e') switchView(activeViewIdx + 1);
+        else if (key === 't') {
             const nextShell = root.getAttribute('data-shell') === 'switch' ? 'cocoon' : 'switch';
             document.querySelector(`[data-shell-set="${nextShell}"]`)?.click();
-        } else if (key === 'd') {
-            toggleTheme();
-        } else if (e.key === 'ArrowRight') {
+        } else if (key === 'd') toggleTheme();
+        else if (e.key === 'ArrowRight') {
             if (activeViewIdx === 0) focusSimGame(focusedGameIdx + 1);
             else if (activeViewIdx === 1) { playSfx('click1'); renderFeatureInspector(selectedFeatureIdx + 1); }
             else if (activeViewIdx === 3) { playSfx('click1'); renderRaSelection(selectedRaIdx + 1); }
@@ -1213,19 +1516,17 @@
             else if (activeViewIdx === 3) { playSfx('click1'); renderRaSelection(selectedRaIdx - 1); }
         } else if ((key === 'a' || e.key === 'Enter') && activeViewIdx === 0 && !ds3Backdrop?.classList.contains('open')) {
             if (document.activeElement === document.body) launchSimGame();
-        } else if ((e.key === '+' || key === 'o') && activeViewIdx === 0) {
-            openDs3Modal();
-        } else if (key === 'y' && activeViewIdx === 0) {
-            toggleFavSimGame();
-        }
+        } else if ((e.key === '+' || key === 'o') && activeViewIdx === 0) openDs3Modal();
+        else if (key === 'y' && activeViewIdx === 0) toggleFavSimGame();
     });
 
     /* ----------------------------------------------------------------------
-       14. Initial Boot Hydration
+       17. Boot Hydration
        ---------------------------------------------------------------------- */
     updateDockSvgStrokes();
     focusSimGame(0, true);
     renderFeatureInspector(0);
     renderRaSelection(0);
     renderDs3Tab(0);
+    updateConsoleCalculator();
 })();
