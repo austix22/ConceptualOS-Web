@@ -492,8 +492,8 @@
                 sndOpen.volume = 0.25;
             }
             if (!bgm) {
-                bgm = new Audio('m4a/conceptual_home_theme.wav');
-                bgm.volume = 0.35;
+                bgm = new Audio('m4a/cos_launcher_background.m4a');
+                bgm.volume = 0.15; // Volumen normalizado más bajo para que no moleste ni tape los SFX
                 bgm.loop = true;
             }
         };
@@ -776,16 +776,13 @@
                 g.fillStyle = '#ffffff'; // Las letras siempre serán blancas
                 g.fillText(abbr, w / 2, h / 2 + 6);
             } else {
-                // Back face: Same gradient as the front face
-                const grad = g.createLinearGradient(0, 0, w, h);
-                grad.addColorStop(0, '#' + bright.getHexString());
-                grad.addColorStop(0.55, '#' + base.getHexString());
-                grad.addColorStop(1, '#' + deep.getHexString());
-                g.fillStyle = grad;
+                // Back face: Crisp white card with accent color text
+                g.fillStyle = '#ffffff';
                 g.fillRect(0, 0, w, h);
 
-                // Subtle cartridge grip grooves on back (using white/light accent instead of ink)
-                g.strokeStyle = `rgba(255,255,255,0.16)`;
+                // Subtle cartridge grip grooves on back (using light accent color)
+                g.strokeStyle = '#' + bright.getHexString();
+                g.globalAlpha = 0.25;
                 g.lineWidth = 4;
                 for (let gx = 46; gx <= w - 46; gx += 22) {
                     g.beginPath();
@@ -795,15 +792,16 @@
                     g.lineTo(gx, h - 32);
                     g.stroke();
                 }
+                g.globalAlpha = 1.0;
 
-                // Accent perimeter border on back (white to match the clean aesthetic)
-                g.strokeStyle = 'rgba(255,255,255,0.42)';
+                // Border on back in accent color
+                g.strokeStyle = '#' + base.getHexString();
                 g.lineWidth = 6;
                 g.beginPath();
                 g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
                 g.stroke();
 
-                // Horizontally mirrored / inverted back lettering in white
+                // Horizontally mirrored / inverted back lettering in accent color
                 g.save();
                 g.translate(w / 2, h / 2 + 6);
                 g.scale(-1, 1);
@@ -811,10 +809,10 @@
                 g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
-                g.shadowColor = 'rgba(0,0,0,0.28)';
-                g.shadowBlur = 14;
-                g.shadowOffsetY = 5;
-                g.fillStyle = '#ffffff';
+                g.shadowColor = 'rgba(255,255,255,0.8)';
+                g.shadowBlur = 10;
+                g.shadowOffsetY = 0;
+                g.fillStyle = '#' + base.getHexString();
                 g.fillText(abbr, 0, 0);
                 g.restore();
             }
