@@ -73,100 +73,104 @@
                             </div>
                         </div>
 
-                        <!-- Compact Hero Copy -->
-                        <div class="hero-header compact">
-                            <h1 class="hero-title">
-                                <span data-i18n="hero_title_1">Tus juegos,</span><br>
-                                <span class="text-gradient" data-i18n="hero_title_2">en una consola limpia.</span>
-                            </h1>
-                            <p class="hero-subtitle" data-i18n="hero_subtitle">
-                                Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.
-                            </p>
-                            <div class="hero-actions">
-                                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    <i class="fa-brands fa-google-play"></i>
-                                    <span data-i18n="hero_btn_dl">Descargar en Google Play</span>
-                                </a>
-                                <button type="button" class="btn btn-secondary" id="heroOpenModulesBtn">
-                                    <span data-i18n="hero_btn_explore">Explorar funciones</span>
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Segmented Switcher LB [ Inicio | Biblioteca | Ajustes ] RB -->
-                        <div class="console-switcher-row" role="tablist" aria-label="Vistas de COS Launcher">
-                            <button type="button" class="shoulder-key" id="btnLB" aria-label="Vista anterior">LB</button>
-                            <div class="segmented-pill">
-                                <div class="seg-indicator" id="segIndicator"></div>
-                                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-index="0">
-                                    <i class="fa-solid fa-house"></i>
-                                    <span data-i18n="tab_home">Inicio</span>
-                                </button>
-                                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="1">
-                                    <i class="fa-solid fa-table-cells-large"></i>
-                                    <span data-i18n="tab_library">Biblioteca</span>
-                                </button>
-                                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="2">
-                                    <i class="fa-solid fa-gear"></i>
-                                    <span data-i18n="tab_settings">Ajustes</span>
-                                </button>
-                            </div>
-                            <button type="button" class="shoulder-key" id="btnRB" aria-label="Siguiente vista">RB</button>
-                        </div>
-
-                        <!-- 3D Handheld Console Stage -->
-                        <div class="console-stage" id="consoleStage">
-                            <div class="handheld-3d-wrapper" id="handheld3D">
-                                <div class="handheld-float">
-                                    <div class="handheld-floor-shadow"></div>
-                                    <div class="handheld-body">
-                                        <span class="trigger-l" aria-hidden="true"></span>
-                                        <span class="trigger-r" aria-hidden="true"></span>
-
-                                        <div class="grip-side" aria-hidden="true">
-                                            <div class="thumbstick"></div>
-                                            <div class="dpad-cluster"></div>
-                                        </div>
-
-                                        <div class="handheld-screen-bezel" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
-                                            <div class="handheld-viewport">
-                                                <img src="img/cos_home_new.jpg" alt="COS Launcher — Pantalla de Inicio" class="screen-slide active" loading="eager">
-                                                <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca de Juegos" class="screen-slide" loading="lazy">
-                                                <img src="img/cos_settings_new.jpg" alt="COS Launcher — Configuración Consola" class="screen-slide" loading="lazy">
-                                                <div class="screen-glare" id="screenGlare"></div>
-                                                <div class="zoom-hint-chip">
-                                                    <i class="fa-solid fa-expand"></i>
-                                                    <span data-i18n="zoom_hint">Ampliar</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="grip-side" aria-hidden="true">
-                                            <div class="abxy-cluster">
-                                                <span class="abxy-dot dot-y"></span>
-                                                <span class="abxy-dot dot-b"></span>
-                                                <span class="abxy-dot dot-a"></span>
-                                                <span class="abxy-dot dot-x"></span>
-                                            </div>
-                                            <div class="thumbstick"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="float-chip float-chip-left" aria-hidden="true">
-                                        <span data-cos-sticker="gamepad" data-size="24"></span>
-                                        <span id="chipLeftText">Navegación 100% con mando</span>
-                                    </div>
-                                    <div class="float-chip float-chip-right" aria-hidden="true">
-                                        <span data-cos-sticker="all_apps" data-size="24"></span>
-                                        <span id="chipRightText">Dock de stickers troquelados</span>
-                                    </div>
+                        <div class="hero-content-split">
+                            <!-- Compact Hero Copy (Left) -->
+                            <div class="hero-header compact">
+                                <h1 class="hero-title">
+                                    <span data-i18n="hero_title_1">Tus juegos,</span><br>
+                                    <span class="text-gradient" data-i18n="hero_title_2">en una consola limpia.</span>
+                                </h1>
+                                <p class="hero-subtitle" data-i18n="hero_subtitle">
+                                    Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.
+                                </p>
+                                <div class="hero-actions">
+                                    <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                        <i class="fa-brands fa-google-play"></i>
+                                        <span data-i18n="hero_btn_dl">Descargar en Google Play</span>
+                                    </a>
+                                    <button type="button" class="btn btn-secondary" id="heroOpenModulesBtn">
+                                        <span data-i18n="hero_btn_explore">Explorar funciones</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
                                 </div>
                             </div>
 
-                            <p class="console-caption" id="consoleCaption">
-                                Inicio — Carrusel fluido con fondos dinámicos y accesos rápidos en el dock flotante.
-                            </p>
+                            <div class="console-stage-wrapper">
+                                <!-- Segmented Switcher LB [ Inicio | Biblioteca | Ajustes ] RB -->
+                                <div class="console-switcher-row" role="tablist" aria-label="Vistas de COS Launcher">
+                                    <button type="button" class="shoulder-key" id="btnLB" aria-label="Vista anterior">LB</button>
+                                    <div class="segmented-pill">
+                                        <div class="seg-indicator" id="segIndicator"></div>
+                                        <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-index="0">
+                                            <i class="fa-solid fa-house"></i>
+                                            <span data-i18n="tab_home">Inicio</span>
+                                        </button>
+                                        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="1">
+                                            <i class="fa-solid fa-table-cells-large"></i>
+                                            <span data-i18n="tab_library">Biblioteca</span>
+                                        </button>
+                                        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="2">
+                                            <i class="fa-solid fa-gear"></i>
+                                            <span data-i18n="tab_settings">Ajustes</span>
+                                        </button>
+                                    </div>
+                                    <button type="button" class="shoulder-key" id="btnRB" aria-label="Siguiente vista">RB</button>
+                                </div>
+
+                                <!-- 3D Handheld Console Stage -->
+                                <div class="console-stage" id="consoleStage">
+                                    <div class="handheld-3d-wrapper" id="handheld3D">
+                                        <div class="handheld-float">
+                                            <div class="handheld-floor-shadow"></div>
+                                            <div class="handheld-body">
+                                                <span class="trigger-l" aria-hidden="true"></span>
+                                                <span class="trigger-r" aria-hidden="true"></span>
+
+                                                <div class="grip-side" aria-hidden="true">
+                                                    <div class="thumbstick"></div>
+                                                    <div class="dpad-cluster"></div>
+                                                </div>
+
+                                                <div class="handheld-screen-bezel" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
+                                                    <div class="handheld-viewport">
+                                                        <img src="img/cos_home_new.jpg" alt="COS Launcher — Pantalla de Inicio" class="screen-slide active" loading="eager">
+                                                        <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca de Juegos" class="screen-slide" loading="lazy">
+                                                        <img src="img/cos_settings_new.jpg" alt="COS Launcher — Configuración Consola" class="screen-slide" loading="lazy">
+                                                        <div class="screen-glare" id="screenGlare"></div>
+                                                        <div class="zoom-hint-chip">
+                                                            <i class="fa-solid fa-expand"></i>
+                                                            <span data-i18n="zoom_hint">Ampliar</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="grip-side" aria-hidden="true">
+                                                    <div class="abxy-cluster">
+                                                        <span class="abxy-dot dot-y"></span>
+                                                        <span class="abxy-dot dot-b"></span>
+                                                        <span class="abxy-dot dot-a"></span>
+                                                        <span class="abxy-dot dot-x"></span>
+                                                    </div>
+                                                    <div class="thumbstick"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="float-chip float-chip-left" aria-hidden="true">
+                                                <span data-cos-sticker="gamepad" data-size="24"></span>
+                                                <span id="chipLeftText">Navegación 100% con mando</span>
+                                            </div>
+                                            <div class="float-chip float-chip-right" aria-hidden="true">
+                                                <span data-cos-sticker="all_apps" data-size="24"></span>
+                                                <span id="chipRightText">Dock de stickers troquelados</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="console-caption" id="consoleCaption">
+                                        Inicio — Carrusel fluido con fondos dinámicos y accesos rápidos en el dock flotante.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
