@@ -473,28 +473,44 @@
     let currentDockIdx = 0;
 
     /* ----------------------------------------------------------------------
-       3. Tactile Console SFX
+       3. Tactile Console SFX & Background Music
        ---------------------------------------------------------------------- */
     const SFX = (() => {
         let enabled = localStorage.getItem('cos_sfx') !== 'off';
-        let click1 = null;
-        let click2 = null;
+        let sndMove = null;
+        let sndOpen = null;
+        let bgm = null;
+        let userInteracted = false;
 
         const initAudio = () => {
-            if (!click1) {
-                click1 = new Audio('m4a/click_1.m4a');
-                click1.volume = 0.28;
+            if (!sndMove) {
+                sndMove = new Audio('m4a/sf_movimiento.wav');
+                sndMove.volume = 0.28;
             }
-            if (!click2) {
-                click2 = new Audio('m4a/click_2.m4a');
-                click2.volume = 0.25;
+            if (!sndOpen) {
+                sndOpen = new Audio('m4a/sf_abrirventanacentral.wav');
+                sndOpen.volume = 0.25;
+            }
+            if (!bgm) {
+                bgm = new Audio('m4a/conceptual_home_theme.wav');
+                bgm.volume = 0.35;
+                bgm.loop = true;
+            }
+        };
+
+        const tryPlayBgm = () => {
+            if (enabled && bgm && userInteracted && bgm.paused) {
+                bgm.play().catch(() => {});
             }
         };
 
         const play = (type = 'tap') => {
             if (!enabled) return;
             initAudio();
-            const src = type === 'back' ? click2 : click1;
+            userInteracted = true;
+            tryPlayBgm();
+
+            const src = type === 'back' || type === 'open' ? sndOpen : sndMove;
             if (!src) return;
             try {
                 const clone = src.cloneNode(true);
@@ -506,9 +522,28 @@
         const toggle = () => {
             enabled = !enabled;
             localStorage.setItem('cos_sfx', enabled ? 'on' : 'off');
-            if (enabled) play('tap');
+            initAudio();
+            if (enabled) {
+                userInteracted = true;
+                play('tap');
+                tryPlayBgm();
+            } else {
+                if (bgm) {
+                    bgm.pause();
+                    bgm.currentTime = 0;
+                }
+            }
             return enabled;
         };
+
+        // Resume BGM on first global interaction if enabled
+        document.body.addEventListener('click', () => {
+            userInteracted = true;
+            if (enabled) {
+                initAudio();
+                tryPlayBgm();
+            }
+        }, { once: true });
 
         return { play, toggle, isEnabled: () => enabled };
     })();
@@ -738,22 +773,19 @@
                 g.shadowColor = 'rgba(0,0,0,0.28)';
                 g.shadowBlur = 14;
                 g.shadowOffsetY = 5;
-                g.fillStyle = lum > 0.72 ? '#0f172a' : '#ffffff';
+                g.fillStyle = '#ffffff'; // Las letras siempre serán blancas
                 g.fillText(abbr, w / 2, h / 2 + 6);
             } else {
-                // Back face: Inverted palette (dark obsidian cartridge base + glowing console accent letters)
-                const ink = mixHex(hex, 0xffffff, lum < 0.25 ? 0.34 : 0.16);
-                const bgDark = mixHex(hex, 0x070b14, 0.84);
-                const bgDeep = new THREE.Color(0x060913);
-
-                const backGrad = g.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, w * 0.7);
-                backGrad.addColorStop(0, '#' + bgDark.getHexString());
-                backGrad.addColorStop(1, '#' + bgDeep.getHexString());
-                g.fillStyle = backGrad;
+                // Back face: Same gradient as the front face
+                const grad = g.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, '#' + bright.getHexString());
+                grad.addColorStop(0.55, '#' + base.getHexString());
+                grad.addColorStop(1, '#' + deep.getHexString());
+                g.fillStyle = grad;
                 g.fillRect(0, 0, w, h);
 
-                // Subtle cartridge grip grooves on back
-                g.strokeStyle = `rgba(${Math.round(ink.r * 255)},${Math.round(ink.g * 255)},${Math.round(ink.b * 255)},0.16)`;
+                // Subtle cartridge grip grooves on back (using white/light accent instead of ink)
+                g.strokeStyle = `rgba(255,255,255,0.16)`;
                 g.lineWidth = 4;
                 for (let gx = 46; gx <= w - 46; gx += 22) {
                     g.beginPath();
@@ -764,14 +796,14 @@
                     g.stroke();
                 }
 
-                // Accent perimeter border on back
-                g.strokeStyle = '#' + ink.getHexString();
-                g.lineWidth = 7;
+                // Accent perimeter border on back (white to match the clean aesthetic)
+                g.strokeStyle = 'rgba(255,255,255,0.42)';
+                g.lineWidth = 6;
                 g.beginPath();
                 g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
                 g.stroke();
 
-                // Horizontally mirrored / inverted recessed back lettering in vibrant console accent
+                // Horizontally mirrored / inverted back lettering in white
                 g.save();
                 g.translate(w / 2, h / 2 + 6);
                 g.scale(-1, 1);
@@ -779,13 +811,11 @@
                 g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
-                g.shadowColor = '#' + ink.getHexString();
-                g.shadowBlur = 18;
-                g.fillStyle = '#' + ink.getHexString();
+                g.shadowColor = 'rgba(0,0,0,0.28)';
+                g.shadowBlur = 14;
+                g.shadowOffsetY = 5;
+                g.fillStyle = '#ffffff';
                 g.fillText(abbr, 0, 0);
-                g.strokeStyle = 'rgba(255,255,255,0.28)';
-                g.lineWidth = 2.5;
-                g.strokeText(abbr, 0, 0);
                 g.restore();
             }
 
@@ -797,11 +827,11 @@
         const buildConsoleAbbrevCard = (abbr, hex) => {
             const g = new THREE.Group();
 
-            // 1. Extruded 3D chassis in the console's own accent color (matte, minimal)
+            // 1. Extruded 3D chassis in white (matte, minimal)
             const chassisGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.64, 0.98, 0.22), extrudeOpts(0.12, 0.04));
             chassisGeo.center();
             const chassisMat = new THREE.MeshStandardMaterial({
-                color: hex,
+                color: 0xffffff,
                 roughness: 0.85,
                 metalness: 0.05,
                 flatShading: false
