@@ -3015,6 +3015,13 @@ body.dark-mode .cos-fixed-dock-pill {
 .hero-header.compact {
     max-width: 680px;
     margin: 0 auto 22px;
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 28px;
+    padding: 24px 32px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .hero-header.compact .hero-title {
