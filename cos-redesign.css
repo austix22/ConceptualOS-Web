@@ -3013,50 +3013,25 @@ body.dark-mode .cos-fixed-dock-pill {
 }
 
 .hero-header.compact {
-    max-width: 580px;
-    text-align: left;
+    max-width: 680px;
+    margin: 0 auto 22px;
     background: var(--surface-glass-strong);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-glass);
     border-radius: 28px;
-    padding: 32px 36px;
+    padding: 24px 32px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .hero-header.compact .hero-title {
-    font-size: clamp(2rem, 3.8vw, 3.2rem);
-    margin-bottom: 16px;
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+    margin-bottom: 12px;
 }
 
 .hero-header.compact .hero-subtitle {
-    font-size: clamp(1rem, 1.2vw, 1.1rem);
-    margin-bottom: 24px;
-}
-
-.hero-header.compact .hero-actions {
-    justify-content: flex-start;
-}
-
-.hero-content-split {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    margin-top: 60px;
-}
-
-.hero-content-split .hero-header {
-    flex: 1;
-    margin: 0;
-}
-
-.hero-content-split .console-stage-wrapper {
-    flex: 1.4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+    margin-bottom: 20px;
 }
 
 .cos-hero-shell .console-stage {
