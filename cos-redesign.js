@@ -732,7 +732,7 @@
             return c1.lerp(c2, t);
         };
 
-        const createCardFaceTexture = (abbr, hex, inverted = false) => {
+        const createCardFaceTexture = (abbr, hex) => {
             const w = 512;
             const h = 320;
             const c = document.createElement('canvas');
@@ -742,80 +742,18 @@
             if (!g) return null;
 
             const base = new THREE.Color(hex);
-            const bright = mixHex(hex, 0xffffff, 0.28);
-            const deep = mixHex(hex, 0x050816, 0.35);
-            const lum = base.r * 0.299 + base.g * 0.587 + base.b * 0.114;
-
             g.clearRect(0, 0, w, h);
 
-            // Rounded pill interior path
-            const pad = 16;
-            const rad = 48;
-            g.beginPath();
-            g.roundRect(pad, pad, w - pad * 2, h - pad * 2, rad);
-            g.closePath();
-            g.clip();
-
-            if (!inverted) {
-                // Front face: Clean vibrant console accent gradient (no sheen, no bevel, no dots)
-                const grad = g.createLinearGradient(0, 0, w, h);
-                grad.addColorStop(0, '#' + bright.getHexString());
-                grad.addColorStop(0.55, '#' + base.getHexString());
-                grad.addColorStop(1, '#' + deep.getHexString());
-                g.fillStyle = grad;
-                g.fillRect(0, 0, w, h);
-
-                // Console abbreviation typography
-                const fontSize = abbr.length >= 5 ? 104 : abbr.length === 4 ? 124 : 144;
-                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
-                g.textAlign = 'center';
-                g.textBaseline = 'middle';
-                g.shadowColor = 'rgba(0,0,0,0.28)';
-                g.shadowBlur = 14;
-                g.shadowOffsetY = 5;
-                g.fillStyle = '#ffffff'; // Las letras siempre serán blancas
-                g.fillText(abbr, w / 2, h / 2 + 6);
-            } else {
-                // Back face: Crisp white card with accent color text
-                g.fillStyle = '#ffffff';
-                g.fillRect(0, 0, w, h);
-
-                // Subtle cartridge grip grooves on back (using light accent color)
-                g.strokeStyle = '#' + bright.getHexString();
-                g.globalAlpha = 0.25;
-                g.lineWidth = 4;
-                for (let gx = 46; gx <= w - 46; gx += 22) {
-                    g.beginPath();
-                    g.moveTo(gx, 32);
-                    g.lineTo(gx, 52);
-                    g.moveTo(gx, h - 52);
-                    g.lineTo(gx, h - 32);
-                    g.stroke();
-                }
-                g.globalAlpha = 1.0;
-
-                // Border on back in accent color
-                g.strokeStyle = '#' + base.getHexString();
-                g.lineWidth = 6;
-                g.beginPath();
-                g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
-                g.stroke();
-
-                // Horizontally mirrored / inverted back lettering in accent color
-                g.save();
-                g.translate(w / 2, h / 2 + 6);
-                g.scale(-1, 1);
-                const fontSize = abbr.length >= 5 ? 104 : abbr.length === 4 ? 124 : 144;
-                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
-                g.textAlign = 'center';
-                g.textBaseline = 'middle';
-                g.shadowColor = 'rgba(255,255,255,0.8)';
-                g.shadowBlur = 10;
-                g.shadowOffsetY = 0;
-                g.fillStyle = '#' + base.getHexString();
-                g.fillText(abbr, 0, 0);
-                g.restore();
-            }
+            // Clean typography floating with no background capsule
+            const fontSize = abbr.length >= 5 ? 120 : abbr.length === 4 ? 140 : 160;
+            g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+            g.textAlign = 'center';
+            g.textBaseline = 'middle';
+            g.shadowColor = 'rgba(0,0,0,0.2)';
+            g.shadowBlur = 10;
+            g.shadowOffsetY = 4;
+            g.fillStyle = '#' + base.getHexString();
+            g.fillText(abbr, w / 2, h / 2 + 10);
 
             const tex = new THREE.CanvasTexture(c);
             tex.anisotropy = 4;
@@ -825,43 +763,15 @@
         const buildConsoleAbbrevCard = (abbr, hex) => {
             const g = new THREE.Group();
 
-            // 1. Extruded 3D chassis in white (matte, minimal)
-            const chassisGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.64, 0.98, 0.22), extrudeOpts(0.12, 0.04));
-            chassisGeo.center();
-            const chassisMat = new THREE.MeshStandardMaterial({
-                color: 0xffffff,
-                roughness: 0.85,
-                metalness: 0.05,
-                flatShading: false
-            });
-            const chassis = new THREE.Mesh(chassisGeo, chassisMat);
-
-            // 2. Sculpted 3D back frame
-            const backBezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.50, 0.86, 0.18), extrudeOpts(0.04, 0.02));
-            backBezelGeo.center();
-            const darkCoreMat = makeMat(0x0b1120, 0.92);
-            const backBezel = new THREE.Mesh(backBezelGeo, darkCoreMat);
-            backBezel.position.z = -0.10;
-
-            // 3. Raised front bezel plate (+Z) + crisp rounded face plane
-            const frontPlateGeo = new THREE.PlaneGeometry(1.56, 0.92);
-            const frontTex = createCardFaceTexture(abbr, hex, false);
+            // Single flat card (minimal shape)
+            const frontPlateGeo = new THREE.PlaneGeometry(1.64, 0.98);
+            const frontTex = createCardFaceTexture(abbr, hex);
             const frontPlate = new THREE.Mesh(
                 frontPlateGeo,
-                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 })
+                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0, side: THREE.DoubleSide })
             );
-            frontPlate.position.z = 0.125;
 
-            const backPlateGeo = new THREE.PlaneGeometry(1.46, 0.82);
-            const backTex = createCardFaceTexture(abbr, hex, true);
-            const backPlate = new THREE.Mesh(
-                backPlateGeo,
-                new THREE.MeshBasicMaterial({ map: backTex, transparent: true, opacity: 1.0 })
-            );
-            backPlate.rotation.y = Math.PI;
-            backPlate.position.z = -0.145;
-
-            g.add(chassis, backBezel, frontPlate, backPlate);
+            g.add(frontPlate);
             return g;
         };
 
