@@ -431,10 +431,10 @@ body.dark-mode .cos-sticker {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 50px;
-    padding: 0 24px;
+    height: 44px;
+    padding: 0 20px;
     border-radius: var(--radius-pill);
-    font-size: 0.96rem;
+    font-size: 0.92rem;
     font-weight: 800;
     transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background 0.2s ease;
 }
@@ -447,7 +447,7 @@ body.dark-mode .cos-sticker {
 
 .btn-primary:hover {
     transform: translateY(-2.5px) scale(1.015);
-    box-shadow: 0 18px 36px rgba(14, 165, 233, 0.36), 0 6px 16px rgba(124, 108, 246, 0.26);
+    box-shadow: var(--shadow-accent);
 }
 
 .btn-secondary {
@@ -1660,9 +1660,9 @@ body.dark-mode .btn-soft { color: var(--accent-light); }
     margin: 0 auto;
     background: var(--surface);
     border-radius: var(--radius-lg);
-    padding: 10px 28px;
+    padding: 10px 24px;
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .faq-row { border-bottom: 1px solid var(--border-subtle); }
@@ -1724,9 +1724,9 @@ body.dark-mode .btn-soft { color: var(--accent-light); }
 .support-card {
     background: var(--surface);
     border-radius: var(--radius-lg);
-    padding: 36px;
+    padding: 24px;
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2068,19 +2068,47 @@ body.dark-mode .btn-soft { color: var(--accent-light); }
 }
 
 .cos-window-card {
-    background: var(--surface-glass-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-glass);
-    border-radius: 26px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow-md);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, background 0.35s ease;
+    position: relative;
 }
 
 .cos-window-card:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cos-window-card:hover::before,
+.cos-window-card.focused::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 23px;
+    padding: 2.5px;
+    background: linear-gradient(120deg, var(--accent-mid), var(--accent-secondary), var(--accent-light), var(--accent-mid));
+    background-size: 260% 260%;
+    animation: cosGradientOrbit 2.4s linear infinite, cosFocusPulse 1.6s ease-in-out infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes cosGradientOrbit {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes cosFocusPulse {
+    0% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.01); }
+    100% { opacity: 0.85; transform: scale(1); }
 }
 
 .cos-win-bar {

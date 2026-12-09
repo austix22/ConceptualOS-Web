@@ -275,10 +275,10 @@ i[class*="fa-"] {
    Tactile Surface Material (Subtle Ceramic Lighting + Glass + Cocoon 3DS)
    ========================================================================== */
 .os-panel {
-    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 94%, var(--surface-soft)) 100%);
-    border: 1.5px solid var(--border-subtle);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--highlight-top);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     transition:
         background 0.3s var(--ease-out),
         border-color 0.3s var(--ease-out),
@@ -292,21 +292,21 @@ i[class*="fa-"] {
     border-color: var(--glass-border);
     backdrop-filter: blur(22px) saturate(1.5);
     -webkit-backdrop-filter: blur(22px) saturate(1.5);
-    box-shadow: var(--shadow-md), inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="dark"][data-surface="glass"] .os-panel {
-    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 [data-shell="cocoon"] .os-panel {
-    border: 2.5px solid rgba(255, 255, 255, 0.94);
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
 }
 
 [data-theme="dark"][data-shell="cocoon"] .os-panel {
-    border: 2.5px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.44);
 }
 
 /* ==========================================================================
@@ -332,9 +332,9 @@ i[class*="fa-"] {
     gap: 10px;
     padding: 7px 14px;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 95%, var(--surface-soft)) 100%);
-    border: 1.5px solid var(--border-subtle);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--highlight-top);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     flex-wrap: nowrap;
     transition: all 0.3s var(--ease-out);
 }
@@ -721,18 +721,18 @@ i[class*="fa-"] {
 .cos-btn-primary {
     background: linear-gradient(125deg, var(--accent), var(--accent-2));
     color: #FFFFFF;
-    box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 12px var(--accent-glow);
 }
 
 .cos-btn-primary:hover {
-    box-shadow: 0 12px 28px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 6px 16px var(--accent-glow);
 }
 
 .cos-btn-secondary {
     background: var(--surface);
     color: var(--text-primary);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--highlight-top);
+    border-color: var(--border-subtle);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .cos-btn-secondary:hover {
@@ -809,7 +809,7 @@ i[class*="fa-"] {
 }
 
 .metric-chip {
-    padding: 12px 11px;
+    padding: 8px 10px;
     border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
@@ -817,12 +817,28 @@ i[class*="fa-"] {
     gap: 5px;
     cursor: pointer;
     text-align: left;
+    position: relative;
 }
 
 .metric-chip:hover {
     transform: translateY(-2.5px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow-md);
+    background: var(--surface-elevated);
+}
+
+.metric-chip:hover::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: calc(var(--radius-md) + 3px);
+    padding: 2.5px;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    background-size: 260% 260%;
+    animation: gradientOrbit 2.4s linear infinite, focusPulse 1.6s ease-in-out infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .metric-chip-head {
@@ -1243,16 +1259,16 @@ i[class*="fa-"] {
 
 .feature-tile {
     text-align: left;
-    padding: 13px 14px;
+    padding: 8px 12px;
     border-radius: var(--radius-md);
-    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 95%, var(--surface-soft)) 100%);
-    border: 1.5px solid var(--border-subtle);
-    box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
     cursor: pointer;
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    transition: all 0.24s var(--spring);
+    position: relative;
+    transition: transform 0.24s var(--spring), background 0.24s ease;
 }
 
 [data-surface="glass"] .feature-tile {
@@ -1264,13 +1280,28 @@ i[class*="fa-"] {
 
 .feature-tile:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--surface-elevated);
 }
 
 .feature-tile.selected {
-    border-color: var(--accent);
-    box-shadow: 0 10px 26px var(--accent-soft);
+    background: var(--surface-elevated);
     transform: translateY(-2px) scale(1.01);
+}
+
+.feature-tile.selected::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: calc(var(--radius-md) + 3px);
+    padding: 2.5px;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    background-size: 260% 260%;
+    animation: gradientOrbit 2.4s linear infinite, focusPulse 1.6s ease-in-out infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .feature-tile-icon {
@@ -2283,9 +2314,9 @@ i[class*="fa-"] {
     gap: 6px;
     padding: 7px 14px;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 94%, var(--surface-soft)) 100%);
-    border: 1.5px solid var(--border-subtle);
-    box-shadow: var(--shadow-md), inset 0 1px 0 var(--highlight-top);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     margin: 0 auto;
     transition: all 0.3s var(--ease-out);
 }

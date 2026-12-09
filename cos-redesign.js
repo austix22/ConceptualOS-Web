@@ -722,7 +722,7 @@
             g.clip();
 
             if (!inverted) {
-                // Front face: Vibrant console accent gradient + crisp white/dark legible text
+                // Front face: Clean vibrant console accent gradient (no sheen, no bevel, no dots)
                 const grad = g.createLinearGradient(0, 0, w, h);
                 grad.addColorStop(0, '#' + bright.getHexString());
                 grad.addColorStop(0.55, '#' + base.getHexString());
@@ -730,30 +730,8 @@
                 g.fillStyle = grad;
                 g.fillRect(0, 0, w, h);
 
-                // Subtle diagonal specular sheen
-                const sheen = g.createLinearGradient(0, 0, w * 0.7, h * 0.7);
-                sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
-                sheen.addColorStop(0.45, 'rgba(255,255,255,0.06)');
-                sheen.addColorStop(1, 'rgba(255,255,255,0)');
-                g.fillStyle = sheen;
-                g.fillRect(0, 0, w, h);
-
-                // Inner precision bevel stroke
-                g.strokeStyle = 'rgba(255,255,255,0.42)';
-                g.lineWidth = 6;
-                g.beginPath();
-                g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
-                g.stroke();
-
-                // Micro console status dots top-left
-                g.fillStyle = 'rgba(255,255,255,0.85)';
-                g.beginPath();
-                g.arc(62, 58, 7, 0, Math.PI * 2);
-                g.arc(84, 58, 5, 0, Math.PI * 2);
-                g.fill();
-
                 // Console abbreviation typography
-                const fontSize = abbr.length >= 5 ? 92 : abbr.length === 4 ? 108 : 124;
+                const fontSize = abbr.length >= 5 ? 104 : abbr.length === 4 ? 124 : 144;
                 g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
@@ -797,7 +775,7 @@
                 g.save();
                 g.translate(w / 2, h / 2 + 6);
                 g.scale(-1, 1);
-                const fontSize = abbr.length >= 5 ? 90 : abbr.length === 4 ? 106 : 122;
+                const fontSize = abbr.length >= 5 ? 104 : abbr.length === 4 ? 124 : 144;
                 g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
@@ -819,53 +797,43 @@
         const buildConsoleAbbrevCard = (abbr, hex) => {
             const g = new THREE.Group();
 
-            // 1. Extruded 3D chassis in the console's own accent color
-            const chassisGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.04, 1.28, 0.26), extrudeOpts(0.20, 0.055));
+            // 1. Extruded 3D chassis in the console's own accent color (matte, minimal)
+            const chassisGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.64, 0.98, 0.22), extrudeOpts(0.12, 0.04));
             chassisGeo.center();
-            const chassisMat = new THREE.MeshPhysicalMaterial({
+            const chassisMat = new THREE.MeshStandardMaterial({
                 color: hex,
-                roughness: 0.22,
-                metalness: 0.14,
-                clearcoat: 0.90,
-                clearcoatRoughness: 0.16,
-                transparent: true,
-                opacity: 0.88
+                roughness: 0.85,
+                metalness: 0.05,
+                flatShading: false
             });
             const chassis = new THREE.Mesh(chassisGeo, chassisMat);
 
-            // 2. Sculpted 3D back frame + twin hardware grip ribs on -Z (never flat on rear!)
-            const backBezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.86, 1.12, 0.20), extrudeOpts(0.05, 0.02));
+            // 2. Sculpted 3D back frame
+            const backBezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.50, 0.86, 0.18), extrudeOpts(0.04, 0.02));
             backBezelGeo.center();
             const darkCoreMat = makeMat(0x0b1120, 0.92);
             const backBezel = new THREE.Mesh(backBezelGeo, darkCoreMat);
-            backBezel.position.z = -0.14;
-
-            const ribGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.14, 0.84, 0.06), extrudeOpts(0.05, 0.02));
-            ribGeo.center();
-            const ribLeft = new THREE.Mesh(ribGeo, chassisMat);
-            ribLeft.position.set(-0.92, 0, -0.16);
-            const ribRight = new THREE.Mesh(ribGeo, chassisMat);
-            ribRight.position.set(0.92, 0, -0.16);
+            backBezel.position.z = -0.10;
 
             // 3. Raised front bezel plate (+Z) + crisp rounded face plane
-            const frontPlateGeo = new THREE.PlaneGeometry(1.94, 1.20);
+            const frontPlateGeo = new THREE.PlaneGeometry(1.56, 0.92);
             const frontTex = createCardFaceTexture(abbr, hex, false);
             const frontPlate = new THREE.Mesh(
                 frontPlateGeo,
-                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 0.94 })
+                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 })
             );
-            frontPlate.position.z = 0.165;
+            frontPlate.position.z = 0.125;
 
-            const backPlateGeo = new THREE.PlaneGeometry(1.80, 1.08);
+            const backPlateGeo = new THREE.PlaneGeometry(1.46, 0.82);
             const backTex = createCardFaceTexture(abbr, hex, true);
             const backPlate = new THREE.Mesh(
                 backPlateGeo,
-                new THREE.MeshBasicMaterial({ map: backTex, transparent: true, opacity: 0.94 })
+                new THREE.MeshBasicMaterial({ map: backTex, transparent: true, opacity: 1.0 })
             );
             backPlate.rotation.y = Math.PI;
-            backPlate.position.z = -0.185;
+            backPlate.position.z = -0.145;
 
-            g.add(chassis, backBezel, ribLeft, ribRight, frontPlate, backPlate);
+            g.add(chassis, backBezel, frontPlate, backPlate);
             return g;
         };
 
