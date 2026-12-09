@@ -141,48 +141,13 @@
        ---------------------------------------------------------------------- */
     const I18N = {
         es: {
-            nav_home: 'Inicio',
-            nav_library: 'Biblioteca 3D',
-            nav_hub: 'COS HUB',
-            nav_achievements: 'Logros',
-            nav_downloads: 'Descargas',
-            nav_wallpaper: 'Live Wallpaper',
-            nav_cta: 'Descargar',
-
-            hero_badge: 'v1.1.6 · Android 9.0+ · Gratis y sin anuncios',
+            hero_badge: 'v1.1.6 · Android 9.0+',
             hero_title_1: 'Tus juegos,',
             hero_title_2: 'en una consola limpia.',
             hero_subtitle:
-                'Organiza juegos de Android y emuladores con navegación nativa para controles, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.',
+                'Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.',
             hero_btn_dl: 'Descargar en Google Play',
-            hero_btn_explore: 'Explorar paneles y 2D',
-
-            dock_home_title: 'Inicio',
-            stats_eyebrow: 'PANELES INTERACTIVOS · ESTADÍSTICAS 2D',
-            stats_title_1: 'Tu actividad,',
-            stats_title_2: 'en gráficas limpias.',
-            stats_desc: 'Ventanas flotantes y diagramas 2D interactivos para visualizar sesiones de juego, distribución de biblioteca y rendimiento sin saturar la interfaz.',
-            chart_cols_title: 'Actividad por Columnas',
-            chart_tab_week: 'Semana',
-            chart_tab_consoles: 'Sistemas',
-            chart_tab_trophies: 'Logros',
-            chart_donut_title: 'Diagrama Circular de Colección',
-            leg_emu: 'Emuladores',
-            leg_nat: 'Android Nativos',
-            leg_ports: 'Ports & Indie',
-            leg_fav: 'Favoritos',
-            gauge_ui: 'Fluidez UI',
-            gauge_ram: 'Huella RAM',
-            gauge_ads: 'Sin anuncios',
-            tab_news_h: 'Novedades Gaming',
-            tab_store_h: 'COS Store & Complementos',
-            tab_gallery_h: 'Galería de COS Launcher',
-            tab_gamepad_h: 'Mandos y Controles',
-            tab_settings_h: 'Configuración de Consola',
-            tab_info_h: 'Información de COS Launcher',
-            filter_all: 'Todos',
-            filter_dev: 'COS Updates',
-            filter_handheld: 'Portátiles',
+            hero_btn_explore: 'Explorar funciones',
 
             tab_home: 'Inicio',
             tab_library: 'Biblioteca',
@@ -207,130 +172,145 @@
                 }
             ],
 
-            lib_eyebrow: 'BIBLIOTECA Y SCRAPER HD',
-            lib_title_1: 'Explora tu colección',
-            lib_title_2: 'con fluidez 3D.',
-            lib_desc: 'Gira el carrusel o usa las flechas. Cada título obtiene su portada HD, banner y metadatos automáticamente desde ScreenScraper y SteamGridDB.',
+            exp_lib_t: 'Biblioteca 3D & Scraper HD',
+            exp_lib_s: 'Carrusel 3D, XMB y carátulas automáticas desde ScreenScraper y SteamGridDB',
+            exp_hub_t: 'Panel Rápido · COS HUB',
+            exp_hub_s: 'Controla volumen, brillo, logros, música BGM, notas y temperaturas sobre cualquier juego',
+            exp_stats_t: 'Estadísticas & Diagramas 2D',
+            exp_stats_s: 'Gráfica interactiva por columnas, diagrama circular de sistemas y medidores de rendimiento',
+            exp_dl_t: 'Descargas Oficiales & Live Wallpaper',
+            exp_dl_s: 'Google Play Store, COS Store Complements y Conceptual Live Wallpaper sin anuncios',
 
-            hub_eyebrow: 'PANEL EN PARTIDA · COS HUB',
-            hub_title_1: 'Todo a mano,',
-            hub_title_2: 'sin salir del juego.',
-            hub_desc: 'Abre COS HUB sobre cualquier juego o emulador para controlar sonido, brillo, música, notas, guías web y telemetría.',
-            hub_f1_t: 'Jugando ahora & Logros en vivo',
-            hub_f1_d: 'Consulta el título activo y tu progreso en RetroAchievements sin pausar ni cerrar el emulador.',
-            hub_f2_t: 'Sliders Aurora de Brillo y Volumen',
-            hub_f2_d: 'Ajusta brillo, volumen, No molestar y toma notas rápidas directamente en pantalla.',
+            hub_playing_tag: 'JUGANDO AHORA',
+            hub_playing_sub: 'RetroAchievements activo · 25 / 50 logros',
+            hub_vol: 'Volumen',
+            hub_bright: 'Brillo',
+            hub_dnd: 'No molestar',
+            hub_note_ph: 'Notas rápidas en partida...',
+            hub_bgm_tag: 'MÚSICA AMBIENTAL',
+            hub_bat: 'Batería',
+            hub_pad: 'Mando',
+            hub_f1_t: 'Jugando ahora & Logros',
+            hub_f1_d: 'Consulta logros de RetroAchievements sin cerrar el emulador.',
+            hub_f2_t: 'Brillo, Volumen y Notas',
+            hub_f2_d: 'Ajustes instantáneos Aurora sobre la pantalla de juego.',
             hub_f3_t: 'Reproductor BGM y Telemetría',
-            hub_f3_d: 'Reproduce tu banda sonora ambiental, consulta batería del mando y temperaturas de CPU/batería.',
+            hub_f3_d: 'Banda sonora ambiental más temperaturas en vivo.',
 
-            ra_eyebrow: 'MOTOR RCHEEVOS · RETROACHIEVEMENTS',
-            ra_title_1: 'Cada hazaña cuenta',
-            ra_title_2: 'en tiempo real.',
-            ra_desc: 'Sincroniza tu cuenta de RetroAchievements para seguir puntos, trofeos desbloqueados y porcentaje completado desde el menú y COS HUB.',
-
-            dock_items: [
-                { title: 'Novedades RSS', desc: 'Mantente al día con tus fuentes y noticias gaming sin salir del launcher.' },
-                { title: 'Tienda COS Store', desc: 'Explora complementos oficiales, paquetes de sonido, emuladores y ports.' },
-                { title: 'Álbum y Galería', desc: 'Revisa tus capturas de pantalla y recuerdos de tus partidas en un solo lugar.' },
-                { title: 'Mandos y Controles', desc: 'Prueba tus botones, sticks, vibración háptica y batería del control conectado.' },
-                { title: 'Logros', desc: 'Consulta tus trofeos, puntos y porcentaje completado de RetroAchievements.' },
-                { title: 'Ajustes de Consola', desc: 'Configura Wi-Fi, Bluetooth, rutas de ROMs, tema claro/oscuro y apariencia.' }
-            ],
-
-            dl_eyebrow: 'DESCARGAS OFICIALES',
-            dl_title_1: 'Listo para tu',
-            dl_title_2: 'dispositivo Android',
-            dl_desc: 'Instalación verificada en Google Play y complementos oficiales sin publicidad.',
+            chart_cols_title: 'Actividad por Columnas',
+            chart_tab_week: 'Semana',
+            chart_tab_consoles: 'Sistemas',
+            chart_tab_trophies: 'Logros',
+            chart_donut_title: 'Diagrama Circular',
+            leg_emu: 'Emuladores',
+            leg_nat: 'Android Nativos',
+            leg_ports: 'Ports & Indie',
+            leg_fav: 'Favoritos',
+            gauge_ui: 'Fluidez UI',
+            gauge_ram: 'Huella RAM',
+            gauge_ads: 'Sin anuncios',
 
             dl1_badge: 'TIENDA OFICIAL',
             dl1_title: 'COS Launcher',
-            dl1_desc: 'Instala y actualiza automáticamente desde Google Play Store.',
-            dl1_s1: 'Juegos ilimitados',
-            dl1_s2: '100% sin anuncios',
-            dl1_s3: 'Hasta 2 consolas gratis',
-            dl1_s4: 'Verificado por Play Protect',
+            dl1_desc: 'Instala y actualiza desde Google Play Store. Hasta 2 consolas gratis; $1.50 USD único opcional para ilimitadas.',
             dl1_btn: 'Abrir en Google Play',
-            dl1_note: 'Pago único opcional de $1.50 USD para consolas ilimitadas. Cero suscripciones.',
-
             dl2_badge: 'PLUGIN OFICIAL',
             dl2_title: 'COS Store Complements',
-            dl2_desc: 'Amplía la tienda integrada con nuevas secciones de sonidos, emuladores y ports.',
-            dl2_s1: 'Sonidos de interfaz y temas',
-            dl2_s2: 'Accesos a emuladores y ports',
-            dl2_s3: 'Integración automática al instalar',
+            dl2_desc: 'Amplía la tienda con paquetes de audio, temas y accesos directos de emuladores.',
             dl2_btn: 'Descargar APK',
+            wp_btn: 'Live Wallpaper',
 
-            wp_title: 'Conceptual Live Wallpaper',
-            wp_desc: 'Lleva el motor de partículas interactivo con 6 estilos visuales (Gamer, Cósmico, Código, Runas, Kanjis) a tu pantalla de Android.',
-            wp_btn: 'Explorar Wallpaper',
-
-            faq_eyebrow: 'PREGUNTAS FRECUENTES',
-            faq_title_1: 'Dudas rápidas,',
-            faq_title_2: 'respuestas claras',
+            faq_eyebrow: 'ACERCA DE & PREGUNTAS FRECUENTES',
             faq_q1: '¿Qué dispositivos Android son compatibles?',
-            faq_a1: 'Funciona desde Android 9.0 en adelante. Está optimizado para consolas portátiles (Ayn Odin, Retroid Pocket, Anbernic, Logitech G Cloud), smartphones, tablets y Android TV.',
-            faq_q2: '¿Incluye juegos o emuladores preinstalados?',
-            faq_a2: 'No. COS Launcher es una interfaz visual (frontend) que organiza tus propios emuladores y juegos legalmente adquiridos con carátulas HD y lanzamiento directo.',
-            faq_q3: '¿Es gratis o requiere suscripción?',
-            faq_a3: 'Es 100% gratis y sin anuncios con juegos ilimitados, scraping, overlay y hasta 2 consolas. Si deseas agregar más de 2 consolas, existe un pago único de $1.50 USD sin suscripciones.',
-            faq_q4: '¿Cómo se descargan las portadas y metadatos?',
-            faq_a4: 'Puedes conectar tus cuentas y claves API de ScreenScraper y SteamGridDB directamente desde los ajustes para descargar iconos HD, banners y detalles automáticamente.',
-            faq_q5: '¿Cómo funciona RetroAchievements?',
-            faq_a5: 'Solo vincula tu cuenta desde la app. COS Launcher usa el motor oficial rcheevos para mostrar tu avance en el menú y consultar logros desde COS HUB durante la partida.',
+            faq_a1: 'Funciona desde Android 9.0 en adelante en portátiles Android, teléfonos, tablets y Android TV.',
+            faq_q2: '¿Incluye juegos o emuladores?',
+            faq_a2: 'No. Es una interfaz limpia que organiza tus propios emuladores y juegos con carátulas HD y lanzamiento directo.',
+            faq_q3: '¿Es gratis o tiene suscripción?',
+            faq_a3: 'Gratis y sin anuncios con juegos ilimitados, COS HUB, scraper y 2 consolas. Desbloqueo único opcional de $1.50 USD para consolas ilimitadas.',
 
-            support_title: 'Desarrollo independiente, sin anuncios.',
-            support_desc: 'COS Launcher está creado con dedicación para ofrecer una experiencia de consola ligera y cuidada. Si te acompaña en tus partidas, puedes apoyar el proyecto en Ko-fi.',
+            support_title: 'Proyecto independiente hecho en Costa Rica.',
+            support_desc: 'Creado con dedicación por Austin González para una experiencia de consola ligera y sin anuncios.',
             support_kofi: 'Apoyar en Ko-fi',
-            support_yt: 'YouTube',
-
             footer_rights: '© 2026 COS Launcher.',
             footer_dev: 'Desarrollado por',
-            hint_switch: 'Cambiar vista',
-            hint_zoom: 'Ampliar'
+
+            news_kicker: 'LECTOR RSS & CANALES',
+            tab_news_h: 'Novedades en COS Launcher',
+            news_pill: 'Feeds RSS + YouTube',
+            filter_all: 'Todos',
+            filter_dev: 'COS Updates',
+            filter_handheld: 'Portátiles',
+            news_c1_tag: 'FUENTES PROPIAS',
+            news_c1_t: 'Agrega tus feeds RSS y canales',
+            news_c1_d: 'Sigue portales gaming y canales de YouTube directamente desde el dock sin salir a un navegador externo.',
+            news_c2_tag: 'DISEÑO EDITORIAL',
+            news_c2_t: 'Navegación cómoda con cruceta',
+            news_c2_d: 'Tarjetas destacadas en cuadrícula limpia para explorar noticias recientes y reproducir videos al instante.',
+
+            store_kicker: 'EXTENSIÓN DE TIENDA',
+            tab_store_h: 'COS Store & Complementos',
+            store_c1_t: 'Música y Sonidos UI',
+            store_c1_d: 'Descarga paquetes de efectos táctiles y pistas ambientales para personalizar tu menú.',
+            store_c2_t: 'Emuladores y Ports',
+            store_c2_d: 'Explora accesos rápidos verificados para configurar cada plataforma en pocos pasos.',
+            store_c3_t: 'Complemento Oficial',
+            store_c3_d: 'Instala COS Store Complements una vez y desbloquea nuevas secciones dentro de la app.',
+
+            gal_kicker: 'ÁLBUM INTEGRADO',
+            tab_gallery_h: 'Galería y Capturas',
+            gal_pill: 'Visor HD · Clic para ampliar',
+            gal_s1_t: 'Inicio & Dock',
+            gal_s1_d: 'Stickers troquelados y carrusel',
+            gal_s2_t: 'Biblioteca HD',
+            gal_s2_d: 'Cuadrícula, filtros LB/RB y orden',
+            gal_s3_t: 'Ajustes de Consola',
+            gal_s3_d: 'Wi-Fi, Bluetooth, ROMs y temas',
+
+            gp_kicker: 'NAVEGACIÓN NATIVA',
+            tab_gamepad_h: 'Mandos y Controles',
+            gp_pill: 'Probador interactivo + Háptica',
+            gp_board_t: 'Botones en Tiempo Real',
+            gp_press: 'Pulsa un botón',
+            gp_radar_t: 'Radar 2D de Stick',
+            gp_radar_hint: 'Mueve el cursor aquí para probar la precisión del stick.',
+
+            ra_eyebrow: 'MOTOR RCHEEVOS · RETROACHIEVEMENTS',
+            ra_title_1: 'Vitrina de Trofeos',
+            ra_pill: 'Puntos, Hardcore y Maestría',
+            ra_default_insp: 'Primer campeón · 5 PTS — Sincronización automática rcheevos',
+            ra_b1: 'Campeón',
+            ra_b2: 'En partida',
+            ra_b3: 'Hardcore',
+            ra_b4: 'Maestro',
+
+            set_kicker: 'SISTEMA Y APARIENCIA',
+            tab_settings_h: 'Configuración de Consola',
+            set_pill: 'Wi-Fi · Bluetooth · ROMs · Temas',
+            set_dark_t: 'Modo Oscuro (CosPalettes.Dark)',
+            set_dark_d: 'Alterna entre el lienzo claro Aurora y carbón mate.',
+            set_sfx_t: 'Sonidos de Interfaz',
+            set_sfx_d: 'Audio táctil de COS Launcher al navegar.',
+            set_lang_t: 'Idioma de Pantalla',
+            set_lang_d: 'Español e Inglés en tiempo real.',
+            set_shot_t: 'Vista real dentro de la app',
+            set_shot_d: 'Explora la captura oficial de Ajustes de Consola.',
+
+            info_kicker: 'ACERCA DE · ESPECIFICACIONES · CONTACTO',
+            tab_info_h: 'Información de COS Launcher',
+            info_c1_d: 'Frontend Android nativo · Gratis y 0 anuncios.',
+            info_c2_t: '+25 Plataformas Soportadas',
+            info_c2_d: 'Android, PS2, PSP, GBA, N64, GC, Wii, Dreamcast y más.',
+            info_c3_t: 'Privacidad Total',
+            info_c3_d: 'Cero rastreadores ni publicidad; tus ROMs permanecen locales.'
         },
         en: {
-            nav_home: 'Home',
-            nav_library: '3D Library',
-            nav_hub: 'COS HUB',
-            nav_achievements: 'Trophies',
-            nav_downloads: 'Download',
-            nav_wallpaper: 'Live Wallpaper',
-            nav_cta: 'Download',
-
-            hero_badge: 'v1.1.6 · Android 9.0+ · Free & Ad-Free',
+            hero_badge: 'v1.1.6 · Android 9.0+',
             hero_title_1: 'Your games,',
             hero_title_2: 'in a clean console.',
             hero_subtitle:
-                'Organize Android games and emulators with native gamepad navigation, a 3D library, RetroAchievements, and an in-game quick overlay.',
+                'Organize Android games and emulators with native controller navigation, a 3D library, RetroAchievements tracking, and an in-game quick overlay.',
             hero_btn_dl: 'Get it on Google Play',
-            hero_btn_explore: 'Explore 2D Panels',
-
-            dock_home_title: 'Home',
-            stats_eyebrow: 'INTERACTIVE PANELS · 2D ANALYTICS',
-            stats_title_1: 'Your activity,',
-            stats_title_2: 'in clean 2D charts.',
-            stats_desc: 'Floating windows and interactive 2D charts showing play sessions, library breakdown, and system telemetry without visual clutter.',
-            chart_cols_title: 'Column Activity Chart',
-            chart_tab_week: 'Week',
-            chart_tab_consoles: 'Systems',
-            chart_tab_trophies: 'Trophies',
-            chart_donut_title: 'Collection Donut Diagram',
-            leg_emu: 'Emulators',
-            leg_nat: 'Android Native',
-            leg_ports: 'Ports & Indie',
-            leg_fav: 'Favorites',
-            gauge_ui: 'Smooth UI',
-            gauge_ram: 'RAM Footprint',
-            gauge_ads: 'Zero Ads',
-            tab_news_h: 'Gaming News Feed',
-            tab_store_h: 'COS Store & Add-ons',
-            tab_gallery_h: 'COS Launcher Gallery',
-            tab_gamepad_h: 'Controllers & Input',
-            tab_settings_h: 'Console Settings',
-            tab_info_h: 'About COS Launcher',
-            filter_all: 'All',
-            filter_dev: 'COS Updates',
-            filter_handheld: 'Handhelds',
+            hero_btn_explore: 'Explore features',
 
             tab_home: 'Home',
             tab_library: 'Library',
@@ -355,86 +335,136 @@
                 }
             ],
 
-            lib_eyebrow: 'HD LIBRARY & SCRAPER',
-            lib_title_1: 'Browse your collection',
-            lib_title_2: 'in fluid 3D.',
-            lib_desc: 'Spin the carousel or use the arrows. Every title automatically fetches HD cover art, banners, and metadata via ScreenScraper and SteamGridDB.',
+            exp_lib_t: '3D Library & HD Scraper',
+            exp_lib_s: '3D Coverflow, XMB view, and automatic box art via ScreenScraper & SteamGridDB',
+            exp_hub_t: 'Quick Overlay · COS HUB',
+            exp_hub_s: 'Adjust volume, brightness, trophies, BGM music, notes, and live temps over any game',
+            exp_stats_t: 'Analytics & 2D Diagrams',
+            exp_stats_s: 'Interactive column bars, system breakdown donut diagram, and performance gauges',
+            exp_dl_t: 'Official Downloads & Live Wallpaper',
+            exp_dl_s: 'Google Play Store, COS Store Complements, and Conceptual Live Wallpaper — zero ads',
 
-            hub_eyebrow: 'IN-GAME PANEL · COS HUB',
-            hub_title_1: 'Everything at hand,',
-            hub_title_2: 'without leaving the game.',
-            hub_desc: 'Pull up COS HUB over any game or emulator to adjust volume, brightness, music, notes, web guides, and hardware telemetry.',
+            hub_playing_tag: 'NOW PLAYING',
+            hub_playing_sub: 'RetroAchievements active · 25 / 50 trophies',
+            hub_vol: 'Volume',
+            hub_bright: 'Brightness',
+            hub_dnd: 'Do Not Disturb',
+            hub_note_ph: 'Quick in-game notes...',
+            hub_bgm_tag: 'AMBIENT MUSIC',
+            hub_bat: 'Battery',
+            hub_pad: 'Gamepad',
             hub_f1_t: 'Now Playing & Live Trophies',
-            hub_f1_d: 'Check your active title and RetroAchievements progress without closing your emulator.',
-            hub_f2_t: 'Aurora Brightness & Volume Sliders',
-            hub_f2_d: 'Adjust brightness, audio, Do Not Disturb, and jot down quick notes right on screen.',
+            hub_f1_d: 'Check RetroAchievements progress without closing your emulator.',
+            hub_f2_t: 'Brightness, Volume & Notes',
+            hub_f2_d: 'Instant Aurora sliders right over the active game screen.',
             hub_f3_t: 'BGM Player & Telemetry',
-            hub_f3_d: 'Play ambient soundtrack music, inspect gamepad battery, and monitor CPU/battery temps.',
+            hub_f3_d: 'Ambient soundtrack playback plus live device temperatures.',
 
-            ra_eyebrow: 'RCHEEVOS ENGINE · RETROACHIEVEMENTS',
-            ra_title_1: 'Every achievement tracked',
-            ra_title_2: 'in real time.',
-            ra_desc: 'Link your RetroAchievements account to track points, unlocked trophies, and completion percentage from both Home and COS HUB.',
-
-            dock_items: [
-                { title: 'RSS News', desc: 'Stay up to date with your favorite gaming feeds without leaving the launcher.' },
-                { title: 'COS Store', desc: 'Explore official add-ons, UI sound packs, emulators, and ports.' },
-                { title: 'Album & Gallery', desc: 'Browse your in-game screenshots and memories in one clean view.' },
-                { title: 'Controllers', desc: 'Test gamepad buttons, analog sticks, haptics, and connected battery levels.' },
-                { title: 'Trophies', desc: 'Track your RetroAchievements trophies, points, and completion percentage.' },
-                { title: 'Console Settings', desc: 'Configure Wi-Fi, Bluetooth, ROM folders, Light/Dark themes, and visuals.' }
-            ],
-
-            dl_eyebrow: 'OFFICIAL DOWNLOADS',
-            dl_title_1: 'Ready for your',
-            dl_title_2: 'Android device',
-            dl_desc: 'Verified installation via Google Play plus official companion add-ons with zero ads.',
+            chart_cols_title: 'Column Activity Chart',
+            chart_tab_week: 'Week',
+            chart_tab_consoles: 'Systems',
+            chart_tab_trophies: 'Trophies',
+            chart_donut_title: 'Collection Donut Diagram',
+            leg_emu: 'Emulators',
+            leg_nat: 'Android Native',
+            leg_ports: 'Ports & Indie',
+            leg_fav: 'Favorites',
+            gauge_ui: 'Smooth UI',
+            gauge_ram: 'RAM Footprint',
+            gauge_ads: 'Zero Ads',
 
             dl1_badge: 'OFFICIAL STORE',
             dl1_title: 'COS Launcher',
-            dl1_desc: 'Install and stay updated automatically through Google Play Store.',
-            dl1_s1: 'Unlimited games',
-            dl1_s2: '100% ad-free',
-            dl1_s3: 'Up to 2 consoles free',
-            dl1_s4: 'Play Protect verified',
+            dl1_desc: 'Install and update via Google Play Store. Up to 2 consoles free; optional $1.50 one-time unlock for unlimited.',
             dl1_btn: 'Open Google Play',
-            dl1_note: 'Optional $1.50 USD one-time unlock for unlimited consoles. Zero subscriptions.',
-
             dl2_badge: 'OFFICIAL PLUGIN',
             dl2_title: 'COS Store Complements',
-            dl2_desc: 'Expands the built-in store with extra sections for UI sounds, emulators, and ports.',
-            dl2_s1: 'Interface sounds & packs',
-            dl2_s2: 'Emulator & port shortcuts',
-            dl2_s3: 'Automatic setup on install',
+            dl2_desc: 'Expand the built-in store with UI sound packs, themes, and emulator shortcuts.',
             dl2_btn: 'Download APK',
+            wp_btn: 'Live Wallpaper',
 
-            wp_title: 'Conceptual Live Wallpaper',
-            wp_desc: 'Bring the interactive particle engine with 6 visual styles (Gamer, Cosmic, Code, Runes, Kanji) to your Android screen.',
-            wp_btn: 'Explore Wallpaper',
-
-            faq_eyebrow: 'FAQ',
-            faq_title_1: 'Quick questions,',
-            faq_title_2: 'clear answers',
+            faq_eyebrow: 'ABOUT & FAQ',
             faq_q1: 'Which Android devices are supported?',
-            faq_a1: 'Android 9.0 and higher. Optimized for gaming handhelds (Ayn Odin, Retroid Pocket, Anbernic, Logitech G Cloud), phones, tablets, and Android TV.',
+            faq_a1: 'Runs on Android 9.0 and higher across Android handhelds, phones, tablets, and Android TV.',
             faq_q2: 'Does it include games or emulators?',
-            faq_a2: 'No. COS Launcher is a visual frontend that organizes your own emulators and legally owned games with HD covers and instant launch.',
+            faq_a2: 'No. It is a clean visual frontend organizing your own emulators and games with HD box art and instant launch.',
             faq_q3: 'Is it free or subscription-based?',
-            faq_a3: '100% free and ad-free with unlimited games, scraping, overlay features, and up to 2 consoles. A single $1.50 USD one-time unlock enables unlimited consoles.',
-            faq_q4: 'How does artwork scraping work?',
-            faq_a4: 'Sign in with your ScreenScraper or SteamGridDB credentials inside Settings to automatically fetch HD box art, banners, and game metadata.',
-            faq_q5: 'How does RetroAchievements work?',
-            faq_a5: 'Link your RetroAchievements account in the app. Powered by rcheevos, your progress syncs automatically and can be checked live inside COS HUB.',
+            faq_a3: 'Free and ad-free with unlimited games, COS HUB, scraper, and 2 consoles. Optional $1.50 one-time unlock for unlimited consoles.',
 
-            support_title: 'Independently crafted, ad-free.',
-            support_desc: 'COS Launcher is built with care to deliver a lightweight, focused console feel. If you enjoy using it, consider supporting development on Ko-fi.',
+            support_title: 'Independently built in Costa Rica.',
+            support_desc: 'Crafted by Austin González to deliver a lightweight, focused, and ad-free console experience.',
             support_kofi: 'Support on Ko-fi',
-            support_yt: 'YouTube',
-
             footer_rights: '© 2026 COS Launcher.',
             footer_dev: 'Developed by',
-            hint_switch: 'Switch view',
-            hint_zoom: 'Expand'
+
+            news_kicker: 'RSS READER & CHANNELS',
+            tab_news_h: 'Gaming News in COS',
+            news_pill: 'RSS Feeds + YouTube',
+            filter_all: 'All',
+            filter_dev: 'COS Updates',
+            filter_handheld: 'Handhelds',
+            news_c1_tag: 'CUSTOM SOURCES',
+            news_c1_t: 'Add your RSS feeds & channels',
+            news_c1_d: 'Follow gaming outlets and YouTube channels straight from the dock without switching apps.',
+            news_c2_tag: 'EDITORIAL GRID',
+            news_c2_t: 'Comfortable D-pad browsing',
+            news_c2_d: 'Clean featured cards to browse recent gaming stories and launch video playback right away.',
+
+            store_kicker: 'STORE EXTENSION',
+            tab_store_h: 'COS Store & Add-ons',
+            store_c1_t: 'Music & UI Sounds',
+            store_c1_d: 'Download tactile sound effect packs and ambient BGM tracks to customize your home menu.',
+            store_c2_t: 'Emulators & Ports',
+            store_c2_d: 'Browse verified quick links to set up each gaming platform in just a few taps.',
+            store_c3_t: 'Official Companion',
+            store_c3_d: 'Install COS Store Complements once to unlock new curated tabs directly inside the app.',
+
+            gal_kicker: 'BUILT-IN ALBUM',
+            tab_gallery_h: 'Gallery & Screenshots',
+            gal_pill: 'HD Viewer · Click to enlarge',
+            gal_s1_t: 'Home & Dock',
+            gal_s1_d: 'Die-cut stickers & carousel',
+            gal_s2_t: 'HD Library',
+            gal_s2_d: 'Grid view, LB/RB filters & sorting',
+            gal_s3_t: 'Console Settings',
+            gal_s3_d: 'Wi-Fi, Bluetooth, ROMs & themes',
+
+            gp_kicker: 'NATIVE NAVIGATION',
+            tab_gamepad_h: 'Controllers & Input',
+            gp_pill: 'Interactive tester + Haptics',
+            gp_board_t: 'Live Input Tester',
+            gp_press: 'Press any button',
+            gp_radar_t: '2D Stick Radar',
+            gp_radar_hint: 'Move pointer here to test analog stick precision.',
+
+            ra_eyebrow: 'RCHEEVOS ENGINE · RETROACHIEVEMENTS',
+            ra_title_1: 'Trophy Showcase',
+            ra_pill: 'Points, Hardcore & Mastery',
+            ra_default_insp: 'First Champion · 5 PTS — Automatic rcheevos sync',
+            ra_b1: 'Champion',
+            ra_b2: 'In-Game',
+            ra_b3: 'Hardcore',
+            ra_b4: 'Mastered',
+
+            set_kicker: 'SYSTEM & APPEARANCE',
+            tab_settings_h: 'Console Settings',
+            set_pill: 'Wi-Fi · Bluetooth · ROMs · Themes',
+            set_dark_t: 'Dark Mode (CosPalettes.Dark)',
+            set_dark_d: 'Switch smoothly between Aurora Light and matte Charcoal.',
+            set_sfx_t: 'Interface Sounds',
+            set_sfx_d: 'Tactile COS Launcher UI audio while navigating.',
+            set_lang_t: 'Display Language',
+            set_lang_d: 'Switch Spanish and English in real time.',
+            set_shot_t: 'Real in-app view',
+            set_shot_d: 'Inspect the official Console Settings screenshot.',
+
+            info_kicker: 'ABOUT · SPECS · CONTACT',
+            tab_info_h: 'About COS Launcher',
+            info_c1_d: 'Native Android frontend · Free & 0 ads.',
+            info_c2_t: '+25 Supported Platforms',
+            info_c2_d: 'Android, PS2, PSP, GBA, N64, GC, Wii, Dreamcast & more.',
+            info_c3_t: 'Total Privacy',
+            info_c3_d: 'Zero trackers or ads; your ROM files always stay local.'
         }
     };
 
@@ -658,185 +688,184 @@
         };
 
         // ------------------------------------------------------------------
-        // 100% Original, DMCA-Safe 3D Sculptures matching COS Launcher App
+        // 3D Floating Console Abbreviation Cards (Exact ConsoleUtils.kt Colors)
+        // Double-sided beveled hardware badges with sculpted 3D inverted backs
         // ------------------------------------------------------------------
+        const mixHex = (hex, targetHex, t) => {
+            const c1 = new THREE.Color(hex);
+            const c2 = new THREE.Color(targetHex);
+            return c1.lerp(c2, t);
+        };
 
-        // 1. Official COS "C + Puntito" Monogram Emblem
-        const buildCosMonogram = () => {
+        const createCardFaceTexture = (abbr, hex, inverted = false) => {
+            const w = 512;
+            const h = 320;
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const g = c.getContext('2d');
+            if (!g) return null;
+
+            const base = new THREE.Color(hex);
+            const bright = mixHex(hex, 0xffffff, 0.28);
+            const deep = mixHex(hex, 0x050816, 0.35);
+            const lum = base.r * 0.299 + base.g * 0.587 + base.b * 0.114;
+
+            g.clearRect(0, 0, w, h);
+
+            // Rounded pill interior path
+            const pad = 16;
+            const rad = 48;
+            g.beginPath();
+            g.roundRect(pad, pad, w - pad * 2, h - pad * 2, rad);
+            g.closePath();
+            g.clip();
+
+            if (!inverted) {
+                // Front face: Vibrant console accent gradient + crisp white/dark legible text
+                const grad = g.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, '#' + bright.getHexString());
+                grad.addColorStop(0.55, '#' + base.getHexString());
+                grad.addColorStop(1, '#' + deep.getHexString());
+                g.fillStyle = grad;
+                g.fillRect(0, 0, w, h);
+
+                // Subtle diagonal specular sheen
+                const sheen = g.createLinearGradient(0, 0, w * 0.7, h * 0.7);
+                sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
+                sheen.addColorStop(0.45, 'rgba(255,255,255,0.06)');
+                sheen.addColorStop(1, 'rgba(255,255,255,0)');
+                g.fillStyle = sheen;
+                g.fillRect(0, 0, w, h);
+
+                // Inner precision bevel stroke
+                g.strokeStyle = 'rgba(255,255,255,0.42)';
+                g.lineWidth = 6;
+                g.beginPath();
+                g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
+                g.stroke();
+
+                // Micro console status dots top-left
+                g.fillStyle = 'rgba(255,255,255,0.85)';
+                g.beginPath();
+                g.arc(62, 58, 7, 0, Math.PI * 2);
+                g.arc(84, 58, 5, 0, Math.PI * 2);
+                g.fill();
+
+                // Console abbreviation typography
+                const fontSize = abbr.length >= 5 ? 92 : abbr.length === 4 ? 108 : 124;
+                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+                g.textAlign = 'center';
+                g.textBaseline = 'middle';
+                g.shadowColor = 'rgba(0,0,0,0.28)';
+                g.shadowBlur = 14;
+                g.shadowOffsetY = 5;
+                g.fillStyle = lum > 0.72 ? '#0f172a' : '#ffffff';
+                g.fillText(abbr, w / 2, h / 2 + 6);
+            } else {
+                // Back face: Inverted palette (dark obsidian cartridge base + glowing console accent letters)
+                const ink = mixHex(hex, 0xffffff, lum < 0.25 ? 0.34 : 0.16);
+                const bgDark = mixHex(hex, 0x070b14, 0.84);
+                const bgDeep = new THREE.Color(0x060913);
+
+                const backGrad = g.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, w * 0.7);
+                backGrad.addColorStop(0, '#' + bgDark.getHexString());
+                backGrad.addColorStop(1, '#' + bgDeep.getHexString());
+                g.fillStyle = backGrad;
+                g.fillRect(0, 0, w, h);
+
+                // Subtle cartridge grip grooves on back
+                g.strokeStyle = `rgba(${Math.round(ink.r * 255)},${Math.round(ink.g * 255)},${Math.round(ink.b * 255)},0.16)`;
+                g.lineWidth = 4;
+                for (let gx = 46; gx <= w - 46; gx += 22) {
+                    g.beginPath();
+                    g.moveTo(gx, 32);
+                    g.lineTo(gx, 52);
+                    g.moveTo(gx, h - 52);
+                    g.lineTo(gx, h - 32);
+                    g.stroke();
+                }
+
+                // Accent perimeter border on back
+                g.strokeStyle = '#' + ink.getHexString();
+                g.lineWidth = 7;
+                g.beginPath();
+                g.roundRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2, rad - 8);
+                g.stroke();
+
+                // Horizontally mirrored / inverted recessed back lettering in vibrant console accent
+                g.save();
+                g.translate(w / 2, h / 2 + 6);
+                g.scale(-1, 1);
+                const fontSize = abbr.length >= 5 ? 90 : abbr.length === 4 ? 106 : 122;
+                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+                g.textAlign = 'center';
+                g.textBaseline = 'middle';
+                g.shadowColor = '#' + ink.getHexString();
+                g.shadowBlur = 18;
+                g.fillStyle = '#' + ink.getHexString();
+                g.fillText(abbr, 0, 0);
+                g.strokeStyle = 'rgba(255,255,255,0.28)';
+                g.lineWidth = 2.5;
+                g.strokeText(abbr, 0, 0);
+                g.restore();
+            }
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            return tex;
+        };
+
+        const buildConsoleAbbrevCard = (abbr, hex) => {
             const g = new THREE.Group();
-            const cRing = new THREE.Mesh(
-                new THREE.TorusGeometry(0.46, 0.145, 18, 36, Math.PI * 1.48),
-                makeMat(0x0ea5e9, 0.84)
+
+            // 1. Extruded 3D chassis in the console's own accent color
+            const chassisGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.04, 1.28, 0.26), extrudeOpts(0.20, 0.055));
+            chassisGeo.center();
+            const chassisMat = new THREE.MeshPhysicalMaterial({
+                color: hex,
+                roughness: 0.22,
+                metalness: 0.14,
+                clearcoat: 0.90,
+                clearcoatRoughness: 0.16,
+                transparent: true,
+                opacity: 0.88
+            });
+            const chassis = new THREE.Mesh(chassisGeo, chassisMat);
+
+            // 2. Sculpted 3D back frame + twin hardware grip ribs on -Z (never flat on rear!)
+            const backBezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.86, 1.12, 0.20), extrudeOpts(0.05, 0.02));
+            backBezelGeo.center();
+            const darkCoreMat = makeMat(0x0b1120, 0.92);
+            const backBezel = new THREE.Mesh(backBezelGeo, darkCoreMat);
+            backBezel.position.z = -0.14;
+
+            const ribGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.14, 0.84, 0.06), extrudeOpts(0.05, 0.02));
+            ribGeo.center();
+            const ribLeft = new THREE.Mesh(ribGeo, chassisMat);
+            ribLeft.position.set(-0.92, 0, -0.16);
+            const ribRight = new THREE.Mesh(ribGeo, chassisMat);
+            ribRight.position.set(0.92, 0, -0.16);
+
+            // 3. Raised front bezel plate (+Z) + crisp rounded face plane
+            const frontPlateGeo = new THREE.PlaneGeometry(1.94, 1.20);
+            const frontTex = createCardFaceTexture(abbr, hex, false);
+            const frontPlate = new THREE.Mesh(
+                frontPlateGeo,
+                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 0.94 })
             );
-            cRing.rotation.z = Math.PI * 0.26;
-            const dot = new THREE.Mesh(
-                new THREE.SphereGeometry(0.18, 22, 22),
-                makeMat(0x7c6cf6, 0.88)
+            frontPlate.position.z = 0.165;
+
+            const backPlateGeo = new THREE.PlaneGeometry(1.80, 1.08);
+            const backTex = createCardFaceTexture(abbr, hex, true);
+            const backPlate = new THREE.Mesh(
+                backPlateGeo,
+                new THREE.MeshBasicMaterial({ map: backTex, transparent: true, opacity: 0.94 })
             );
-            dot.position.set(0.46, 0, 0);
-            const innerCore = new THREE.Mesh(
-                new THREE.SphereGeometry(0.08, 16, 16),
-                matWhite
-            );
-            innerCore.position.set(0.46, 0, 0.12);
-            g.add(cRing, dot, innerCore);
-            return g;
-        };
+            backPlate.rotation.y = Math.PI;
+            backPlate.position.z = -0.185;
 
-        // 2. COS Minimalist Generic Handheld Capsule (CosHandheldGlyph 3D)
-        const buildCosHandheldCapsule = () => {
-            const g = new THREE.Group();
-            const bodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.24, 0.66, 0.30), extrudeOpts(0.16, 0.04));
-            bodyGeo.center();
-            const body = new THREE.Mesh(bodyGeo, matWhite);
-
-            const screenGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.62, 0.44, 0.07), extrudeOpts(0.04, 0.01));
-            screenGeo.center();
-            const screen = new THREE.Mesh(screenGeo, makeMat(0x38bdf8, 0.88));
-            screen.position.set(0, 0, 0.11);
-
-            const padGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.06, 16);
-            padGeo.rotateX(Math.PI / 2);
-            const leftDot = new THREE.Mesh(padGeo, makeMat(0x94a3b8, 0.88));
-            leftDot.position.set(-0.44, 0, 0.11);
-
-            const btnGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.06, 16);
-            btnGeo.rotateX(Math.PI / 2);
-            const btnTop = new THREE.Mesh(btnGeo, makeMat(0x0ea5e9, 0.90));
-            btnTop.position.set(0.44, 0.09, 0.11);
-            const btnBot = new THREE.Mesh(btnGeo, makeMat(0x7c6cf6, 0.90));
-            btnBot.position.set(0.44, -0.09, 0.11);
-
-            g.add(body, screen, leftDot, btnTop, btnBot);
-            return g;
-        };
-
-        // 3. COS Ceramic Squircle App Tile
-        const buildCosStickerTile = (hex = 0x0ea5e9) => {
-            const g = new THREE.Group();
-            const frameGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.92, 0.92, 0.24), extrudeOpts(0.14, 0.04));
-            frameGeo.center();
-            const frame = new THREE.Mesh(frameGeo, matWhite);
-
-            const coreGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.66, 0.66, 0.17), extrudeOpts(0.06, 0.02));
-            coreGeo.center();
-            const core = new THREE.Mesh(coreGeo, makeMat(hex, 0.84));
-            core.position.z = 0.08;
-
-            g.add(frame, core);
-            return g;
-        };
-
-        // 4. Generic Minimalist COS Gamepad Silhouette (CosIconId.GAMEPAD)
-        const buildCosGamepadPill = () => {
-            const g = new THREE.Group();
-            const bodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.12, 0.62, 0.28), extrudeOpts(0.16, 0.04));
-            bodyGeo.center();
-            const body = new THREE.Mesh(bodyGeo, makeMat(0x10b981, 0.78));
-
-            const dpadV = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.06), matWhite);
-            const dpadH = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.06), matWhite);
-            dpadV.position.set(-0.28, 0, 0.11);
-            dpadH.position.set(-0.28, 0, 0.11);
-
-            const btnGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.06, 14);
-            btnGeo.rotateX(Math.PI / 2);
-            const b1 = new THREE.Mesh(btnGeo, matWhite);
-            b1.position.set(0.24, -0.09, 0.11);
-            const b2 = new THREE.Mesh(btnGeo, matWhite);
-            b2.position.set(0.35, 0.03, 0.11);
-
-            g.add(body, dpadV, dpadH, b1, b2);
-            return g;
-        };
-
-        // 5. COS Trophy Chalice (Option 1 Amber Silhouette)
-        const buildCosTrophyChalice = () => {
-            const g = new THREE.Group();
-            const matGold = makeMat(0xf59e0b, 0.84);
-            const cupGeo = new THREE.CylinderGeometry(0.36, 0.18, 0.44, 24);
-            const cup = new THREE.Mesh(cupGeo, matGold);
-            cup.position.y = 0.16;
-
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.24, 16), matGold);
-            stem.position.y = -0.16;
-
-            const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.48, 0.16, 0.06), extrudeOpts(0.24, 0.03));
-            baseGeo.center();
-            baseGeo.rotateX(Math.PI / 2);
-            const base = new THREE.Mesh(baseGeo, matGold);
-            base.position.y = -0.32;
-
-            const handleL = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 10, 20), matGold);
-            handleL.position.set(-0.32, 0.18, 0);
-            const handleR = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 10, 20), matGold);
-            handleR.position.set(0.32, 0.18, 0);
-
-            g.add(cup, stem, base, handleL, handleR);
-            return g;
-        };
-
-        // 6. COS Scraper 4-Point Aurora Spark
-        const buildCosSparkDiamond = (hex = 0xa78bfa) => {
-            const s = new THREE.Shape();
-            s.moveTo(0, 0.56);
-            s.quadraticCurveTo(0.08, 0.08, 0.56, 0);
-            s.quadraticCurveTo(0.08, -0.08, 0, -0.56);
-            s.quadraticCurveTo(-0.08, -0.08, -0.56, 0);
-            s.quadraticCurveTo(-0.08, 0.08, 0, 0.56);
-            const geo = new THREE.ExtrudeGeometry(s, extrudeOpts(0.14, 0.04));
-            geo.center();
-            return new THREE.Mesh(geo, makeMat(hex, 0.82));
-        };
-
-        // 7. COS Play Button Squircle (CosIconId.PLAY)
-        const buildCosPlayCapsule = () => {
-            const g = new THREE.Group();
-            const badgeGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.88, 0.88, 0.26), extrudeOpts(0.16, 0.04));
-            badgeGeo.center();
-            const badge = new THREE.Mesh(badgeGeo, makeMat(0x38bdf8, 0.82));
-
-            const tri = new THREE.Shape();
-            tri.moveTo(-0.14, -0.22);
-            tri.lineTo(0.24, 0);
-            tri.lineTo(-0.14, 0.22);
-            tri.closePath();
-            const triGeo = new THREE.ExtrudeGeometry(tri, extrudeOpts(0.06, 0.02));
-            triGeo.center();
-            const triMesh = new THREE.Mesh(triGeo, matWhite);
-            triMesh.position.set(0.03, 0, 0.11);
-
-            g.add(badge, triMesh);
-            return g;
-        };
-
-        // 8. COS Music Eighth-Note (CosIconId.MUSIC)
-        const buildCosMusicNote = () => {
-            const g = new THREE.Group();
-            const matLilac = makeMat(0x7c6cf6, 0.84);
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 20, 20), matLilac);
-            head.scale.set(1.2, 0.9, 0.7);
-            head.position.set(-0.12, -0.26, 0);
-
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.64, 14), matLilac);
-            stem.position.set(0.04, 0.06, 0);
-
-            const flagGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.32, 0.14, 0.06), extrudeOpts(0.08, 0.02));
-            flagGeo.center();
-            const flag = new THREE.Mesh(flagGeo, matLilac);
-            flag.rotation.z = -0.35;
-            flag.position.set(0.18, 0.30, 0);
-
-            g.add(head, stem, flag);
-            return g;
-        };
-
-        // 9. COS Orbital Aurora Ring + Orb
-        const buildCosAuroraRing = (hex = 0x38bdf8) => {
-            const g = new THREE.Group();
-            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.09, 16, 36), makeMat(hex, 0.80));
-            const orb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 20), matWhite);
-            g.add(ring, orb);
+            g.add(chassis, backBezel, ribLeft, ribRight, frontPlate, backPlate);
             return g;
         };
 
@@ -851,20 +880,22 @@
             return { halfW, halfH };
         };
 
-        // 12 DMCA-safe, COS Launcher brand-consistent 3D icons floating smoothly across full viewport
+        // 14 Real COS Launcher Consoles & Official Accent Colors (ConsoleUtils.kt)
         const specs = [
-            { obj: buildCosMonogram(), nx: -0.78, ny: 0.72, z: -1.2, scale: 0.78, vx: 0.44, vy: -0.26 },
-            { obj: buildCosHandheldCapsule(), nx: 0.78, ny: 0.66, z: -1.4, scale: 0.74, vx: -0.40, vy: -0.30 },
-            { obj: buildCosGamepadPill(), nx: -0.74, ny: -0.58, z: -1.1, scale: 0.72, vx: 0.42, vy: 0.28 },
-            { obj: buildCosTrophyChalice(), nx: 0.74, ny: -0.60, z: -1.4, scale: 0.74, vx: -0.42, vy: 0.28 },
-            { obj: buildCosStickerTile(0x0ea5e9), nx: -0.38, ny: 0.34, z: -2.4, scale: 0.64, vx: 0.48, vy: 0.22 },
-            { obj: buildCosStickerTile(0x7c6cf6), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.64, vx: -0.46, vy: -0.30 },
-            { obj: buildCosPlayCapsule(), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.64, vx: -0.36, vy: 0.38 },
-            { obj: buildCosMusicNote(), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.68, vx: 0.44, vy: 0.32 },
-            { obj: buildCosSparkDiamond(0xa78bfa), nx: -0.84, ny: 0.06, z: -1.6, scale: 0.74, vx: 0.40, vy: 0.36 },
-            { obj: buildCosSparkDiamond(0x38bdf8), nx: 0.84, ny: -0.06, z: -1.6, scale: 0.72, vx: -0.40, vy: -0.34 },
-            { obj: buildCosAuroraRing(0x38bdf8), nx: 0.02, ny: 0.78, z: -1.8, scale: 0.68, vx: 0.38, vy: -0.26 },
-            { obj: buildCosAuroraRing(0x7c6cf6), nx: -0.06, ny: -0.78, z: -1.8, scale: 0.68, vx: 0.44, vy: 0.28 }
+            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.42, vy: -0.24 },
+            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.38, vy: -0.26 },
+            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.40, vy: 0.26 },
+            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.40, vy: 0.28 },
+            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.46, vy: 0.22 },
+            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.44, vy: -0.28 },
+            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.34, vy: 0.36 },
+            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.42, vy: 0.30 },
+            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.38, vy: 0.32 },
+            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.38, vy: -0.30 },
+            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.36, vy: -0.24 },
+            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.40, vy: 0.26 },
+            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.32, vy: 0.26 },
+            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.34, vy: -0.26 }
         ];
 
         const meshes = specs.map((s, idx) => {
@@ -1024,7 +1055,12 @@
             if (e.key === 'ArrowLeft') selectScreen(currentScreenIdx - 1, -1, true);
         });
 
+        positionIndicator(segBtns[0]);
         requestAnimationFrame(() => positionIndicator(segBtns[0]));
+        window.addEventListener('load', () => positionIndicator(segBtns[currentScreenIdx]));
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => positionIndicator(segBtns[currentScreenIdx]));
+        }
         window.addEventListener('resize', () => positionIndicator(segBtns[currentScreenIdx]));
 
         window.__updateConsoleScreenLang = () => {
@@ -1099,6 +1135,7 @@
         if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1, true));
         if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1, true));
         window.addEventListener('resize', layoutCoverflow);
+        window.__relayoutCoverflow = layoutCoverflow;
         layoutCoverflow();
     };
 
@@ -1219,19 +1256,34 @@
         const inspector = document.getElementById('raInspectorPill');
         if (!badges.length || !inspector) return;
 
+        let activeTile = badges.find((b) => b.classList.contains('active')) || badges[0];
+
+        const renderBadge = (tile) => {
+            const title = currentLang === 'en'
+                ? (tile.getAttribute('data-ra-title-en') || tile.getAttribute('data-ra-title') || '')
+                : (tile.getAttribute('data-ra-title') || '');
+            const desc = currentLang === 'en'
+                ? (tile.getAttribute('data-ra-desc-en') || tile.getAttribute('data-ra-desc') || '')
+                : (tile.getAttribute('data-ra-desc') || '');
+            const pts = tile.getAttribute('data-ra-pts') || '';
+            inspector.textContent = `${title} · ${pts} — ${desc}`;
+        };
+
         badges.forEach((tile) => {
             const activate = (playSound) => {
+                activeTile = tile;
                 badges.forEach((b) => b.classList.remove('active'));
                 tile.classList.add('active');
-                const title = tile.getAttribute('data-ra-title') || '';
-                const desc = tile.getAttribute('data-ra-desc') || '';
-                const pts = tile.getAttribute('data-ra-pts') || '';
-                inspector.textContent = `${title} · ${pts} — ${desc}`;
+                renderBadge(tile);
                 if (playSound) SFX.play('tap');
             };
             tile.addEventListener('click', () => activate(true));
             tile.addEventListener('mouseenter', () => activate(false));
         });
+
+        window.__updateAchievementsLang = () => {
+            if (activeTile) renderBadge(activeTile);
+        };
     };
 
     /* ----------------------------------------------------------------------
@@ -1343,58 +1395,106 @@
         const colAvg = document.getElementById('colChartAvg');
         const colTabs = Array.from(document.querySelectorAll('.win-pill-tab[data-chart-mode]'));
 
-        const CHART_DATASETS = {
-            week: {
-                total: 'Total: 21.4 h',
-                avg: 'Media: 3.1 h / día',
-                bars: [
-                    { lbl: 'Lun', pct: 46, tip: 'Lunes · 2.2 h activas' },
-                    { lbl: 'Mar', pct: 64, tip: 'Martes · 3.1 h activas' },
-                    { lbl: 'Mié', pct: 54, tip: 'Miércoles · 2.6 h activas' },
-                    { lbl: 'Jue', pct: 76, tip: 'Jueves · 3.7 h activas' },
-                    { lbl: 'Vie', pct: 96, tip: 'Viernes · 4.8 h activas' },
-                    { lbl: 'Sáb', pct: 72, tip: 'Sábado · 3.4 h activas' },
-                    { lbl: 'Dom', pct: 36, tip: 'Domingo · 1.6 h activas' }
-                ]
+        const CHART_DATASETS_I18N = {
+            es: {
+                week: {
+                    total: 'Total: 21.4 h',
+                    avg: 'Media: 3.1 h / día',
+                    bars: [
+                        { lbl: 'Lun', pct: 46, tip: 'Lunes · 2.2 h activas' },
+                        { lbl: 'Mar', pct: 64, tip: 'Martes · 3.1 h activas' },
+                        { lbl: 'Mié', pct: 54, tip: 'Miércoles · 2.6 h activas' },
+                        { lbl: 'Jue', pct: 76, tip: 'Jueves · 3.7 h activas' },
+                        { lbl: 'Vie', pct: 96, tip: 'Viernes · 4.8 h activas' },
+                        { lbl: 'Sáb', pct: 72, tip: 'Sábado · 3.4 h activas' },
+                        { lbl: 'Dom', pct: 36, tip: 'Domingo · 1.6 h activas' }
+                    ]
+                },
+                consoles: {
+                    total: 'Total: 148 juegos',
+                    avg: '7 sistemas activos',
+                    bars: [
+                        { lbl: 'AND', pct: 84, tip: 'Android Nativo · 38 títulos' },
+                        { lbl: 'GBA', pct: 92, tip: 'Portátil 32-Bit · 44 títulos' },
+                        { lbl: 'PSX', pct: 68, tip: 'Retro 3D · 24 títulos' },
+                        { lbl: 'SNES', pct: 54, tip: '16-Bit · 18 títulos' },
+                        { lbl: 'PSP', pct: 48, tip: 'Panorámica · 12 títulos' },
+                        { lbl: 'NDS', pct: 36, tip: 'Doble Pantalla · 8 títulos' },
+                        { lbl: 'IND', pct: 28, tip: 'Ports Indie · 4 títulos' }
+                    ]
+                },
+                trophies: {
+                    total: 'Total: 1,240 pts',
+                    avg: '34 / 50 trofeos',
+                    bars: [
+                        { lbl: 'S1', pct: 32, tip: 'Semana 1 · 120 pts' },
+                        { lbl: 'S2', pct: 52, tip: 'Semana 2 · 195 pts' },
+                        { lbl: 'S3', pct: 44, tip: 'Semana 3 · 160 pts' },
+                        { lbl: 'S4', pct: 78, tip: 'Semana 4 · 260 pts' },
+                        { lbl: 'S5', pct: 66, tip: 'Semana 5 · 215 pts' },
+                        { lbl: 'S6', pct: 92, tip: 'Semana 6 · 290 pts' },
+                        { lbl: 'HOY', pct: 58, tip: 'Sesión actual · +95 pts' }
+                    ]
+                }
             },
-            consoles: {
-                total: 'Total: 148 juegos',
-                avg: '7 sistemas activos',
-                bars: [
-                    { lbl: 'AND', pct: 84, tip: 'Android Nativo · 38 títulos' },
-                    { lbl: 'GBA', pct: 92, tip: 'Portátil 32-Bit · 44 títulos' },
-                    { lbl: 'PSX', pct: 68, tip: 'Retro 3D · 24 títulos' },
-                    { lbl: 'SNES', pct: 54, tip: '16-Bit · 18 títulos' },
-                    { lbl: 'PSP', pct: 48, tip: 'Panorámica · 12 títulos' },
-                    { lbl: 'NDS', pct: 36, tip: 'Doble Pantalla · 8 títulos' },
-                    { lbl: 'IND', pct: 28, tip: 'Ports Indie · 4 títulos' }
-                ]
-            },
-            trophies: {
-                total: 'Total: 1,240 pts',
-                avg: '34 / 50 trofeos',
-                bars: [
-                    { lbl: 'S1', pct: 32, tip: 'Semana 1 · 120 pts' },
-                    { lbl: 'S2', pct: 52, tip: 'Semana 2 · 195 pts' },
-                    { lbl: 'S3', pct: 44, tip: 'Semana 3 · 160 pts' },
-                    { lbl: 'S4', pct: 78, tip: 'Semana 4 · 260 pts' },
-                    { lbl: 'S5', pct: 66, tip: 'Semana 5 · 215 pts' },
-                    { lbl: 'S6', pct: 92, tip: 'Semana 6 · 290 pts' },
-                    { lbl: 'HOY', pct: 58, tip: 'Sesión actual · +95 pts' }
-                ]
+            en: {
+                week: {
+                    total: 'Total: 21.4 hrs',
+                    avg: 'Avg: 3.1 hrs / day',
+                    bars: [
+                        { lbl: 'Mon', pct: 46, tip: 'Monday · 2.2 hrs played' },
+                        { lbl: 'Tue', pct: 64, tip: 'Tuesday · 3.1 hrs played' },
+                        { lbl: 'Wed', pct: 54, tip: 'Wednesday · 2.6 hrs played' },
+                        { lbl: 'Thu', pct: 76, tip: 'Thursday · 3.7 hrs played' },
+                        { lbl: 'Fri', pct: 96, tip: 'Friday · 4.8 hrs played' },
+                        { lbl: 'Sat', pct: 72, tip: 'Saturday · 3.4 hrs played' },
+                        { lbl: 'Sun', pct: 36, tip: 'Sunday · 1.6 hrs played' }
+                    ]
+                },
+                consoles: {
+                    total: 'Total: 148 games',
+                    avg: '7 active systems',
+                    bars: [
+                        { lbl: 'AND', pct: 84, tip: 'Android Native · 38 titles' },
+                        { lbl: 'GBA', pct: 92, tip: '32-Bit Handheld · 44 titles' },
+                        { lbl: 'PSX', pct: 68, tip: '3D Classics · 24 titles' },
+                        { lbl: 'SNES', pct: 54, tip: '16-Bit · 18 titles' },
+                        { lbl: 'PSP', pct: 48, tip: 'Widescreen · 12 titles' },
+                        { lbl: 'NDS', pct: 36, tip: 'Dual Screen · 8 titles' },
+                        { lbl: 'IND', pct: 28, tip: 'Indie Ports · 4 titles' }
+                    ]
+                },
+                trophies: {
+                    total: 'Total: 1,240 pts',
+                    avg: '34 / 50 trophies',
+                    bars: [
+                        { lbl: 'W1', pct: 32, tip: 'Week 1 · 120 pts' },
+                        { lbl: 'W2', pct: 52, tip: 'Week 2 · 195 pts' },
+                        { lbl: 'W3', pct: 44, tip: 'Week 3 · 160 pts' },
+                        { lbl: 'W4', pct: 78, tip: 'Week 4 · 260 pts' },
+                        { lbl: 'W5', pct: 66, tip: 'Week 5 · 215 pts' },
+                        { lbl: 'W6', pct: 92, tip: 'Week 6 · 290 pts' },
+                        { lbl: 'NOW', pct: 58, tip: 'Current session · +95 pts' }
+                    ]
+                }
             }
         };
 
+        let currentMode = 'week';
+        let activeBarIdx = 4;
+
         const renderColumns = (modeKey) => {
+            currentMode = modeKey || 'week';
             if (!colGrid) return;
-            const data = CHART_DATASETS[modeKey] || CHART_DATASETS.week;
+            const sets = CHART_DATASETS_I18N[currentLang] || CHART_DATASETS_I18N.es;
+            const data = sets[currentMode] || sets.week;
             if (colTotal) colTotal.textContent = data.total;
             if (colAvg) colAvg.textContent = data.avg;
 
             colGrid.innerHTML = '';
             data.bars.forEach((b, idx) => {
                 const item = document.createElement('div');
-                item.className = 'col-bar-item' + (idx === 4 ? ' active' : '');
+                item.className = 'col-bar-item' + (idx === activeBarIdx ? ' active' : '');
                 item.innerHTML = `
                     <div class="col-bar-track">
                         <div class="col-bar-fill" style="--bar-h: ${b.pct}%;"></div>
@@ -1402,6 +1502,7 @@
                     <span class="col-bar-lbl">${b.lbl}</span>
                 `;
                 const activate = (playSound) => {
+                    activeBarIdx = idx;
                     colGrid.querySelectorAll('.col-bar-item').forEach((el) => el.classList.remove('active'));
                     item.classList.add('active');
                     if (colTooltip) colTooltip.textContent = b.tip;
@@ -1411,12 +1512,13 @@
                 item.addEventListener('click', () => activate(true));
                 colGrid.appendChild(item);
             });
-            const defBar = data.bars[4] || data.bars[0];
+            const defBar = data.bars[activeBarIdx] || data.bars[0];
             if (colTooltip && defBar) colTooltip.textContent = defBar.tip;
         };
 
         colTabs.forEach((tab) => {
             tab.addEventListener('click', () => {
+                activeBarIdx = 4;
                 colTabs.forEach((t) => t.classList.remove('active'));
                 tab.classList.add('active');
                 renderColumns(tab.getAttribute('data-chart-mode'));
@@ -1430,15 +1532,21 @@
         const legends = Array.from(document.querySelectorAll('.donut-legend-row[data-seg]'));
         const centerVal = document.getElementById('donutCenterVal');
         const centerLbl = document.getElementById('donutCenterLbl');
+        let activeSegId = 'emu';
 
         const highlightSeg = (segId, playSound) => {
-            arcs.forEach((a) => a.classList.toggle('active', a.getAttribute('data-seg') === segId));
+            activeSegId = segId || 'emu';
+            arcs.forEach((a) => a.classList.toggle('active', a.getAttribute('data-seg') === activeSegId));
             legends.forEach((l) => {
-                const match = l.getAttribute('data-seg') === segId;
+                const match = l.getAttribute('data-seg') === activeSegId;
                 l.classList.toggle('active', match);
                 if (match) {
                     if (centerVal) centerVal.textContent = l.getAttribute('data-pct') || '';
-                    if (centerLbl) centerLbl.textContent = l.getAttribute('data-lbl') || '';
+                    const lblKey = l.getAttribute('data-lbl-key');
+                    const lblText = lblKey && I18N[currentLang] && I18N[currentLang][lblKey]
+                        ? I18N[currentLang][lblKey]
+                        : (l.getAttribute('data-lbl') || '');
+                    if (centerLbl) centerLbl.textContent = lblText;
                 }
             });
             if (playSound) SFX.play('tap');
@@ -1454,6 +1562,11 @@
             arc.addEventListener('click', () => highlightSeg(segId, true));
             arc.addEventListener('mouseenter', () => highlightSeg(segId, false));
         });
+
+        window.__updateAnalyticsLang = () => {
+            renderColumns(currentMode);
+            highlightSeg(activeSegId, false);
+        };
     };
 
     /* ----------------------------------------------------------------------
@@ -1534,11 +1647,59 @@
         if (settingsDarkSwitch && topThemeBtn) {
             settingsDarkSwitch.addEventListener('click', () => topThemeBtn.click());
         }
-        if (settingsSfxSwitch && topSfxBtn) {
-            settingsSfxSwitch.addEventListener('click', () => topSfxBtn.click());
+        if (settingsSfxSwitch) {
+            settingsSfxSwitch.addEventListener('click', () => {
+                if (topSfxBtn) {
+                    topSfxBtn.click();
+                } else {
+                    SFX.toggle();
+                    if (typeof window.__syncSettingsSwitches === 'function') window.__syncSettingsSwitches();
+                }
+            });
         }
         if (settingsLangBtn && topLangBtn) {
             settingsLangBtn.addEventListener('click', () => topLangBtn.click());
+        }
+    };
+
+    /* ----------------------------------------------------------------------
+       10d. Expandable Animated Content Cards + Hero Quick Jump
+       ---------------------------------------------------------------------- */
+    const initExpandables = () => {
+        const cards = Array.from(document.querySelectorAll('[data-expand-card]'));
+        const heroBtn = document.getElementById('heroOpenModulesBtn');
+        const stack = document.getElementById('cosExpandStack');
+
+        cards.forEach((card) => {
+            const trigger = card.querySelector('.cos-expand-trigger');
+            if (!trigger) return;
+            trigger.addEventListener('click', () => {
+                const willOpen = !card.classList.contains('open');
+                card.classList.toggle('open', willOpen);
+                trigger.setAttribute('aria-expanded', String(willOpen));
+                SFX.play(willOpen ? 'tap' : 'back');
+                if (willOpen && card.querySelector('#coverflowViewport')) {
+                    requestAnimationFrame(() => {
+                        if (typeof window.__relayoutCoverflow === 'function') window.__relayoutCoverflow();
+                    });
+                }
+            });
+        });
+
+        if (heroBtn && stack) {
+            heroBtn.addEventListener('click', () => {
+                const firstCard = cards[0];
+                if (firstCard && !firstCard.classList.contains('open')) {
+                    firstCard.classList.add('open');
+                    const t = firstCard.querySelector('.cos-expand-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'true');
+                    if (typeof window.__relayoutCoverflow === 'function') {
+                        requestAnimationFrame(() => window.__relayoutCoverflow());
+                    }
+                }
+                stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                SFX.play('tap');
+            });
         }
     };
 
@@ -1626,12 +1787,18 @@
             const key = el.getAttribute('data-i18n');
             if (dict[key] !== undefined) el.textContent = dict[key];
         });
+        document.querySelectorAll('[data-i18n-val]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-val');
+            if (dict[key] !== undefined) el.value = dict[key];
+        });
 
         const langLabel = document.getElementById('langCode');
         if (langLabel) langLabel.textContent = currentLang === 'es' ? 'EN' : 'ES';
 
         if (typeof window.__updateConsoleScreenLang === 'function') window.__updateConsoleScreenLang();
         if (typeof window.__updateDockLang === 'function') window.__updateDockLang();
+        if (typeof window.__updateAnalyticsLang === 'function') window.__updateAnalyticsLang();
+        if (typeof window.__updateAchievementsLang === 'function') window.__updateAchievementsLang();
     };
 
     const initUI = () => {
@@ -1750,6 +1917,7 @@
         init2DAnalytics();
         initDockViewsInteractive();
         initTiltCards();
+        initExpandables();
         initFAQ();
         initLightbox();
         applyLanguage(currentLang);

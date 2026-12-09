@@ -6,18 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>COS Launcher | Tu consola Android, limpia y minimalista</title>
     <meta name="description"
-        content="COS Launcher organiza tus juegos de Android y emuladores con una interfaz minimalista diseñada para controles, biblioteca 3D, RetroAchievements y COS HUB Overlay.">
+        content="COS Launcher organiza juegos de Android y emuladores con interfaz minimalista para controles, biblioteca 3D, RetroAchievements y COS HUB.">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="COS Launcher">
     <meta property="og:description"
-        content="Organiza tus juegos de Android y emuladores con navegación nativa para controles, RetroAchievements y COS HUB.">
-    <meta property="og:image" content="img/cos_app_icon.png">
+        content="Organiza juegos de Android y emuladores con navegación nativa para controles, RetroAchievements y COS HUB.">
+    <meta property="og:image" content="img/cos_app_icon.png?v=7">
     <meta property="og:url" content="https://coslauncher.com/">
 
-    <link rel="icon" type="image/png" href="app_icon.png">
-    <link rel="apple-touch-icon" href="app_icon.png">
+    <!-- Cache-busted Zoomed Favicons -->
+    <link rel="shortcut icon" href="favicon.ico?v=7">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=7">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=7">
+    <link rel="apple-touch-icon" sizes="512x512" href="app_icon.png?v=7">
     <link rel="preload" as="image" href="img/cos_home_new.jpg" fetchpriority="high">
 
     <!-- Exact App Typography: Nunito (CosCleanFontFamily) -->
@@ -28,907 +32,622 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- App-Synced 3D & 2D Analytics Stylesheet -->
-    <link rel="stylesheet" href="cos-redesign.css?v=6.0.0">
+    <!-- App-Synced Stylesheet -->
+    <link rel="stylesheet" href="cos-redesign.css?v=7.0.0">
 </head>
 
 <body>
 
-    <!-- Exact App Background: CosAnimatedDotGrid + DMCA-Safe Three.js 3D Sculptures -->
+    <!-- Background Layers: Animated Aurora Dot Grid + Double-Sided 3D Console Cards -->
     <canvas id="cosDotGridCanvas" aria-hidden="true"></canvas>
     <canvas id="cos3dCanvas" aria-hidden="true"></canvas>
-
-    <!-- Minimal Top Floating Bar (No link clutter — Navigation lives in the COS Bottom Dock) -->
-    <header class="cos-nav-wrapper">
-        <div class="cos-navbar cos-navbar-clean" id="cosNavbar">
-            <button type="button" class="brand-pill" id="brandHomeBtn" aria-label="Volver al inicio de COS Launcher">
-                <img src="app_icon.png" alt="COS Launcher" class="brand-icon brand-icon-round">
-                <span class="brand-name">COS Launcher</span>
-            </button>
-
-            <div class="nav-center-status" id="navActiveTabBadge" aria-live="polite">
-                <span class="status-dot"></span>
-                <span id="navActiveTabText" data-i18n="dock_home_title">Inicio</span>
-            </div>
-
-            <div class="nav-right">
-                <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Modo Claro / Oscuro" aria-label="Cambiar tema claro u oscuro">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <button type="button" class="icon-pill-btn" id="sfxToggle" title="Sonidos de interfaz" aria-label="Activar o desactivar sonidos">
-                    <i class="fa-solid fa-volume-high"></i>
-                </button>
-                <button type="button" class="icon-pill-btn lang-btn" id="langToggle" title="Cambiar idioma / Change language">
-                    <i class="fa-solid fa-globe"></i>
-                    <span id="langCode">EN</span>
-                </button>
-                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="nav-cta-btn">
-                    <i class="fa-brands fa-google-play"></i>
-                    <span data-i18n="nav_cta">Descargar</span>
-                </a>
-            </div>
-        </div>
-    </header>
 
     <main class="cos-main-stage">
 
         <!-- ==================================================================
-             VIEW 0: INICIO (Initial Home HTML Landing View)
+             VIEW 0: INICIO (Compact Centralized UI with Expandable Modules)
              ================================================================== -->
         <div class="cos-view-panel active" id="view-home" data-view-panel="home">
-            <!-- SCENE 1: HERO + 3D HANDHELD CONSOLE -->
-            <section id="inicio" class="hero-section">
+            <section id="inicio" class="hero-compact-section">
                 <div class="container">
-                    <div class="hero-header">
-                        <div class="hero-brand-emblem">
-                            <img src="app_icon.png" alt="COS Launcher Logo" class="hero-logo-img">
-                        </div>
-                        <div class="status-badge">
-                            <span class="status-dot"></span>
-                            <span class="tnum" data-i18n="hero_badge">v1.1.6 · Android 9.0+ · Gratis y sin anuncios</span>
-                        </div>
-
-                        <h1 class="hero-title">
-                            <span data-i18n="hero_title_1">Tus juegos,</span><br>
-                            <span class="text-gradient" data-i18n="hero_title_2">en una consola limpia.</span>
-                        </h1>
-
-                        <p class="hero-subtitle" data-i18n="hero_subtitle">
-                            Organiza juegos de Android y emuladores con navegación nativa para controles, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.
-                        </p>
-
-                        <div class="hero-actions">
-                            <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                <i class="fa-brands fa-google-play"></i>
-                                <span data-i18n="hero_btn_dl">Descargar en Google Play</span>
-                            </a>
-                            <a href="#estadisticas" class="btn btn-secondary">
-                                <span data-i18n="hero_btn_explore">Explorar paneles y 2D</span>
-                                <i class="fa-solid fa-arrow-down"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Segmented Switcher (Exact LB [ Inicio | Biblioteca | Ajustes ] RB) -->
-                    <div class="console-switcher-row" role="tablist" aria-label="Vistas de COS Launcher">
-                        <button type="button" class="shoulder-key" id="btnLB" aria-label="Vista anterior">LB</button>
-                        <div class="segmented-pill">
-                            <div class="seg-indicator" id="segIndicator"></div>
-                            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-index="0">
-                                <i class="fa-solid fa-house"></i>
-                                <span data-i18n="tab_home">Inicio</span>
-                            </button>
-                            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="1">
-                                <i class="fa-solid fa-table-cells-large"></i>
-                                <span data-i18n="tab_library">Biblioteca</span>
-                            </button>
-                            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="2">
-                                <i class="fa-solid fa-gear"></i>
-                                <span data-i18n="tab_settings">Ajustes</span>
-                            </button>
-                        </div>
-                        <button type="button" class="shoulder-key" id="btnRB" aria-label="Siguiente vista">RB</button>
-                    </div>
-
-                    <!-- 3D Handheld Console Stage -->
-                    <div class="console-stage" id="consoleStage">
-                        <div class="handheld-3d-wrapper" id="handheld3D">
-                            <div class="handheld-float">
-                                <div class="handheld-floor-shadow"></div>
-
-                                <div class="handheld-body">
-                                    <span class="trigger-l" aria-hidden="true"></span>
-                                    <span class="trigger-r" aria-hidden="true"></span>
-
-                                    <div class="grip-side" aria-hidden="true">
-                                        <div class="thumbstick"></div>
-                                        <div class="dpad-cluster"></div>
-                                    </div>
-
-                                    <div class="handheld-screen-bezel" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
-                                        <div class="handheld-viewport">
-                                            <img src="img/cos_home_new.jpg" alt="COS Launcher — Pantalla de Inicio" class="screen-slide active" loading="eager">
-                                            <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca de Juegos" class="screen-slide" loading="lazy">
-                                            <img src="img/cos_settings_new.jpg" alt="COS Launcher — Configuración Consola" class="screen-slide" loading="lazy">
-                                            <div class="screen-glare" id="screenGlare"></div>
-                                            <div class="zoom-hint-chip">
-                                                <i class="fa-solid fa-expand"></i>
-                                                <span data-i18n="zoom_hint">Ampliar</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="grip-side" aria-hidden="true">
-                                        <div class="abxy-cluster">
-                                            <span class="abxy-dot dot-y"></span>
-                                            <span class="abxy-dot dot-b"></span>
-                                            <span class="abxy-dot dot-a"></span>
-                                            <span class="abxy-dot dot-x"></span>
-                                        </div>
-                                        <div class="thumbstick"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Floating 3D Chips with Official Die-Cut Stickers -->
-                                <div class="float-chip float-chip-left" aria-hidden="true">
-                                    <span data-cos-sticker="gamepad" data-size="28"></span>
-                                    <span id="chipLeftText">Navegación 100% con mando</span>
-                                </div>
-                                <div class="float-chip float-chip-right" aria-hidden="true">
-                                    <span data-cos-sticker="all_apps" data-size="28"></span>
-                                    <span id="chipRightText">Dock de stickers troquelados</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="console-caption" id="consoleCaption">
-                            Inicio — Carrusel fluido con fondos dinámicos y accesos rápidos en el dock flotante.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SCENE 2: INTERACTIVE FLOATING WINDOWS & 2D ANALYTICS (Columns + Donut Rings + Gauges) -->
-            <section id="estadisticas" class="section">
-                <div class="container">
-                    <div class="section-head reveal">
-                        <span class="section-eyebrow">
-                            <span data-cos-sticker="overlay" data-size="22"></span>
-                            <span data-i18n="stats_eyebrow">PANELES INTERACTIVOS · ESTADÍSTICAS 2D</span>
-                        </span>
-                        <h2 class="section-title">
-                            <span data-i18n="stats_title_1">Tu actividad,</span>
-                            <span class="text-gradient" data-i18n="stats_title_2">en gráficas limpias.</span>
-                        </h2>
-                        <p class="section-desc" data-i18n="stats_desc">
-                            Ventanas flotantes y diagramas 2D interactivos para visualizar sesiones de juego, distribución de biblioteca y rendimiento sin saturar la interfaz.
-                        </p>
-                    </div>
-
-                    <div class="analytics-windows-grid reveal">
-                        <!-- Floating Window 1: Interactive 2D Column Bar Chart -->
-                        <div class="cos-window-card">
-                            <div class="cos-win-bar">
-                                <div class="cos-win-title">
-                                    <span data-cos-sticker="play" data-size="22"></span>
-                                    <span data-i18n="chart_cols_title">Actividad por Columnas</span>
-                                </div>
-                                <div class="cos-win-tabs" role="tablist" aria-label="Filtro de columnas">
-                                    <button type="button" class="win-pill-tab active" data-chart-mode="week" data-i18n="chart_tab_week">Semana</button>
-                                    <button type="button" class="win-pill-tab" data-chart-mode="consoles" data-i18n="chart_tab_consoles">Sistemas</button>
-                                    <button type="button" class="win-pill-tab" data-chart-mode="trophies" data-i18n="chart_tab_trophies">Logros</button>
+                    <!-- Centralized Main Container Card (Replaces external Top Header) -->
+                    <div class="cos-hero-shell">
+                        <!-- Top bar INSIDE container: ONLY Brand + Language & Dark Mode toggles -->
+                        <div class="shell-top-controls">
+                            <div class="shell-brand-badge">
+                                <img src="app_icon.png?v=7" alt="COS Launcher" class="shell-brand-icon">
+                                <div class="shell-brand-copy">
+                                    <strong>COS Launcher</strong>
+                                    <span class="tnum" data-i18n="hero_badge">v1.1.6 · Android 9.0+</span>
                                 </div>
                             </div>
 
-                            <div class="col-chart-stage">
-                                <div class="col-chart-tooltip tnum" id="colChartTooltip">Viernes · 4.8 h activas</div>
-                                <div class="col-chart-grid" id="colChartGrid" role="region" aria-label="Gráfico de columnas 2D"></div>
-                            </div>
-
-                            <div class="cos-win-footer">
-                                <span class="win-kpi-pill tnum">
-                                    <span class="kpi-dot sky"></span>
-                                    <span id="colChartTotal">Total: 21.4 h</span>
-                                </span>
-                                <span class="win-kpi-pill tnum">
-                                    <span class="kpi-dot lilac"></span>
-                                    <span id="colChartAvg">Media: 3.1 h / día</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Floating Window 2: 2D Multi-Segment Donut Chart & Circular Gauges -->
-                        <div class="cos-window-card">
-                            <div class="cos-win-bar">
-                                <div class="cos-win-title">
-                                    <span data-cos-sticker="all_apps" data-size="22"></span>
-                                    <span data-i18n="chart_donut_title">Diagrama Circular de Colección</span>
-                                </div>
-                                <span class="win-live-tag">2D LIVE</span>
-                            </div>
-
-                            <div class="donut-layout">
-                                <div class="donut-svg-wrap">
-                                    <svg class="donut-2d-svg" viewBox="0 0 160 160" aria-label="Diagrama de dona de biblioteca">
-                                        <defs>
-                                            <linearGradient id="segSky" x1="0" y1="0" x2="1" y2="1">
-                                                <stop offset="0%" stop-color="#38BDF8"/>
-                                                <stop offset="100%" stop-color="#0EA5E9"/>
-                                            </linearGradient>
-                                            <linearGradient id="segLilac" x1="0" y1="0" x2="1" y2="1">
-                                                <stop offset="0%" stop-color="#A78BFA"/>
-                                                <stop offset="100%" stop-color="#7C6CF6"/>
-                                            </linearGradient>
-                                            <linearGradient id="segMint" x1="0" y1="0" x2="1" y2="1">
-                                                <stop offset="0%" stop-color="#34D399"/>
-                                                <stop offset="100%" stop-color="#10B981"/>
-                                            </linearGradient>
-                                            <linearGradient id="segAmber" x1="0" y1="0" x2="1" y2="1">
-                                                <stop offset="0%" stop-color="#FBBF24"/>
-                                                <stop offset="100%" stop-color="#F59E0B"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <circle cx="80" cy="80" r="58" fill="none" stroke="var(--surface-subtle)" stroke-width="18" />
-                                        <!-- Circumference = 2 * pi * 58 = 364.42 -->
-                                        <circle class="donut-arc active" data-seg="0" cx="80" cy="80" r="58" fill="none" stroke="url(#segSky)" stroke-width="18" stroke-linecap="round" stroke-dasharray="146 365" stroke-dashoffset="0" />
-                                        <circle class="donut-arc" data-seg="1" cx="80" cy="80" r="58" fill="none" stroke="url(#segLilac)" stroke-width="18" stroke-linecap="round" stroke-dasharray="94 365" stroke-dashoffset="-155" />
-                                        <circle class="donut-arc" data-seg="2" cx="80" cy="80" r="58" fill="none" stroke="url(#segMint)" stroke-width="18" stroke-linecap="round" stroke-dasharray="62 365" stroke-dashoffset="-258" />
-                                        <circle class="donut-arc" data-seg="3" cx="80" cy="80" r="58" fill="none" stroke="url(#segAmber)" stroke-width="18" stroke-linecap="round" stroke-dasharray="36 365" stroke-dashoffset="-328" />
-                                    </svg>
-                                    <div class="donut-center-readout">
-                                        <strong class="tnum" id="donutCenterVal">42%</strong>
-                                        <span id="donutCenterLbl">Emuladores</span>
-                                    </div>
-                                </div>
-
-                                <div class="donut-legend">
-                                    <button type="button" class="donut-legend-row active" data-seg="0" data-pct="42%" data-lbl="Emuladores">
-                                        <span class="leg-dot" style="background:#0EA5E9;"></span>
-                                        <span class="leg-name" data-i18n="leg_emu">Emuladores</span>
-                                        <strong class="tnum">42%</strong>
-                                    </button>
-                                    <button type="button" class="donut-legend-row" data-seg="1" data-pct="27%" data-lbl="Nativos">
-                                        <span class="leg-dot" style="background:#7C6CF6;"></span>
-                                        <span class="leg-name" data-i18n="leg_nat">Android Nativos</span>
-                                        <strong class="tnum">27%</strong>
-                                    </button>
-                                    <button type="button" class="donut-legend-row" data-seg="2" data-pct="19%" data-lbl="Ports">
-                                        <span class="leg-dot" style="background:#10B981;"></span>
-                                        <span class="leg-name" data-i18n="leg_ports">Ports & Indie</span>
-                                        <strong class="tnum">19%</strong>
-                                    </button>
-                                    <button type="button" class="donut-legend-row" data-seg="3" data-pct="12%" data-lbl="Favoritos">
-                                        <span class="leg-dot" style="background:#F59E0B;"></span>
-                                        <span class="leg-name" data-i18n="leg_fav">Favoritos</span>
-                                        <strong class="tnum">12%</strong>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Bottom 3 Mini Circular Gauges -->
-                            <div class="mini-gauges-row">
-                                <div class="mini-gauge-item">
-                                    <svg viewBox="0 0 56 56" class="mini-gauge-svg">
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/>
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="10"/>
-                                    </svg>
-                                    <div>
-                                        <strong class="tnum">60 FPS</strong>
-                                        <small data-i18n="gauge_ui">Fluidez UI</small>
-                                    </div>
-                                </div>
-                                <div class="mini-gauge-item">
-                                    <svg viewBox="0 0 56 56" class="mini-gauge-svg">
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/>
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="#7C6CF6" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="36"/>
-                                    </svg>
-                                    <div>
-                                        <strong class="tnum">~44 MB</strong>
-                                        <small data-i18n="gauge_ram">Huella RAM</small>
-                                    </div>
-                                </div>
-                                <div class="mini-gauge-item">
-                                    <svg viewBox="0 0 56 56" class="mini-gauge-svg">
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/>
-                                        <circle cx="28" cy="28" r="22" fill="none" stroke="#10B981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="0"/>
-                                    </svg>
-                                    <div>
-                                        <strong class="tnum">0 Ads</strong>
-                                        <small data-i18n="gauge_ads">Sin anuncios</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SCENE 3: INTERACTIVE 3D COVERFLOW LIBRARY + SCRAPER HUD -->
-            <section id="biblioteca" class="section">
-                <div class="container">
-                    <div class="section-head reveal">
-                        <span class="section-eyebrow">
-                            <span data-cos-sticker="scraper" data-size="22"></span>
-                            <span data-i18n="lib_eyebrow">BIBLIOTECA Y SCRAPER HD</span>
-                        </span>
-                        <h2 class="section-title">
-                            <span data-i18n="lib_title_1">Explora tu colección</span>
-                            <span class="text-gradient" data-i18n="lib_title_2">con fluidez 3D.</span>
-                        </h2>
-                        <p class="section-desc" data-i18n="lib_desc">
-                            Gira el carrusel o usa las flechas. Cada título obtiene su portada HD, banner y metadatos automáticamente desde ScreenScraper y SteamGridDB.
-                        </p>
-                    </div>
-
-                    <div class="coverflow-stage reveal">
-                        <div class="coverflow-viewport" id="coverflowViewport">
-                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #0EA5E9, #2563EB);"
-                                data-title="Aventura Retro Clásica"
-                                data-console="Consola 8-Bit"
-                                data-scraper="ScreenScraper HD"
-                                data-hlb="HLB ~5h">
-                                <span class="tile-console-pill">8-BIT</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-star"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Plataformas Clásico</strong>
-                                    <span>Acción · Retro</span>
-                                </div>
-                            </div>
-
-                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #F59E0B, #EA580C);"
-                                data-title="Odisea Portátil RPG"
-                                data-console="Portátil"
-                                data-scraper="SteamGridDB"
-                                data-hlb="HLB ~26h">
-                                <span class="tile-console-pill">PORTÁTIL</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-bolt"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Odisea Portátil</strong>
-                                    <span>RPG · Aventura</span>
-                                </div>
-                            </div>
-
-                            <div class="coverflow-tile active" style="--tile-bg: linear-gradient(145deg, #10B981, #0369A1);"
-                                data-title="Exploración Galáctica"
-                                data-console="Android Native Port"
-                                data-scraper="SteamGridDB + RA"
-                                data-hlb="HLB ~7h">
-                                <span class="tile-console-pill">ANDROID</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-rocket"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Exploración Galáctica</strong>
-                                    <span>Metroidvania</span>
-                                </div>
-                            </div>
-
-                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #6366F1, #312E81);"
-                                data-title="Fusión Estelar 32"
-                                data-console="Portátil 32-Bit"
-                                data-scraper="ScreenScraper HD"
-                                data-hlb="HLB ~5.5h">
-                                <span class="tile-console-pill">32-BIT</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-shield-halved"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Fusión Estelar</strong>
-                                    <span>32 logros activos</span>
-                                </div>
-                            </div>
-
-                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #EC4899, #9333EA);"
-                                data-title="Arcade Cyber X"
-                                data-console="Consola Arcade"
-                                data-scraper="ScreenScraper HD"
-                                data-hlb="HLB ~4h">
-                                <span class="tile-console-pill">ARCADE</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-jet-fighter"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Arcade Cyber X</strong>
-                                    <span>Acción Clásica</span>
-                                </div>
-                            </div>
-
-                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #EF4444, #991B1B);"
-                                data-title="Reino Subterráneo"
-                                data-console="Android / Indie"
-                                data-scraper="SteamGridDB"
-                                data-hlb="HLB ~27h">
-                                <span class="tile-console-pill">INDIE</span>
-                                <div class="tile-artwork-emblem"><i class="fa-solid fa-crown"></i></div>
-                                <div class="tile-meta">
-                                    <strong>Reino Subterráneo</strong>
-                                    <span>Aventura</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="coverflow-hud">
-                            <div class="coverflow-title-pill">
-                                <span data-cos-sticker="play" data-size="22"></span>
-                                <span id="cfActiveTitle">Exploración Galáctica</span>
-                            </div>
-
-                            <div class="coverflow-controls">
-                                <button type="button" class="coverflow-arrow-btn" id="cfPrevBtn" aria-label="Juego anterior">
-                                    <i class="fa-solid fa-chevron-left"></i>
+                            <div class="shell-utility-pills">
+                                <button type="button" class="icon-pill-btn lang-btn" id="langToggle" title="Cambiar idioma / Change language">
+                                    <i class="fa-solid fa-globe"></i>
+                                    <span id="langCode">EN</span>
                                 </button>
-                                <span class="hud-chip">
-                                    <span data-cos-sticker="console" data-size="18"></span>
-                                    <span id="cfConsoleMeta">Android Native Port</span>
-                                </span>
-                                <span class="hud-chip">
-                                    <span data-cos-sticker="scraper" data-size="18"></span>
-                                    <span id="cfScraperMeta">SteamGridDB + RA</span>
-                                </span>
-                                <span class="hud-chip tnum">
-                                    <i class="fa-regular fa-clock" style="color: var(--accent-mid);"></i>
-                                    <span id="cfHlbMeta">HLB ~7h</span>
-                                </span>
-                                <button type="button" class="coverflow-arrow-btn" id="cfNextBtn" aria-label="Juego siguiente">
-                                    <i class="fa-solid fa-chevron-right"></i>
+                                <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Modo Claro / Oscuro" aria-label="Cambiar tema claro u oscuro">
+                                    <i class="fa-solid fa-moon"></i>
                                 </button>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- SCENE 4: INTERACTIVE 3D LAYERED COS HUB OVERLAY SIMULATOR -->
-            <section id="cos-hub" class="section">
-                <div class="container">
-                    <div class="hub-3d-layout reveal">
-                        <div class="hub-perspective-stage">
-                            <div class="hub-3d-window" id="hub3DWindow">
-                                <div class="hub-topbar">
-                                    <div class="hub-brand-row">
-                                        <span data-cos-sticker="overlay" data-size="26"></span>
-                                        <span>COS HUB</span>
-                                    </div>
-
-                                    <div class="hub-tabs-bar" role="tablist" aria-label="Pestañas de COS HUB">
-                                        <button type="button" class="hub-tab-btn active" data-hub-tab="playing" title="Jugando">
-                                            <span data-cos-sticker="play" data-size="20"></span>
-                                        </button>
-                                        <button type="button" class="hub-tab-btn" data-hub-tab="tools" title="Herramientas">
-                                            <span data-cos-sticker="volume" data-size="20"></span>
-                                        </button>
-                                        <button type="button" class="hub-tab-btn" data-hub-tab="music" title="Música BGM">
-                                            <span data-cos-sticker="music" data-size="20"></span>
-                                        </button>
-                                        <button type="button" class="hub-tab-btn" data-hub-tab="hardware" title="Estado del dispositivo">
-                                            <span data-cos-sticker="console" data-size="20"></span>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="hub-viewport">
-                                    <div class="hub-panel active" data-hub-panel="playing">
-                                        <div class="hub-now-playing">
-                                            <img src="img/cos_home_new.jpg" alt="COS HUB en partida" class="hub-game-thumb">
-                                            <div>
-                                                <span class="hub-pill-tag">JUGANDO AHORA</span>
-                                                <h3 class="hub-game-name">Exploración Galáctica</h3>
-                                                <p class="hub-game-sub">RetroAchievements conectado · 25 / 50 logros (50%)</p>
-                                            </div>
-                                        </div>
-                                        <div class="hub-hw-grid" style="margin-top: 12px;">
-                                            <div class="hub-hw-stat">
-                                                <small>Último logro</small>
-                                                <strong style="color: #FBBF24;">Primer campeón · 5 PTS</strong>
-                                            </div>
-                                            <div class="hub-hw-stat">
-                                                <small>Navegador integrado</small>
-                                                <strong>Guía rápida lista</strong>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="hub-panel" data-hub-panel="tools">
-                                        <div class="hub-tools-grid">
-                                            <div class="hub-tool-box">
-                                                <div class="hub-tool-head">
-                                                    <span><i class="fa-solid fa-volume-high" style="color:#38BDF8;"></i> Volumen</span>
-                                                    <span class="tnum" id="hubVolText">75%</span>
-                                                </div>
-                                                <input type="range" class="aurora-range" id="hubVolRange" min="0" max="100" value="75" aria-label="Volumen del sistema">
-                                            </div>
-                                            <div class="hub-tool-box">
-                                                <div class="hub-tool-head">
-                                                    <span><i class="fa-solid fa-sun" style="color:#FBBF24;"></i> Brillo</span>
-                                                    <span class="tnum" id="hubBrightText">85%</span>
-                                                </div>
-                                                <input type="range" class="aurora-range" id="hubBrightRange" min="5" max="100" value="85" aria-label="Brillo de pantalla">
-                                            </div>
-                                            <div class="hub-tool-box">
-                                                <button type="button" class="hub-dnd-toggle" id="hubDndBtn" aria-pressed="true">
-                                                    <div>
-                                                        <div style="font-weight:800; font-size:0.86rem;">No molestar</div>
-                                                        <small style="color:#94A3B8; font-weight:700;">Sin avisos en partida</small>
-                                                    </div>
-                                                    <div class="aurora-switch on" id="hubDndSwitch">
-                                                        <span class="aurora-switch-knob"></span>
-                                                    </div>
-                                                </button>
-                                            </div>
-                                            <div class="hub-tool-box">
-                                                <div class="hub-tool-head" style="margin-bottom:6px;">
-                                                    <span><i class="fa-solid fa-note-sticky" style="color:#A78BFA;"></i> Notas</span>
-                                                </div>
-                                                <input type="text" class="hub-note-input" value="Jefe Zona 3: usar misiles hielo" aria-label="Notas rápidas del juego">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="hub-panel" data-hub-panel="music">
-                                        <div class="hub-music-box">
-                                            <audio id="hubBgmAudio" src="m4a/cos_launcher_background.m4a" preload="metadata"></audio>
-                                            <div class="hub-music-row">
-                                                <div>
-                                                    <span class="hub-pill-tag">REPRODUCTOR AMBIENTAL</span>
-                                                    <h3 class="hub-game-name" style="margin:0;">COS Soundtrack 01</h3>
-                                                    <span class="tnum" id="hubMusicTime" style="font-size:0.8rem; color:#94A3B8; font-weight:700;">00:00 / 00:00</span>
-                                                </div>
-                                                <button type="button" class="hub-play-circle" id="hubMusicPlayBtn" aria-label="Reproducir o pausar música ambiental">
-                                                    <i class="fa-solid fa-play" id="hubMusicIcon"></i>
-                                                </button>
-                                            </div>
-                                            <input type="range" class="aurora-range" id="hubMusicSeek" min="0" max="100" value="0" aria-label="Progreso de reproducción">
-                                        </div>
-                                    </div>
-
-                                    <div class="hub-panel" data-hub-panel="hardware">
-                                        <div class="hub-hw-grid">
-                                            <div class="hub-hw-stat">
-                                                <small>Temp. CPU</small>
-                                                <strong class="tnum">42 °C</strong>
-                                            </div>
-                                            <div class="hub-hw-stat">
-                                                <small>Temp. Batería</small>
-                                                <strong class="tnum">34 °C</strong>
-                                            </div>
-                                            <div class="hub-hw-stat">
-                                                <small>Batería de Mando</small>
-                                                <strong class="tnum" style="color:#4ADE80;">85% Conectado</strong>
-                                            </div>
-                                            <div class="hub-hw-stat">
-                                                <small>Memoria RAM</small>
-                                                <strong class="tnum">4.5 / 12 GB</strong>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <span class="section-eyebrow">
-                                <span data-cos-sticker="overlay" data-size="22"></span>
-                                <span data-i18n="hub_eyebrow">PANEL EN PARTIDA · COS HUB</span>
-                            </span>
-                            <h2 class="section-title" style="text-align:left;">
-                                <span data-i18n="hub_title_1">Todo a mano,</span><br>
-                                <span class="text-gradient" data-i18n="hub_title_2">sin salir del juego.</span>
-                            </h2>
-                            <p class="section-desc" style="text-align:left;" data-i18n="hub_desc">
-                                Abre COS HUB sobre cualquier juego o emulador para controlar sonido, brillo, música, notas, guías web y telemetría.
+                        <!-- Compact Hero Copy -->
+                        <div class="hero-header compact">
+                            <h1 class="hero-title">
+                                <span data-i18n="hero_title_1">Tus juegos,</span><br>
+                                <span class="text-gradient" data-i18n="hero_title_2">en una consola limpia.</span>
+                            </h1>
+                            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                                Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.
                             </p>
-
-                            <div class="hub-copy-list">
-                                <div class="hub-feature-line active" data-hub-jump="playing" role="button" tabindex="0">
-                                    <span data-cos-sticker="play" data-size="30"></span>
-                                    <div>
-                                        <h4 data-i18n="hub_f1_t">Jugando ahora & Logros en vivo</h4>
-                                        <p data-i18n="hub_f1_d">Consulta el título activo y tu progreso en RetroAchievements sin pausar ni cerrar el emulador.</p>
-                                    </div>
-                                </div>
-
-                                <div class="hub-feature-line" data-hub-jump="tools" role="button" tabindex="0">
-                                    <span data-cos-sticker="brightness" data-size="30"></span>
-                                    <div>
-                                        <h4 data-i18n="hub_f2_t">Sliders Aurora de Brillo y Volumen</h4>
-                                        <p data-i18n="hub_f2_d">Ajusta brillo, volumen, No molestar y toma notas rápidas directamente en pantalla.</p>
-                                    </div>
-                                </div>
-
-                                <div class="hub-feature-line" data-hub-jump="music" role="button" tabindex="0">
-                                    <span data-cos-sticker="music" data-size="30"></span>
-                                    <div>
-                                        <h4 data-i18n="hub_f3_t">Reproductor BGM y Telemetría</h4>
-                                        <p data-i18n="hub_f3_d">Reproduce tu banda sonora ambiental, consulta batería del mando y temperaturas de CPU/batería.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SCENE 5: DOWNLOADS + LIVE WALLPAPER COMPANION -->
-            <section id="descargas" class="section">
-                <div class="container">
-                    <div class="section-head reveal">
-                        <span class="section-eyebrow">
-                            <span data-cos-sticker="download" data-size="22"></span>
-                            <span data-i18n="dl_eyebrow">DESCARGAS OFICIALES</span>
-                        </span>
-                        <h2 class="section-title">
-                            <span data-i18n="dl_title_1">Listo para tu</span>
-                            <span class="text-gradient" data-i18n="dl_title_2">dispositivo Android</span>
-                        </h2>
-                        <p class="section-desc" data-i18n="dl_desc">
-                            Instalación verificada en Google Play y complementos oficiales sin publicidad.
-                        </p>
-                    </div>
-
-                    <div class="download-grid reveal">
-                        <div class="tilt-card featured">
-                            <div>
-                                <span class="dl-badge primary"><i class="fa-brands fa-google-play"></i> <span data-i18n="dl1_badge">TIENDA OFICIAL</span></span>
-                                <h3 class="dl-title" data-i18n="dl1_title">COS Launcher</h3>
-                                <p class="dl-desc" data-i18n="dl1_desc">Instala y actualiza automáticamente desde Google Play Store.</p>
-
-                                <ul class="dl-specs">
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl1_s1">Juegos ilimitados</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl1_s2">100% sin anuncios</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl1_s3">Hasta 2 consolas gratis</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl1_s4">Verificado por Play Protect</span></li>
-                                </ul>
-                            </div>
-
-                            <div>
-                                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                            <div class="hero-actions">
+                                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                                     <i class="fa-brands fa-google-play"></i>
-                                    <span data-i18n="dl1_btn">Abrir en Google Play</span>
+                                    <span data-i18n="hero_btn_dl">Descargar en Google Play</span>
                                 </a>
-                                <p class="pricing-note" data-i18n="dl1_note">
-                                    Pago único opcional de $1.50 USD para consolas ilimitadas. Cero suscripciones.
-                                </p>
+                                <button type="button" class="btn btn-secondary" id="heroOpenModulesBtn">
+                                    <span data-i18n="hero_btn_explore">Explorar funciones</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
                             </div>
                         </div>
 
-                        <div class="tilt-card">
-                            <div>
-                                <span class="dl-badge violet">
-                                    <span data-cos-sticker="store" data-size="16"></span>
-                                    <span data-i18n="dl2_badge">PLUGIN OFICIAL</span>
-                                </span>
-                                <h3 class="dl-title" data-i18n="dl2_title">COS Store Complements</h3>
-                                <p class="dl-desc" data-i18n="dl2_desc">Amplía la tienda integrada con nuevas secciones de sonidos, emuladores y ports.</p>
+                        <!-- Segmented Switcher LB [ Inicio | Biblioteca | Ajustes ] RB -->
+                        <div class="console-switcher-row" role="tablist" aria-label="Vistas de COS Launcher">
+                            <button type="button" class="shoulder-key" id="btnLB" aria-label="Vista anterior">LB</button>
+                            <div class="segmented-pill">
+                                <div class="seg-indicator" id="segIndicator"></div>
+                                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-index="0">
+                                    <i class="fa-solid fa-house"></i>
+                                    <span data-i18n="tab_home">Inicio</span>
+                                </button>
+                                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="1">
+                                    <i class="fa-solid fa-table-cells-large"></i>
+                                    <span data-i18n="tab_library">Biblioteca</span>
+                                </button>
+                                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-index="2">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span data-i18n="tab_settings">Ajustes</span>
+                                </button>
+                            </div>
+                            <button type="button" class="shoulder-key" id="btnRB" aria-label="Siguiente vista">RB</button>
+                        </div>
 
-                                <ul class="dl-specs single-col">
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl2_s1">Sonidos de interfaz y temas</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl2_s2">Accesos a emuladores y ports</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="dl2_s3">Integración automática al instalar</span></li>
-                                </ul>
+                        <!-- 3D Handheld Console Stage -->
+                        <div class="console-stage" id="consoleStage">
+                            <div class="handheld-3d-wrapper" id="handheld3D">
+                                <div class="handheld-float">
+                                    <div class="handheld-floor-shadow"></div>
+                                    <div class="handheld-body">
+                                        <span class="trigger-l" aria-hidden="true"></span>
+                                        <span class="trigger-r" aria-hidden="true"></span>
+
+                                        <div class="grip-side" aria-hidden="true">
+                                            <div class="thumbstick"></div>
+                                            <div class="dpad-cluster"></div>
+                                        </div>
+
+                                        <div class="handheld-screen-bezel" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
+                                            <div class="handheld-viewport">
+                                                <img src="img/cos_home_new.jpg" alt="COS Launcher — Pantalla de Inicio" class="screen-slide active" loading="eager">
+                                                <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca de Juegos" class="screen-slide" loading="lazy">
+                                                <img src="img/cos_settings_new.jpg" alt="COS Launcher — Configuración Consola" class="screen-slide" loading="lazy">
+                                                <div class="screen-glare" id="screenGlare"></div>
+                                                <div class="zoom-hint-chip">
+                                                    <i class="fa-solid fa-expand"></i>
+                                                    <span data-i18n="zoom_hint">Ampliar</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="grip-side" aria-hidden="true">
+                                            <div class="abxy-cluster">
+                                                <span class="abxy-dot dot-y"></span>
+                                                <span class="abxy-dot dot-b"></span>
+                                                <span class="abxy-dot dot-a"></span>
+                                                <span class="abxy-dot dot-x"></span>
+                                            </div>
+                                            <div class="thumbstick"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-chip float-chip-left" aria-hidden="true">
+                                        <span data-cos-sticker="gamepad" data-size="24"></span>
+                                        <span id="chipLeftText">Navegación 100% con mando</span>
+                                    </div>
+                                    <div class="float-chip float-chip-right" aria-hidden="true">
+                                        <span data-cos-sticker="all_apps" data-size="24"></span>
+                                        <span id="chipRightText">Dock de stickers troquelados</span>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div>
-                                <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk" class="btn btn-secondary btn-full">
-                                    <i class="fa-solid fa-download"></i>
-                                    <span data-i18n="dl2_btn">Descargar APK</span>
-                                </a>
-                            </div>
+                            <p class="console-caption" id="consoleCaption">
+                                Inicio — Carrusel fluido con fondos dinámicos y accesos rápidos en el dock flotante.
+                            </p>
                         </div>
                     </div>
 
-                    <div class="companion-banner reveal">
-                        <div class="companion-left">
-                            <div class="wp-mini-preview" aria-hidden="true">
-                                <span data-cos-sticker="console" data-size="26"></span>
+                    <!-- Centralized Expandable Feature Stack (Compact by default, fluid animated expansion) -->
+                    <div class="cos-expand-stack" id="cosExpandStack">
+
+                        <!-- EXPANDABLE 1: Biblioteca 3D Coverflow + Scraper HD -->
+                        <article class="cos-expand-card" data-expand-card>
+                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
+                                <div class="expand-trigger-left">
+                                    <span data-cos-sticker="scraper" data-size="34"></span>
+                                    <div>
+                                        <h3 data-i18n="exp_lib_t">Biblioteca 3D & Scraper HD</h3>
+                                        <p data-i18n="exp_lib_s">Carrusel 3D, XMB y carátulas automáticas desde ScreenScraper y SteamGridDB</p>
+                                    </div>
+                                </div>
+                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </button>
+                            <div class="cos-expand-body">
+                                <div class="cos-expand-inner">
+                                    <div class="coverflow-stage compact-cf">
+                                        <div class="coverflow-viewport" id="coverflowViewport">
+                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #0EA5E9, #2563EB);"
+                                                data-title="Super Mario Bros. 3"
+                                                data-console="NES · 8-Bit"
+                                                data-scraper="ScreenScraper HD"
+                                                data-hlb="HLB ~5h">
+                                                <span class="tile-console-pill">NES</span>
+                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-star"></i></div>
+                                                <div class="tile-meta"><strong>Super Mario 3</strong><span>Plataformas</span></div>
+                                            </div>
+                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #F59E0B, #EA580C);"
+                                                data-title="Pokémon Eevee"
+                                                data-console="NSW · Portátil"
+                                                data-scraper="SteamGridDB"
+                                                data-hlb="HLB ~26h">
+                                                <span class="tile-console-pill">NSW</span>
+                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-bolt"></i></div>
+                                                <div class="tile-meta"><strong>Pokémon Eevee</strong><span>Aventura</span></div>
+                                            </div>
+                                            <div class="coverflow-tile active" style="--tile-bg: linear-gradient(145deg, #10B981, #0369A1);"
+                                                data-title="AM2R: Return of Samus"
+                                                data-console="Android Native Port"
+                                                data-scraper="SteamGridDB + RA"
+                                                data-hlb="HLB ~7h">
+                                                <span class="tile-console-pill">AND</span>
+                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-rocket"></i></div>
+                                                <div class="tile-meta"><strong>AM2R</strong><span>Metroidvania</span></div>
+                                            </div>
+                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #6366F1, #312E81);"
+                                                data-title="Metroid Fusion"
+                                                data-console="GBA · Portátil"
+                                                data-scraper="ScreenScraper HD"
+                                                data-hlb="HLB ~5.5h">
+                                                <span class="tile-console-pill">GBA</span>
+                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-shield-halved"></i></div>
+                                                <div class="tile-meta"><strong>Metroid Fusion</strong><span>32 logros</span></div>
+                                            </div>
+                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #EC4899, #9333EA);"
+                                                data-title="Mega Man X4"
+                                                data-console="PSX · 32-Bit"
+                                                data-scraper="ScreenScraper HD"
+                                                data-hlb="HLB ~4h">
+                                                <span class="tile-console-pill">PSX</span>
+                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-jet-fighter"></i></div>
+                                                <div class="tile-meta"><strong>Mega Man X4</strong><span>Acción</span></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="coverflow-hud">
+                                            <div class="coverflow-title-pill">
+                                                <span data-cos-sticker="play" data-size="20"></span>
+                                                <span id="cfActiveTitle">AM2R: Return of Samus</span>
+                                            </div>
+                                            <div class="coverflow-controls">
+                                                <button type="button" class="coverflow-arrow-btn" id="cfPrevBtn" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                                                <span class="hud-chip"><span data-cos-sticker="console" data-size="16"></span><span id="cfConsoleMeta">Android Native Port</span></span>
+                                                <span class="hud-chip"><span data-cos-sticker="scraper" data-size="16"></span><span id="cfScraperMeta">SteamGridDB + RA</span></span>
+                                                <span class="hud-chip tnum"><i class="fa-regular fa-clock" style="color:var(--accent-mid);"></i><span id="cfHlbMeta">HLB ~7h</span></span>
+                                                <button type="button" class="coverflow-arrow-btn" id="cfNextBtn" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <h4 data-i18n="wp_title">Conceptual Live Wallpaper</h4>
-                                <p data-i18n="wp_desc">Lleva el motor de partículas interactivo y fondo de puntos Aurora a tu pantalla de Android.</p>
+                        </article>
+
+                        <!-- EXPANDABLE 2: Panel Rápido COS HUB + Audio BGM Real -->
+                        <article class="cos-expand-card" data-expand-card>
+                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
+                                <div class="expand-trigger-left">
+                                    <span data-cos-sticker="overlay" data-size="34"></span>
+                                    <div>
+                                        <h3 data-i18n="exp_hub_t">Panel Rápido · COS HUB</h3>
+                                        <p data-i18n="exp_hub_s">Controla volumen, brillo, logros, música BGM, notas y temperaturas sobre cualquier juego</p>
+                                    </div>
+                                </div>
+                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </button>
+                            <div class="cos-expand-body">
+                                <div class="cos-expand-inner">
+                                    <div class="hub-3d-layout compact-hub">
+                                        <div class="hub-perspective-stage">
+                                            <div class="hub-3d-window" id="hub3DWindow">
+                                                <div class="hub-topbar">
+                                                    <div class="hub-brand-row">
+                                                        <span data-cos-sticker="overlay" data-size="24"></span>
+                                                        <span>COS HUB</span>
+                                                    </div>
+                                                    <div class="hub-tabs-bar" role="tablist">
+                                                        <button type="button" class="hub-tab-btn active" data-hub-tab="playing" title="Playing"><span data-cos-sticker="play" data-size="18"></span></button>
+                                                        <button type="button" class="hub-tab-btn" data-hub-tab="tools" title="Tools"><span data-cos-sticker="volume" data-size="18"></span></button>
+                                                        <button type="button" class="hub-tab-btn" data-hub-tab="music" title="BGM"><span data-cos-sticker="music" data-size="18"></span></button>
+                                                        <button type="button" class="hub-tab-btn" data-hub-tab="hardware" title="Stats"><span data-cos-sticker="console" data-size="18"></span></button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="hub-viewport">
+                                                    <div class="hub-panel active" data-hub-panel="playing">
+                                                        <div class="hub-now-playing">
+                                                            <img src="img/cos_home_new.jpg" alt="COS HUB" class="hub-game-thumb">
+                                                            <div>
+                                                                <span class="hub-pill-tag" data-i18n="hub_playing_tag">JUGANDO AHORA</span>
+                                                                <h3 class="hub-game-name">AM2R: Return of Samus</h3>
+                                                                <p class="hub-game-sub" data-i18n="hub_playing_sub">RetroAchievements activo · 25 / 50 logros</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hub-panel" data-hub-panel="tools">
+                                                        <div class="hub-tools-grid">
+                                                            <div class="hub-tool-box">
+                                                                <div class="hub-tool-head"><span><i class="fa-solid fa-volume-high" style="color:#38BDF8;"></i> <span data-i18n="hub_vol">Volumen</span></span><span class="tnum" id="hubVolText">75%</span></div>
+                                                                <input type="range" class="aurora-range" id="hubVolRange" min="0" max="100" value="75">
+                                                            </div>
+                                                            <div class="hub-tool-box">
+                                                                <div class="hub-tool-head"><span><i class="fa-solid fa-sun" style="color:#FBBF24;"></i> <span data-i18n="hub_bright">Brillo</span></span><span class="tnum" id="hubBrightText">85%</span></div>
+                                                                <input type="range" class="aurora-range" id="hubBrightRange" min="5" max="100" value="85">
+                                                            </div>
+                                                            <div class="hub-tool-box">
+                                                                <button type="button" class="hub-dnd-toggle" id="hubDndBtn" aria-pressed="true">
+                                                                    <div><div style="font-weight:800; font-size:0.84rem;" data-i18n="hub_dnd">No molestar</div></div>
+                                                                    <div class="aurora-switch on" id="hubDndSwitch"><span class="aurora-switch-knob"></span></div>
+                                                                </button>
+                                                            </div>
+                                                            <div class="hub-tool-box">
+                                                                <input type="text" class="hub-note-input" data-i18n-val="hub_note_ph" value="Notas rápidas en partida..." aria-label="Notas">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hub-panel" data-hub-panel="music">
+                                                        <div class="hub-music-box">
+                                                            <audio id="hubBgmAudio" src="m4a/cos_launcher_background.m4a" preload="metadata"></audio>
+                                                            <div class="hub-music-row">
+                                                                <div>
+                                                                    <span class="hub-pill-tag" data-i18n="hub_bgm_tag">MÚSICA AMBIENTAL</span>
+                                                                    <h3 class="hub-game-name" style="margin:0;">COS Soundtrack</h3>
+                                                                    <span class="tnum" id="hubMusicTime" style="font-size:0.78rem; color:#94A3B8; font-weight:700;">00:00 / 00:00</span>
+                                                                </div>
+                                                                <button type="button" class="hub-play-circle" id="hubMusicPlayBtn" aria-label="Play BGM"><i class="fa-solid fa-play" id="hubMusicIcon"></i></button>
+                                                            </div>
+                                                            <input type="range" class="aurora-range" id="hubMusicSeek" min="0" max="100" value="0">
+                                                        </div>
+                                                    </div>
+                                                    <div class="hub-panel" data-hub-panel="hardware">
+                                                        <div class="hub-hw-grid">
+                                                            <div class="hub-hw-stat"><small>CPU</small><strong class="tnum">42 °C</strong></div>
+                                                            <div class="hub-hw-stat"><small data-i18n="hub_bat">Batería</small><strong class="tnum">34 °C · 76%</strong></div>
+                                                            <div class="hub-hw-stat"><small data-i18n="hub_pad">Mando</small><strong class="tnum" style="color:#4ADE80;">85%</strong></div>
+                                                            <div class="hub-hw-stat"><small>RAM</small><strong class="tnum">4.5 GB</strong></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="hub-copy-list">
+                                            <div class="hub-feature-line active" data-hub-jump="playing" role="button" tabindex="0">
+                                                <span data-cos-sticker="play" data-size="26"></span>
+                                                <div><h4 data-i18n="hub_f1_t">Jugando ahora & Logros</h4><p data-i18n="hub_f1_d">Consulta logros de RetroAchievements sin cerrar el emulador.</p></div>
+                                            </div>
+                                            <div class="hub-feature-line" data-hub-jump="tools" role="button" tabindex="0">
+                                                <span data-cos-sticker="brightness" data-size="26"></span>
+                                                <div><h4 data-i18n="hub_f2_t">Brillo, Volumen y Notas</h4><p data-i18n="hub_f2_d">Ajustes instantáneos Aurora sobre la pantalla de juego.</p></div>
+                                            </div>
+                                            <div class="hub-feature-line" data-hub-jump="music" role="button" tabindex="0">
+                                                <span data-cos-sticker="music" data-size="26"></span>
+                                                <div><h4 data-i18n="hub_f3_t">Reproductor BGM y Telemetría</h4><p data-i18n="hub_f3_d">Banda sonora ambiental más temperaturas en vivo.</p></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- EXPANDABLE 3: Estadísticas 2D (Columnas + Diagrama Circular) -->
+                        <article class="cos-expand-card" data-expand-card id="estadisticasCard">
+                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
+                                <div class="expand-trigger-left">
+                                    <span data-cos-sticker="achievements" data-size="34"></span>
+                                    <div>
+                                        <h3 data-i18n="exp_stats_t">Estadísticas & Diagramas 2D</h3>
+                                        <p data-i18n="exp_stats_s">Gráfica interactiva por columnas, diagrama circular de sistemas y medidores de rendimiento</p>
+                                    </div>
+                                </div>
+                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </button>
+                            <div class="cos-expand-body">
+                                <div class="cos-expand-inner">
+                                    <div class="analytics-windows-grid" style="margin-top:0;">
+                                        <!-- 2D Column Chart -->
+                                        <div class="cos-window-card">
+                                            <div class="cos-win-bar">
+                                                <div class="cos-win-title"><span data-cos-sticker="play" data-size="20"></span><span data-i18n="chart_cols_title">Actividad por Columnas</span></div>
+                                                <div class="cos-win-tabs" role="tablist">
+                                                    <button type="button" class="win-pill-tab active" data-chart-mode="week" data-i18n="chart_tab_week">Semana</button>
+                                                    <button type="button" class="win-pill-tab" data-chart-mode="consoles" data-i18n="chart_tab_consoles">Sistemas</button>
+                                                    <button type="button" class="win-pill-tab" data-chart-mode="trophies" data-i18n="chart_tab_trophies">Logros</button>
+                                                </div>
+                                            </div>
+                                            <div class="col-chart-stage">
+                                                <div class="col-chart-tooltip tnum" id="colChartTooltip">...</div>
+                                                <div class="col-chart-grid" id="colChartGrid"></div>
+                                            </div>
+                                            <div class="cos-win-footer">
+                                                <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span><span id="colChartTotal">Total: 21.4 h</span></span>
+                                                <span class="win-kpi-pill tnum"><span class="kpi-dot lilac"></span><span id="colChartAvg">Media: 3.1 h / día</span></span>
+                                            </div>
+                                        </div>
+
+                                        <!-- 2D Multi-Ring Donut + Gauges -->
+                                        <div class="cos-window-card">
+                                            <div class="cos-win-bar">
+                                                <div class="cos-win-title"><span data-cos-sticker="all_apps" data-size="20"></span><span data-i18n="chart_donut_title">Diagrama Circular</span></div>
+                                                <span class="win-live-tag">2D LIVE</span>
+                                            </div>
+                                            <div class="donut-layout">
+                                                <div class="donut-svg-wrap">
+                                                    <svg class="donut-2d-svg" viewBox="0 0 160 160">
+                                                        <defs>
+                                                            <linearGradient id="segSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient>
+                                                            <linearGradient id="segLilac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#7C6CF6"/></linearGradient>
+                                                            <linearGradient id="segMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
+                                                            <linearGradient id="segAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+                                                        </defs>
+                                                        <circle cx="80" cy="80" r="58" fill="none" stroke="var(--surface-subtle)" stroke-width="18" />
+                                                        <circle class="donut-arc active" data-seg="0" cx="80" cy="80" r="58" fill="none" stroke="url(#segSky)" stroke-width="18" stroke-linecap="round" stroke-dasharray="146 365" stroke-dashoffset="0" />
+                                                        <circle class="donut-arc" data-seg="1" cx="80" cy="80" r="58" fill="none" stroke="url(#segLilac)" stroke-width="18" stroke-linecap="round" stroke-dasharray="94 365" stroke-dashoffset="-155" />
+                                                        <circle class="donut-arc" data-seg="2" cx="80" cy="80" r="58" fill="none" stroke="url(#segMint)" stroke-width="18" stroke-linecap="round" stroke-dasharray="62 365" stroke-dashoffset="-258" />
+                                                        <circle class="donut-arc" data-seg="3" cx="80" cy="80" r="58" fill="none" stroke="url(#segAmber)" stroke-width="18" stroke-linecap="round" stroke-dasharray="36 365" stroke-dashoffset="-328" />
+                                                    </svg>
+                                                    <div class="donut-center-readout">
+                                                        <strong class="tnum" id="donutCenterVal">42%</strong>
+                                                        <span id="donutCenterLbl" data-i18n="leg_emu">Emuladores</span>
+                                                    </div>
+                                                </div>
+                                                <div class="donut-legend">
+                                                    <button type="button" class="donut-legend-row active" data-seg="0" data-pct="42%" data-lbl-key="leg_emu"><span class="leg-dot" style="background:#0EA5E9;"></span><span class="leg-name" data-i18n="leg_emu">Emuladores</span><strong class="tnum">42%</strong></button>
+                                                    <button type="button" class="donut-legend-row" data-seg="1" data-pct="27%" data-lbl-key="leg_nat"><span class="leg-dot" style="background:#7C6CF6;"></span><span class="leg-name" data-i18n="leg_nat">Android Nativos</span><strong class="tnum">27%</strong></button>
+                                                    <button type="button" class="donut-legend-row" data-seg="2" data-pct="19%" data-lbl-key="leg_ports"><span class="leg-dot" style="background:#10B981;"></span><span class="leg-name" data-i18n="leg_ports">Ports & Indie</span><strong class="tnum">19%</strong></button>
+                                                    <button type="button" class="donut-legend-row" data-seg="3" data-pct="12%" data-lbl-key="leg_fav"><span class="leg-dot" style="background:#F59E0B;"></span><span class="leg-name" data-i18n="leg_fav">Favoritos</span><strong class="tnum">12%</strong></button>
+                                                </div>
+                                            </div>
+                                            <div class="mini-gauges-row">
+                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="10"/></svg><div><strong class="tnum">60 FPS</strong><small data-i18n="gauge_ui">Fluidez UI</small></div></div>
+                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#7C6CF6" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="36"/></svg><div><strong class="tnum">~44 MB</strong><small data-i18n="gauge_ram">Huella RAM</small></div></div>
+                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#10B981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="0"/></svg><div><strong class="tnum">0 Ads</strong><small data-i18n="gauge_ads">Sin anuncios</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- EXPANDABLE 4: Descargas Oficiales -->
+                        <article class="cos-expand-card" data-expand-card>
+                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
+                                <div class="expand-trigger-left">
+                                    <span data-cos-sticker="download" data-size="34"></span>
+                                    <div>
+                                        <h3 data-i18n="exp_dl_t">Descargas Oficiales & Live Wallpaper</h3>
+                                        <p data-i18n="exp_dl_s">Google Play Store, COS Store Complements y Conceptual Live Wallpaper sin anuncios</p>
+                                    </div>
+                                </div>
+                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </button>
+                            <div class="cos-expand-body">
+                                <div class="cos-expand-inner">
+                                    <div class="download-grid" style="margin-top:0;">
+                                        <div class="cos-window-card">
+                                            <span class="dl-badge primary"><i class="fa-brands fa-google-play"></i> <span data-i18n="dl1_badge">TIENDA OFICIAL</span></span>
+                                            <h3 class="dl-title" data-i18n="dl1_title">COS Launcher</h3>
+                                            <p class="dl-desc" data-i18n="dl1_desc">Instala y actualiza desde Google Play Store. Hasta 2 consolas gratis; $1.50 USD único opcional para ilimitadas.</p>
+                                            <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="margin-top:12px;">
+                                                <i class="fa-brands fa-google-play"></i> <span data-i18n="dl1_btn">Abrir en Google Play</span>
+                                            </a>
+                                        </div>
+                                        <div class="cos-window-card">
+                                            <span class="dl-badge violet"><span data-cos-sticker="store" data-size="16"></span> <span data-i18n="dl2_badge">PLUGIN OFICIAL</span></span>
+                                            <h3 class="dl-title" data-i18n="dl2_title">COS Store Complements</h3>
+                                            <p class="dl-desc" data-i18n="dl2_desc">Amplía la tienda con paquetes de audio, temas y accesos directos de emuladores.</p>
+                                            <div class="store-dl-btns">
+                                                <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk" class="btn btn-secondary btn-full">
+                                                    <i class="fa-solid fa-download"></i> <span data-i18n="dl2_btn">Descargar APK</span>
+                                                </a>
+                                                <a href="wallpaper.html" class="btn-soft btn-full" style="justify-content:center;">
+                                                    <span data-i18n="wp_btn">Live Wallpaper</span> <i class="fa-solid fa-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Personal Acerca de / FAQ / Soporte (Compact & Centralized at bottom) -->
+                    <div class="cos-personal-block">
+                        <div class="personal-head">
+                            <span class="section-eyebrow"><span data-cos-sticker="info" data-size="18"></span> <span data-i18n="faq_eyebrow">ACERCA DE & PREGUNTAS FRECUENTES</span></span>
+                        </div>
+                        <div class="settings-card">
+                            <div class="faq-row open">
+                                <button type="button" class="faq-trigger" aria-expanded="true">
+                                    <span class="faq-trigger-left"><span class="faq-bar accent-cyan"></span><span class="faq-q" data-i18n="faq_q1">¿Qué dispositivos Android son compatibles?</span></span>
+                                    <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div class="faq-body"><div class="faq-body-inner"><p data-i18n="faq_a1">Funciona desde Android 9.0 en adelante en portátiles Android, teléfonos, tablets y Android TV.</p></div></div>
+                            </div>
+                            <div class="faq-row">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span class="faq-trigger-left"><span class="faq-bar accent-violet"></span><span class="faq-q" data-i18n="faq_q2">¿Incluye juegos o emuladores?</span></span>
+                                    <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div class="faq-body"><div class="faq-body-inner"><p data-i18n="faq_a2">No. Es una interfaz limpia que organiza tus propios emuladores y juegos con carátulas HD y lanzamiento directo.</p></div></div>
+                            </div>
+                            <div class="faq-row">
+                                <button type="button" class="faq-trigger" aria-expanded="false">
+                                    <span class="faq-trigger-left"><span class="faq-bar accent-amber"></span><span class="faq-q" data-i18n="faq_q3">¿Es gratis o tiene suscripción?</span></span>
+                                    <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                                </button>
+                                <div class="faq-body"><div class="faq-body-inner"><p data-i18n="faq_a3">Gratis y sin anuncios con juegos ilimitados, COS HUB, scraper y 2 consolas. Desbloqueo único opcional de $1.50 USD para consolas ilimitadas.</p></div></div>
                             </div>
                         </div>
-                        <a href="wallpaper.html" class="btn-soft">
-                            <span data-i18n="wp_btn">Explorar Wallpaper</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+
+                        <div class="support-card compact-support" style="margin-top: 18px;">
+                            <div class="support-copy">
+                                <h3 data-i18n="support_title">Proyecto independiente hecho en Costa Rica.</h3>
+                                <p data-i18n="support_desc">Creado con dedicación por Austin González para una experiencia de consola ligera y sin anuncios.</p>
+                            </div>
+                            <div class="support-actions">
+                                <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="btn-kofi"><i class="fa-solid fa-mug-hot"></i> <span data-i18n="support_kofi">Apoyar en Ko-fi</span></a>
+                                <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="social-pill"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- ==================================================================
-             VIEW 1: NOVEDADES RSS (Dock Tab: news)
+             VIEW 1: NOVEDADES RSS (Concise, App-Accurate, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-news" data-view-panel="news" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="news" data-size="42"></span>
+                        <span data-cos-sticker="news" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">RSS & VIDEO FEED</span>
-                            <h2 data-i18n="tab_news_h">Novedades Gaming</h2>
+                            <span class="view-kicker" data-i18n="news_kicker">LECTOR RSS & CANALES</span>
+                            <h2 data-i18n="tab_news_h">Novedades en COS Launcher</h2>
                         </div>
                     </div>
-                    <div class="view-filter-pills" role="tablist">
-                        <button type="button" class="v-pill active" data-news-cat="all" data-i18n="filter_all">Todos</button>
-                        <button type="button" class="v-pill" data-news-cat="dev" data-i18n="filter_dev">COS Updates</button>
-                        <button type="button" class="v-pill" data-news-cat="handheld" data-i18n="filter_handheld">Portátiles</button>
-                    </div>
+                    <span class="win-kpi-pill"><span class="kpi-dot sky"></span><span data-i18n="news_pill">Feeds RSS + YouTube</span></span>
                 </div>
-
-                <div class="news-editorial-grid" id="newsFeedGrid">
-                    <article class="cos-window-card news-feature-card" data-news-item="dev">
-                        <div class="news-thumb-banner" style="background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(124,108,246,0.22));">
-                            <img src="img/cos_home_new.jpg" alt="COS Launcher v1.1.6" class="news-cover-img">
-                            <span class="news-tag-pill">LANZAMIENTO · v1.1.6</span>
-                        </div>
-                        <div class="news-card-body">
-                            <h3>Interfaz Limpia, Dock Troquelado y XMB Fluido</h3>
-                            <p>El nuevo motor visual de COS Launcher incorpora el fondo animado DotGrid Aurora, riel de scroll reactivo a 60 FPS e integración directa con COS HUB.</p>
-                            <div class="news-meta-row">
-                                <span><i class="fa-regular fa-clock"></i> Actualizado hoy</span>
-                                <span class="news-src-chip">COS Official Feed</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="cos-window-card news-item-card" data-news-item="handheld">
-                        <div class="news-card-body">
-                            <span class="news-tag-pill amber">PORTÁTILES ANDROID</span>
-                            <h3>Optimización para pantallas panorámicas y controles</h3>
-                            <p>Soporte nativo con L1/R1, stick izquierdo para carrusel y atajo directo al panel en partida.</p>
-                            <div class="news-meta-row">
-                                <span class="news-src-chip">Hardware & Controls</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="cos-window-card news-item-card" data-news-item="dev">
-                        <div class="news-card-body">
-                            <span class="news-tag-pill emerald">SCRAPER HD</span>
-                            <h3>Metadatos instantáneos con ScreenScraper & SteamGridDB</h3>
-                            <p>Descarga automática de carátulas, banners panorámicos, logos transparentes y tiempo estimado (HLB).</p>
-                            <div class="news-meta-row">
-                                <span class="news-src-chip">Metadata Pipeline</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="cos-window-card news-item-card" data-news-item="handheld">
-                        <div class="news-card-body">
-                            <span class="news-tag-pill violet">CANALES RSS</span>
-                            <h3>Añade tus propios feeds y canales de YouTube</h3>
-                            <p>Sigue noticias retro y lanzamientos indie desde la barra inferior sin abrir el navegador.</p>
-                            <div class="news-meta-row">
-                                <span class="news-src-chip">RSS Reader</span>
-                            </div>
-                        </div>
-                    </article>
+                <div class="concise-cards-grid">
+                    <div class="cos-window-card anim-card">
+                        <span class="news-tag-pill" data-i18n="news_c1_tag">FUENTES PROPIAS</span>
+                        <h3 data-i18n="news_c1_t">Agrega tus feeds RSS y canales</h3>
+                        <p data-i18n="news_c1_d">Sigue portales gaming y canales de YouTube directamente desde el dock sin salir a un navegador externo.</p>
+                    </div>
+                    <div class="cos-window-card anim-card">
+                        <span class="news-tag-pill emerald" data-i18n="news_c2_tag">DISEÑO EDITORIAL</span>
+                        <h3 data-i18n="news_c2_t">Navegación cómoda con cruceta</h3>
+                        <p data-i18n="news_c2_d">Tarjetas destacadas en cuadrícula limpia para explorar noticias recientes y reproducir videos al instante.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             VIEW 2: COS STORE (Dock Tab: store)
+             VIEW 2: COS STORE (Concise, App-Accurate, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-store" data-view-panel="store" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="store" data-size="42"></span>
+                        <span data-cos-sticker="store" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">TIENDA INTEGRADA</span>
+                            <span class="view-kicker" data-i18n="store_kicker">EXTENSIÓN DE TIENDA</span>
                             <h2 data-i18n="tab_store_h">COS Store & Complementos</h2>
                         </div>
                     </div>
                     <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk" class="btn btn-primary btn-sm">
-                        <i class="fa-solid fa-download"></i>
-                        <span data-i18n="dl2_btn">Descargar APK</span>
+                        <i class="fa-solid fa-download"></i> <span data-i18n="dl2_btn">Descargar APK</span>
                     </a>
                 </div>
-
-                <div class="store-catalog-grid">
-                    <div class="cos-window-card store-item-card">
-                        <div class="store-icon-badge" style="--s-bg: rgba(249,115,22,0.14);">
-                            <span data-cos-sticker="store" data-size="36"></span>
-                        </div>
-                        <h3>COS Store Complements</h3>
-                        <p>Módulo oficial que añade paquetes de audio ambiental, temas y accesos directos de emulación dentro de COS Store.</p>
-                        <div class="store-meta-foot">
-                            <span class="v-chip tnum">v1.0.0 · APK Oficial</span>
-                            <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk" class="store-dl-link">Obtener <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
+                <div class="concise-cards-grid cols-3">
+                    <div class="cos-window-card anim-card">
+                        <span data-cos-sticker="music" data-size="32"></span>
+                        <h3 style="margin-top:10px;" data-i18n="store_c1_t">Música y Sonidos UI</h3>
+                        <p data-i18n="store_c1_d">Descarga paquetes de efectos táctiles y pistas ambientales para personalizar tu menú.</p>
                     </div>
-
-                    <div class="cos-window-card store-item-card">
-                        <div class="store-icon-badge" style="--s-bg: rgba(167,139,250,0.16);">
-                            <span data-cos-sticker="music" data-size="36"></span>
-                        </div>
-                        <h3>Paquetes Sonoros & BGM</h3>
-                        <p>Música relajante de fondo (`cos_launcher_background.m4a`) y clics táctiles calibrados para navegación con cruceta.</p>
-                        <div class="store-meta-foot">
-                            <span class="v-chip tnum">Audio UI · Incluido</span>
-                            <button type="button" class="store-dl-link" data-jump-view="home">Probar en HUB <i class="fa-solid fa-play"></i></button>
-                        </div>
+                    <div class="cos-window-card anim-card">
+                        <span data-cos-sticker="console" data-size="32"></span>
+                        <h3 style="margin-top:10px;" data-i18n="store_c2_t">Emuladores y Ports</h3>
+                        <p data-i18n="store_c2_d">Explora accesos rápidos verificados para configurar cada plataforma en pocos pasos.</p>
                     </div>
-
-                    <div class="cos-window-card store-item-card">
-                        <div class="store-icon-badge" style="--s-bg: rgba(56,189,248,0.16);">
-                            <span data-cos-sticker="scraper" data-size="36"></span>
-                        </div>
-                        <h3>Conceptual Live Wallpaper</h3>
-                        <p>Fondo animado interactivo independiente para Android con estilos Gamer, Cósmico y DotGrid Aurora.</p>
-                        <div class="store-meta-foot">
-                            <span class="v-chip tnum">Gratis · Companion</span>
-                            <a href="wallpaper.html" class="store-dl-link">Ver detalle <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
+                    <div class="cos-window-card anim-card">
+                        <span data-cos-sticker="scraper" data-size="32"></span>
+                        <h3 style="margin-top:10px;" data-i18n="store_c3_t">Complemento Oficial</h3>
+                        <p data-i18n="store_c3_d">Instala COS Store Complements una vez y desbloquea nuevas secciones dentro de la app.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             VIEW 3: GALERÍA Y CAPTURAS (Dock Tab: gallery)
+             VIEW 3: GALERÍA DE CAPTURAS (Concise, Lightbox enabled, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-gallery" data-view-panel="gallery" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="gallery" data-size="42"></span>
+                        <span data-cos-sticker="gallery" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">ÁLBUM DE CAPTURAS</span>
-                            <h2 data-i18n="tab_gallery_h">Galería de COS Launcher</h2>
+                            <span class="view-kicker" data-i18n="gal_kicker">ÁLBUM INTEGRADO</span>
+                            <h2 data-i18n="tab_gallery_h">Galería y Capturas</h2>
                         </div>
                     </div>
-                    <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span> 3 capturas HD · Haz clic para ampliar</span>
+                    <span class="win-kpi-pill"><span class="kpi-dot sky"></span><span data-i18n="gal_pill">Visor HD · Clic para ampliar</span></span>
                 </div>
-
                 <div class="gallery-showcase-grid">
-                    <button type="button" class="cos-window-card gallery-shot-card" data-lightbox-src="img/cos_home_new.jpg" data-lightbox-alt="COS Launcher — Pantalla de Inicio">
-                        <img src="img/cos_home_new.jpg" alt="COS Launcher — Inicio">
-                        <div class="gallery-shot-meta">
-                            <strong>Inicio & Dock Flotante</strong>
-                            <span>Carrusel limpio · Stickers troquelados</span>
-                        </div>
+                    <button type="button" class="cos-window-card gallery-shot-card anim-card" data-lightbox-src="img/cos_home_new.jpg" data-lightbox-alt="COS Launcher Inicio">
+                        <img src="img/cos_home_new.jpg" alt="COS Launcher Inicio">
+                        <div class="gallery-shot-meta"><strong data-i18n="gal_s1_t">Inicio & Dock</strong><span data-i18n="gal_s1_d">Stickers troquelados y carrusel</span></div>
                     </button>
-
-                    <button type="button" class="cos-window-card gallery-shot-card" data-lightbox-src="img/cos_library_new.jpg" data-lightbox-alt="COS Launcher — Biblioteca">
-                        <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca">
-                        <div class="gallery-shot-meta">
-                            <strong>Biblioteca de Juegos</strong>
-                            <span>Cuadrícula HD · Filtros LB / RB</span>
-                        </div>
+                    <button type="button" class="cos-window-card gallery-shot-card anim-card" data-lightbox-src="img/cos_library_new.jpg" data-lightbox-alt="COS Launcher Biblioteca">
+                        <img src="img/cos_library_new.jpg" alt="COS Launcher Biblioteca">
+                        <div class="gallery-shot-meta"><strong data-i18n="gal_s2_t">Biblioteca HD</strong><span data-i18n="gal_s2_d">Cuadrícula, filtros LB/RB y orden</span></div>
                     </button>
-
-                    <button type="button" class="cos-window-card gallery-shot-card" data-lightbox-src="img/cos_settings_new.jpg" data-lightbox-alt="COS Launcher — Configuración Consola">
-                        <img src="img/cos_settings_new.jpg" alt="COS Launcher — Ajustes">
-                        <div class="gallery-shot-meta">
-                            <strong>Configuración Consola</strong>
-                            <span>Wi-Fi · Bluetooth · Apariencia</span>
-                        </div>
+                    <button type="button" class="cos-window-card gallery-shot-card anim-card" data-lightbox-src="img/cos_settings_new.jpg" data-lightbox-alt="COS Launcher Ajustes">
+                        <img src="img/cos_settings_new.jpg" alt="COS Launcher Ajustes">
+                        <div class="gallery-shot-meta"><strong data-i18n="gal_s3_t">Ajustes de Consola</strong><span data-i18n="gal_s3_d">Wi-Fi, Bluetooth, ROMs y temas</span></div>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             VIEW 4: MANDOS & PROBADOR INTERACTIVO (Dock Tab: gamepad)
+             VIEW 4: MANDOS Y CONTROLES (Interactive Tester + 2D Radar, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-gamepad" data-view-panel="gamepad" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="gamepad" data-size="42"></span>
+                        <span data-cos-sticker="gamepad" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">INPUT & HAPTICS ENGINE</span>
+                            <span class="view-kicker" data-i18n="gp_kicker">NAVEGACIÓN NATIVA</span>
                             <h2 data-i18n="tab_gamepad_h">Mandos y Controles</h2>
                         </div>
                     </div>
-                    <span class="win-kpi-pill tnum" id="gpStatusBadge"><span class="kpi-dot emerald"></span> Listo · Haz clic o usa tus flechas / teclas</span>
+                    <span class="win-kpi-pill"><span class="kpi-dot emerald"></span><span data-i18n="gp_pill">Probador interactivo + Háptica</span></span>
                 </div>
 
                 <div class="gamepad-tester-grid">
-                    <div class="cos-window-card gp-pad-panel">
+                    <div class="cos-window-card">
                         <div class="cos-win-bar">
-                            <span class="cos-win-title"><span data-cos-sticker="gamepad" data-size="20"></span> Simulador Táctil de Mando</span>
-                            <span class="v-chip tnum" id="gpLastInputChip">Pulsa cualquier botón</span>
+                            <span class="cos-win-title"><span data-cos-sticker="gamepad" data-size="20"></span><span data-i18n="gp_board_t">Botones en Tiempo Real</span></span>
+                            <span class="v-chip tnum" id="gpLastInputChip" data-i18n="gp_press">Pulsa un botón</span>
                         </div>
-
                         <div class="gp-interactive-board">
-                            <!-- D-Pad -->
                             <div class="gp-dpad">
                                 <button type="button" class="gp-btn gp-up" data-gp-key="D-Pad ↑">▲</button>
                                 <button type="button" class="gp-btn gp-left" data-gp-key="D-Pad ←">◀</button>
@@ -936,40 +655,35 @@
                                 <button type="button" class="gp-btn gp-right" data-gp-key="D-Pad →">▶</button>
                                 <button type="button" class="gp-btn gp-down" data-gp-key="D-Pad ↓">▼</button>
                             </div>
-
-                            <!-- Center LB/RB + Start -->
                             <div class="gp-middle-btns">
                                 <div class="gp-shoulders">
-                                    <button type="button" class="gp-pill-btn" data-gp-key="LB (Anterior)">LB</button>
-                                    <button type="button" class="gp-pill-btn" data-gp-key="RB (Siguiente)">RB</button>
+                                    <button type="button" class="gp-pill-btn" data-gp-key="LB">LB</button>
+                                    <button type="button" class="gp-pill-btn" data-gp-key="RB">RB</button>
                                 </div>
-                                <button type="button" class="gp-pill-btn wide" data-gp-key="COS HUB Overlay">COS HUB</button>
+                                <button type="button" class="gp-pill-btn wide" data-gp-key="COS HUB">COS HUB</button>
                             </div>
-
-                            <!-- ABXY -->
                             <div class="gp-abxy">
-                                <button type="button" class="gp-face y" data-gp-key="Y (Favorito / Sync)">Y</button>
-                                <button type="button" class="gp-face x" data-gp-key="X (Detalles / Canal)">X</button>
-                                <button type="button" class="gp-face b" data-gp-key="B (Atrás)">B</button>
-                                <button type="button" class="gp-face a" data-gp-key="A (Confirmar / Jugar)">A</button>
+                                <button type="button" class="gp-face y" data-gp-key="Y">Y</button>
+                                <button type="button" class="gp-face x" data-gp-key="X">X</button>
+                                <button type="button" class="gp-face b" data-gp-key="B">B</button>
+                                <button type="button" class="gp-face a" data-gp-key="A">A</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 2D Stick Vector Visualizer + Telemetry Gauges -->
-                    <div class="cos-window-card gp-stick-panel">
+                    <div class="cos-window-card">
                         <div class="cos-win-bar">
-                            <span class="cos-win-title"><span data-cos-sticker="search" data-size="20"></span> Radar 2D de Stick & Zona Muerta</span>
+                            <span class="cos-win-title"><span data-cos-sticker="search" data-size="20"></span><span data-i18n="gp_radar_t">Radar 2D de Stick</span></span>
                             <span class="v-chip tnum" id="gpStickCoords">X: 0.00 · Y: 0.00</span>
                         </div>
                         <div class="stick-radar-stage">
-                            <div class="stick-radar-circle" id="stickRadarArea" title="Mueve el puntero aquí para probar precisión del stick">
+                            <div class="stick-radar-circle" id="stickRadarArea">
                                 <div class="stick-deadzone-ring"></div>
                                 <div class="stick-cross-h"></div>
                                 <div class="stick-cross-v"></div>
                                 <div class="stick-puck" id="stickRadarPuck"></div>
                             </div>
-                            <p class="stick-radar-hint">Mueve el cursor dentro del radar 2D para probar el ángulo de inclinación en vivo.</p>
+                            <p class="stick-radar-hint" data-i18n="gp_radar_hint">Mueve el cursor aquí para probar la precisión del stick.</p>
                         </div>
                     </div>
                 </div>
@@ -977,88 +691,50 @@
         </section>
 
         <!-- ==================================================================
-             VIEW 5: LOGROS RETROACHIEVEMENTS (Dock Tab: achievements)
+             VIEW 5: LOGROS RETROACHIEVEMENTS (Compact Ring + Badges, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-achievements" data-view-panel="achievements" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="achievements" data-size="42"></span>
+                        <span data-cos-sticker="achievements" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">MOTOR RCHEEVOS · TIEMPO REAL</span>
-                            <h2 data-i18n="ra_title_1">Vitrina de Logros y Trofeos</h2>
+                            <span class="view-kicker" data-i18n="ra_eyebrow">MOTOR RCHEEVOS · RETROACHIEVEMENTS</span>
+                            <h2 data-i18n="ra_title_1">Vitrina de Trofeos</h2>
                         </div>
                     </div>
-                    <span class="win-kpi-pill tnum"><span class="kpi-dot amber"></span> 1,240 pts · 67% Completado</span>
+                    <span class="win-kpi-pill tnum"><span class="kpi-dot amber"></span><span data-i18n="ra_pill">Puntos, Hardcore y Maestría</span></span>
                 </div>
 
-                <div class="ra-stage-box" style="margin-top: 0;">
+                <div class="ra-stage-box" style="margin-top:0;">
                     <div class="ra-ring-panel">
                         <div class="ra-3d-ring">
                             <svg class="progress-svg" viewBox="0 0 120 120" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="raRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#38BDF8" />
-                                        <stop offset="50%" stop-color="#0EA5E9" />
-                                        <stop offset="100%" stop-color="#7C6CF6" />
-                                    </linearGradient>
-                                </defs>
+                                <defs><linearGradient id="raRingGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8" /><stop offset="50%" stop-color="#0EA5E9" /><stop offset="100%" stop-color="#7C6CF6" /></linearGradient></defs>
                                 <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-subtle)" stroke-width="10" />
-                                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#raRingGrad)" stroke-width="10"
-                                    stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="104" />
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#raRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="104" />
                             </svg>
                             <div class="ra-ring-center">
-                                <span data-cos-sticker="achievements" data-size="34"></span>
+                                <span data-cos-sticker="achievements" data-size="32"></span>
                                 <strong class="tnum">67%</strong>
                                 <span class="tnum">34 / 50</span>
                             </div>
                         </div>
-
-                        <div class="ra-inspector-pill" id="raInspectorPill">
-                            Primer campeón · 5 PTS — Gana tu primera batalla
-                        </div>
+                        <div class="ra-inspector-pill" id="raInspectorPill" data-i18n="ra_default_insp">Primer campeón · 5 PTS — Sincronización en vivo</div>
                     </div>
 
-                    <div class="ra-badges-cloud" aria-label="Insignias de RetroAchievements">
-                        <button type="button" class="ra-badge-tile active" data-ra-title="Primer campeón" data-ra-pts="5 PTS" data-ra-desc="Gana tu primera batalla">
-                            <span data-cos-sticker="achievements" data-size="34"></span>
-                            <span>Primer campeón</span>
-                            <small class="tnum">5 PTS</small>
+                    <div class="ra-badges-cloud">
+                        <button type="button" class="ra-badge-tile active" data-ra-title="Primer campeón" data-ra-title-en="First Champion" data-ra-pts="5 PTS" data-ra-desc="Sincronización automática rcheevos" data-ra-desc-en="Automatic rcheevos sync">
+                            <span data-cos-sticker="achievements" data-size="30"></span><span data-i18n="ra_b1">Campeón</span><small class="tnum">5 PTS</small>
                         </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Velocidad Máxima" data-ra-pts="10 PTS" data-ra-desc="Supera el récord de tiempo">
-                            <span data-cos-sticker="play" data-size="34"></span>
-                            <span>Velocidad</span>
-                            <small class="tnum">10 PTS</small>
+                        <button type="button" class="ra-badge-tile" data-ra-title="Velocidad" data-ra-title-en="Speedrun" data-ra-pts="10 PTS" data-ra-desc="Consulta logros dentro de COS HUB" data-ra-desc-en="View trophies inside COS HUB">
+                            <span data-cos-sticker="play" data-size="30"></span><span data-i18n="ra_b2">En partida</span><small class="tnum">10 PTS</small>
                         </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Explorador HD" data-ra-pts="15 PTS" data-ra-desc="Completa el 100% del mapa">
-                            <span data-cos-sticker="search" data-size="34"></span>
-                            <span>Explorador</span>
-                            <small class="tnum">15 PTS</small>
+                        <button type="button" class="ra-badge-tile" data-ra-title="Sin daño" data-ra-title-en="No Hit" data-ra-pts="25 PTS" data-ra-desc="Seguimiento de modo Hardcore" data-ra-desc-en="Hardcore mode tracking">
+                            <span data-cos-sticker="gamepad" data-size="30"></span><span data-i18n="ra_b3">Hardcore</span><small class="tnum">25 PTS</small>
                         </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Maestro del Mando" data-ra-pts="20 PTS" data-ra-desc="Juega sin recibir daño">
-                            <span data-cos-sticker="gamepad" data-size="34"></span>
-                            <span>Sin daño</span>
-                            <small class="tnum">20 PTS</small>
-                        </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Cazador Supremo" data-ra-pts="25 PTS" data-ra-desc="Derrota al jefe secreto">
-                            <span data-cos-sticker="scraper" data-size="34"></span>
-                            <span>Cazador</span>
-                            <small class="tnum">25 PTS</small>
-                        </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Melómano Retro" data-ra-pts="10 PTS" data-ra-desc="Desbloquea la galería sonora">
-                            <span data-cos-sticker="music" data-size="34"></span>
-                            <span>Soundtrack</span>
-                            <small class="tnum">10 PTS</small>
-                        </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Coleccionista" data-ra-pts="30 PTS" data-ra-desc="Reúne todas las reliquias">
-                            <span data-cos-sticker="gallery" data-size="34"></span>
-                            <span>Reliquias</span>
-                            <small class="tnum">30 PTS</small>
-                        </button>
-                        <button type="button" class="ra-badge-tile" data-ra-title="Perfección Total" data-ra-pts="50 PTS" data-ra-desc="Maestría completa en Hardcore">
-                            <span data-cos-sticker="console" data-size="34"></span>
-                            <span>Hardcore</span>
-                            <small class="tnum">50 PTS</small>
+                        <button type="button" class="ra-badge-tile" data-ra-title="Maestro" data-ra-title-en="Mastered" data-ra-pts="50 PTS" data-ra-desc="Insignia Maestro al 100%" data-ra-desc-en="100% Mastered badge">
+                            <span data-cos-sticker="console" data-size="30"></span><span data-i18n="ra_b4">Maestro</span><small class="tnum">50 PTS</small>
                         </button>
                     </div>
                 </div>
@@ -1066,214 +742,105 @@
         </section>
 
         <!-- ==================================================================
-             VIEW 6: AJUSTES DE CONSOLA (Dock Tab: settings)
+             VIEW 6: AJUSTES DE CONSOLA (Concise Live Switches, Bilingual)
              ================================================================== -->
         <section class="cos-view-panel" id="view-settings" data-view-panel="settings" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="settings" data-size="42"></span>
+                        <span data-cos-sticker="settings" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">SISTEMA Y PERSONALIZACIÓN</span>
+                            <span class="view-kicker" data-i18n="set_kicker">SISTEMA Y APARIENCIA</span>
                             <h2 data-i18n="tab_settings_h">Configuración de Consola</h2>
                         </div>
                     </div>
-                    <span class="win-kpi-pill tnum"><span class="kpi-dot lilac"></span> Ajustes en vivo sincronizados</span>
+                    <span class="win-kpi-pill"><span class="kpi-dot lilac"></span><span data-i18n="set_pill">Wi-Fi · Bluetooth · ROMs · Temas</span></span>
                 </div>
 
-                <div class="cos-settings-split">
-                    <div class="cos-window-card settings-sidebar-card">
-                        <div class="set-nav-item active"><span class="set-bar cyan"></span> Apariencia y Sonido</div>
-                        <div class="set-nav-item"><span class="set-bar lilac"></span> Conectividad y Wi-Fi</div>
-                        <div class="set-nav-item"><span class="set-bar amber"></span> Biblioteca y Scraper</div>
-                        <div class="set-nav-item"><span class="set-bar emerald"></span> Sistema (v1.1.6)</div>
+                <div class="cos-window-card settings-main-card">
+                    <div class="setting-row-control">
+                        <div>
+                            <strong data-i18n="set_dark_t">Modo Oscuro (CosPalettes.Dark)</strong>
+                            <p data-i18n="set_dark_d">Alterna entre el lienzo claro Aurora y carbón mate.</p>
+                        </div>
+                        <button type="button" class="aurora-switch" id="settingsDarkSwitch" aria-label="Modo oscuro"><span class="aurora-switch-knob"></span></button>
                     </div>
-
-                    <div class="cos-window-card settings-main-card">
-                        <div class="setting-row-control">
-                            <div>
-                                <strong>Modo Oscuro (CosPalettes.Dark)</strong>
-                                <p>Alterna entre el lienzo claro Aurora (#EEF1F5) y carbón mate (#101216).</p>
-                            </div>
-                            <button type="button" class="aurora-switch" id="settingsDarkSwitch" aria-label="Alternar modo oscuro">
-                                <span class="aurora-switch-knob"></span>
-                            </button>
+                    <div class="setting-row-control">
+                        <div>
+                            <strong data-i18n="set_sfx_t">Sonidos de Interfaz</strong>
+                            <p data-i18n="set_sfx_d">Audio táctil de COS Launcher al navegar.</p>
                         </div>
-
-                        <div class="setting-row-control">
-                            <div>
-                                <strong>Efectos de Sonido de Interfaz</strong>
-                                <p>Retroalimentación sonora al navegar por el dock, filtros y botones.</p>
-                            </div>
-                            <button type="button" class="aurora-switch on" id="settingsSfxSwitch" aria-label="Alternar sonidos">
-                                <span class="aurora-switch-knob"></span>
-                            </button>
+                        <button type="button" class="aurora-switch on" id="settingsSfxSwitch" aria-label="Sonidos"><span class="aurora-switch-knob"></span></button>
+                    </div>
+                    <div class="setting-row-control">
+                        <div>
+                            <strong data-i18n="set_lang_t">Idioma de Pantalla</strong>
+                            <p data-i18n="set_lang_d">Español e Inglés en tiempo real.</p>
                         </div>
-
-                        <div class="setting-row-control">
-                            <div>
-                                <strong>Idioma de la Interfaz</strong>
-                                <p>Cambia instantáneamente entre Español e English.</p>
-                            </div>
-                            <button type="button" class="btn btn-secondary btn-sm" id="settingsLangBtn">ES / EN</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="settingsLangBtn">ES / EN</button>
+                    </div>
+                    <div class="setting-row-control">
+                        <div>
+                            <strong data-i18n="set_shot_t">Vista real dentro de la app</strong>
+                            <p data-i18n="set_shot_d">Explora la captura oficial de Ajustes de Consola.</p>
                         </div>
-
-                        <div class="setting-row-control">
-                            <div>
-                                <strong>Captura real de Configuración en Android</strong>
-                                <p>Pulsa para ver el menú real dentro de COS Launcher.</p>
-                            </div>
-                            <button type="button" class="btn btn-primary btn-sm" data-lightbox-src="img/cos_settings_new.jpg" data-lightbox-alt="COS Launcher — Configuración">
-                                <i class="fa-solid fa-expand"></i> Ver captura
-                            </button>
-                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" data-lightbox-src="img/cos_settings_new.jpg" data-lightbox-alt="COS Launcher — Configuración">
+                            <i class="fa-solid fa-expand"></i> <span data-i18n="zoom_hint">Ampliar</span>
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             VIEW 7: INFORMACIÓN COMPLETA ("i" Dock Tab: info)
+             VIEW 7: INFORMACIÓN ("i" Dock Tab: Concise Personal + Technical Info)
              ================================================================== -->
         <section class="cos-view-panel" id="view-info" data-view-panel="info" aria-hidden="true">
             <div class="container view-container">
                 <div class="view-hero-bar">
                     <div class="view-hero-left">
-                        <span data-cos-sticker="info" data-size="42"></span>
+                        <span data-cos-sticker="info" data-size="40"></span>
                         <div>
-                            <span class="view-kicker">ESPECIFICACIONES · FAQ · CONTACTO</span>
+                            <span class="view-kicker" data-i18n="info_kicker">ACERCA DE · ESPECIFICACIONES · CONTACTO</span>
                             <h2 data-i18n="tab_info_h">Información de COS Launcher</h2>
                         </div>
                     </div>
-                    <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span> v1.1.6 · Build 36 · Android 9.0+</span>
+                    <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span> v1.1.6 · Android 9.0+</span>
                 </div>
 
-                <!-- Summary KPI Cards -->
                 <div class="info-summary-grid">
                     <div class="cos-window-card info-mini-card">
-                        <img src="app_icon.png" alt="COS Launcher" class="info-app-avatar">
+                        <img src="app_icon.png?v=7" alt="COS Launcher" class="info-app-avatar">
                         <div>
                             <strong>COS Launcher (Conceptual OS)</strong>
-                            <p class="tnum">Paquete: <code>com.austin.conceptualos</code> · Gratis y 0 anuncios.</p>
+                            <p class="tnum" data-i18n="info_c1_d">Frontend Android nativo · Gratis y 0 anuncios.</p>
                         </div>
                     </div>
-
                     <div class="cos-window-card info-mini-card">
-                        <span data-cos-sticker="console" data-size="40"></span>
+                        <span data-cos-sticker="console" data-size="36"></span>
                         <div>
-                            <strong>Arquitectura Android Nativa</strong>
-                            <p>Jetpack Compose + Kotlin · OpenGL / DotGrid optimizado a 60 FPS.</p>
+                            <strong data-i18n="info_c2_t">+25 Plataformas Soportadas</strong>
+                            <p data-i18n="info_c2_d">Android, PS2, PSP, GBA, N64, GC, Wii, Dreamcast y más.</p>
                         </div>
                     </div>
-
                     <div class="cos-window-card info-mini-card">
-                        <span data-cos-sticker="scraper" data-size="40"></span>
+                        <span data-cos-sticker="scraper" data-size="36"></span>
                         <div>
-                            <strong>Privacidad y Cero Anuncios</strong>
-                            <p>Sin rastreadores publicitarios. Tus ROMs y rutas permanecen locales.</p>
+                            <strong data-i18n="info_c3_t">Privacidad Total</strong>
+                            <p data-i18n="info_c3_d">Cero rastreadores ni publicidad; tus ROMs permanecen locales.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Settings-style FAQ Accordion -->
-                <div class="settings-card" style="margin-top: 24px;">
-                    <div class="faq-row open">
-                        <button type="button" class="faq-trigger" aria-expanded="true">
-                            <span class="faq-trigger-left">
-                                <span class="faq-bar accent-cyan"></span>
-                                <span class="faq-q" data-i18n="faq_q1">¿Qué dispositivos Android son compatibles?</span>
-                            </span>
-                            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                        </button>
-                        <div class="faq-body">
-                            <div class="faq-body-inner">
-                                <p data-i18n="faq_a1">Funciona desde Android 9.0 en adelante. Está optimizado para consolas portátiles Android, smartphones, tablets y Android TV.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-row">
-                        <button type="button" class="faq-trigger" aria-expanded="false">
-                            <span class="faq-trigger-left">
-                                <span class="faq-bar accent-violet"></span>
-                                <span class="faq-q" data-i18n="faq_q2">¿Incluye juegos o emuladores preinstalados?</span>
-                            </span>
-                            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                        </button>
-                        <div class="faq-body">
-                            <div class="faq-body-inner">
-                                <p data-i18n="faq_a2">No. COS Launcher es una interfaz visual (frontend) que organiza tus propios emuladores y juegos legalmente adquiridos con carátulas HD y lanzamiento directo.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-row">
-                        <button type="button" class="faq-trigger" aria-expanded="false">
-                            <span class="faq-trigger-left">
-                                <span class="faq-bar accent-amber"></span>
-                                <span class="faq-q" data-i18n="faq_q3">¿Es gratis o requiere suscripción?</span>
-                            </span>
-                            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                        </button>
-                        <div class="faq-body">
-                            <div class="faq-body-inner">
-                                <p data-i18n="faq_a3">Es 100% gratis y sin anuncios con juegos ilimitados, scraping, overlay y hasta 2 consolas. Si deseas agregar más de 2 consolas, existe un pago único de $1.50 USD sin suscripciones.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-row">
-                        <button type="button" class="faq-trigger" aria-expanded="false">
-                            <span class="faq-trigger-left">
-                                <span class="faq-bar accent-emerald"></span>
-                                <span class="faq-q" data-i18n="faq_q4">¿Cómo se descargan las portadas y metadatos?</span>
-                            </span>
-                            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                        </button>
-                        <div class="faq-body">
-                            <div class="faq-body-inner">
-                                <p data-i18n="faq_a4">Puedes conectar tus cuentas y claves API de ScreenScraper y SteamGridDB directamente desde los ajustes para descargar iconos HD, banners y detalles automáticamente.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-row">
-                        <button type="button" class="faq-trigger" aria-expanded="false">
-                            <span class="faq-trigger-left">
-                                <span class="faq-bar accent-cyan"></span>
-                                <span class="faq-q" data-i18n="faq_q5">¿Cómo funciona RetroAchievements?</span>
-                            </span>
-                            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                        </button>
-                        <div class="faq-body">
-                            <div class="faq-body-inner">
-                                <p data-i18n="faq_a5">Solo vincula tu cuenta desde la app. COS Launcher usa el motor oficial rcheevos para mostrar tu avance en el menú y consultar logros desde COS HUB durante la partida.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Support / Community Card -->
-                <div class="support-card" style="margin-top: 24px;">
+                <div class="support-card compact-support" style="margin-top: 20px;">
                     <div class="support-copy">
-                        <h3 data-i18n="support_title">Desarrollo independiente, sin anuncios.</h3>
-                        <p data-i18n="support_desc">
-                            COS Launcher está creado con dedicación por Austin González en Costa Rica para ofrecer una experiencia de consola ligera y cuidada.
-                        </p>
+                        <h3 data-i18n="support_title">Proyecto independiente hecho en Costa Rica.</h3>
+                        <p data-i18n="support_desc">Creado con dedicación por Austin González para una experiencia de consola ligera y sin anuncios.</p>
                     </div>
                     <div class="support-actions">
-                        <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="btn-kofi">
-                            <i class="fa-solid fa-mug-hot"></i>
-                            <span data-i18n="support_kofi">Apoyar en Ko-fi</span>
-                        </a>
-                        <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="social-pill">
-                            <i class="fa-brands fa-youtube"></i>
-                            <span data-i18n="support_yt">YouTube</span>
-                        </a>
-                        <a href="mailto:conceptualos.dev@gmail.com" class="social-pill">
-                            <i class="fa-regular fa-envelope"></i>
-                            <span>Email</span>
-                        </a>
+                        <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="btn-kofi"><i class="fa-solid fa-mug-hot"></i> <span data-i18n="support_kofi">Apoyar en Ko-fi</span></a>
+                        <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="social-pill"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
+                        <a href="mailto:conceptualos.dev@gmail.com" class="social-pill"><i class="fa-regular fa-envelope"></i> <span>Email</span></a>
                     </div>
                 </div>
             </div>
@@ -1286,72 +853,42 @@
         <div class="container">
             <div class="footer-inner">
                 <span data-i18n="footer_rights">© 2026 COS Launcher.</span>
-
-                <a href="mailto:conceptualos.dev@gmail.com" class="footer-email">
-                    <i class="fa-regular fa-envelope"></i> conceptualos.dev@gmail.com
-                </a>
-
+                <a href="mailto:conceptualos.dev@gmail.com" class="footer-email"><i class="fa-regular fa-envelope"></i> conceptualos.dev@gmail.com</a>
                 <span class="footer-author">
-                    <span data-i18n="footer_dev">Desarrollado por</span>
-                    <strong>Austin González</strong>
-                    <svg width="18" height="12" viewBox="0 0 6 4" xmlns="http://www.w3.org/2000/svg" aria-label="Costa Rica">
-                        <rect width="6" height="4" fill="#002B7F" />
-                        <rect y="0.667" width="6" height="2.667" fill="#FFFFFF" />
-                        <rect y="1.333" width="6" height="1.333" fill="#CE1126" />
-                    </svg>
+                    <span data-i18n="footer_dev">Desarrollado por</span> <strong>Austin González</strong>
+                    <svg width="18" height="12" viewBox="0 0 6 4" xmlns="http://www.w3.org/2000/svg" aria-label="Costa Rica"><rect width="6" height="4" fill="#002B7F"/><rect y="0.667" width="6" height="2.667" fill="#FFFFFF"/><rect y="1.333" width="6" height="1.333" fill="#CE1126"/></svg>
                 </span>
             </div>
         </div>
     </footer>
 
-    <!-- ======================================================================
-         PERSISTENT FLOATING BOTTOM COS LAUNCHER DOCK BAR (App-Synced Navigation)
-         ====================================================================== -->
-    <nav class="cos-fixed-dock-wrap" aria-label="Barra inferior de navegación COS Launcher">
+    <!-- Persistent Floating Bottom COS Launcher Dock Bar -->
+    <nav class="cos-fixed-dock-wrap" aria-label="Barra inferior COS Launcher">
         <div class="cos-dock-tooltip" id="cosDockTooltip" aria-hidden="true">Inicio</div>
         <div class="cos-fixed-dock-pill" id="cosBottomDock" role="tablist">
-            <button type="button" class="cos-dock-tab active" role="tab" aria-selected="true" data-dock-target="home" data-label-es="Inicio" data-label-en="Home" title="Inicio">
-                <span data-cos-sticker="home" data-size="30"></span>
-            </button>
+            <button type="button" class="cos-dock-tab active" role="tab" aria-selected="true" data-dock-target="home" data-label-es="Inicio" data-label-en="Home" title="Inicio"><span data-cos-sticker="home" data-size="28"></span></button>
             <span class="cos-dock-sep" aria-hidden="true"></span>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="news" data-label-es="Novedades RSS" data-label-en="RSS News" title="Novedades RSS">
-                <span data-cos-sticker="news" data-size="30"></span>
-            </button>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="store" data-label-es="COS Store" data-label-en="COS Store" title="COS Store">
-                <span data-cos-sticker="store" data-size="30"></span>
-            </button>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="gallery" data-label-es="Galería" data-label-en="Gallery" title="Galería">
-                <span data-cos-sticker="gallery" data-size="30"></span>
-            </button>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="gamepad" data-label-es="Mandos" data-label-en="Gamepad" title="Mandos">
-                <span data-cos-sticker="gamepad" data-size="30"></span>
-            </button>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="achievements" data-label-es="Logros" data-label-en="Trophies" title="Logros">
-                <span data-cos-sticker="achievements" data-size="30"></span>
-            </button>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="settings" data-label-es="Ajustes" data-label-en="Settings" title="Ajustes">
-                <span data-cos-sticker="settings" data-size="30"></span>
-            </button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="news" data-label-es="Novedades" data-label-en="News" title="Novedades"><span data-cos-sticker="news" data-size="28"></span></button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="store" data-label-es="Tienda" data-label-en="Store" title="Tienda"><span data-cos-sticker="store" data-size="28"></span></button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="gallery" data-label-es="Galería" data-label-en="Gallery" title="Galería"><span data-cos-sticker="gallery" data-size="28"></span></button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="gamepad" data-label-es="Mandos" data-label-en="Gamepad" title="Mandos"><span data-cos-sticker="gamepad" data-size="28"></span></button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="achievements" data-label-es="Logros" data-label-en="Trophies" title="Logros"><span data-cos-sticker="achievements" data-size="28"></span></button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="settings" data-label-es="Ajustes" data-label-en="Settings" title="Ajustes"><span data-cos-sticker="settings" data-size="28"></span></button>
             <span class="cos-dock-sep" aria-hidden="true"></span>
-            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="info" data-label-es="Información" data-label-en="Information" title="Información">
-                <span data-cos-sticker="info" data-size="30"></span>
-            </button>
+            <button type="button" class="cos-dock-tab" role="tab" aria-selected="false" data-dock-target="info" data-label-es="Información" data-label-en="Info" title="Información"><span data-cos-sticker="info" data-size="28"></span></button>
         </div>
     </nav>
 
     <!-- Lightbox Modal -->
     <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vista ampliada">
         <div class="lightbox-frame">
-            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
             <img id="lightboxImg" src="" alt="COS Launcher captura ampliada">
         </div>
     </div>
 
-    <!-- Three.js + App-Synced Redesign Engine -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.min.js" defer></script>
-    <script src="cos-redesign.js?v=6.0.0" defer></script>
+    <script src="cos-redesign.js?v=7.0.0" defer></script>
 </body>
 
 </html>
