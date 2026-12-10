@@ -1344,13 +1344,20 @@
 
             if (tabRect.width === 0 || pillRect.width === 0) return;
 
-            const ringSize = tabRect.height + 6;
-            const leftOffset = (tabRect.left - pillRect.left) - 3;
-            const topOffset = (tabRect.top - pillRect.top) - 3;
+            // Halo padding alrededor del botón (6px extra de diámetro)
+            const ringSize = tabRect.width + 6;
 
-            ring.style.width = `${ringSize}px`;
-            ring.style.height = `${ringSize}px`;
-            ring.style.transform = `translate3d(${leftOffset.toFixed(1)}px, ${topOffset.toFixed(1)}px, 0)`;
+            // Coordenadas de centro exacto del botón con respecto a la cápsula dock
+            const tabCenterX = (tabRect.left - pillRect.left) + tabRect.width / 2;
+            const tabCenterY = (tabRect.top - pillRect.top) + tabRect.height / 2;
+
+            // Posición de esquina superior izquierda del anillo centrado
+            const ringLeft = tabCenterX - ringSize / 2;
+            const ringTop = tabCenterY - ringSize / 2;
+
+            ring.style.width = `${ringSize.toFixed(1)}px`;
+            ring.style.height = `${ringSize.toFixed(1)}px`;
+            ring.style.transform = `translate3d(${ringLeft.toFixed(1)}px, ${ringTop.toFixed(1)}px, 0)`;
         };
 
         const switchView = (targetId, playSound = true) => {
