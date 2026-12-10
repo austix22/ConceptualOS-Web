@@ -1548,6 +1548,229 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     text-align: left;
 }
 
+/* Home Showcase Section (Features Split + Specs Grid + Diagram Bar) */
+.home-showcase-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 36px;
+}
+
+.home-features-split {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.features-intro-col {
+    text-align: left;
+}
+
+.features-main-title {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 12px 0 16px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.features-desc {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.features-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.feat-badge-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass-strong);
+    border: 1px solid var(--border-glass);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.features-list-card {
+    padding: 28px 32px;
+    text-align: left;
+}
+
+.card-section-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.feat-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.features-list strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+}
+
+.features-list p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 4 Specs Cards Grid */
+.home-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.spec-card {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.spec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.spec-tag-pill {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.spec-tag-pill.sky { background: rgba(14, 165, 233, 0.12); color: var(--accent-deep); }
+.spec-tag-pill.orange { background: rgba(249, 115, 22, 0.12); color: #EA580C; }
+.spec-tag-pill.gold { background: rgba(245, 158, 11, 0.12); color: #D97706; }
+.spec-tag-pill.emerald { background: rgba(16, 185, 129, 0.12); color: #059669; }
+
+.spec-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.spec-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.spec-credits-bar {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+/* Home Diagram KPI Bar */
+.home-diagram-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+}
+
+.diagram-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.diagram-kpi {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.diagram-lbl {
+    font-size: 0.80rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.diagram-lbl i {
+    color: var(--accent-mid);
+}
+
+.diagram-sep {
+    width: 1px;
+    height: 32px;
+    background: var(--border-subtle);
+}
+
+@media (max-width: 900px) {
+    .home-features-split,
+    .home-specs-grid {
+        grid-template-columns: 1fr;
+    }
+    .home-diagram-bar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .diagram-sep { display: none; }
+}
+
 .download-mini-card {
     display: flex;
     flex-direction: column;

@@ -205,316 +205,133 @@
                         </div>
                     </div>
 
-                    <!-- Centralized Expandable Feature Stack (Compact by default, fluid animated expansion) -->
-                    <div class="cos-expand-stack" id="cosExpandStack">
+                    <!-- Features & Tech Architecture Showcase (Replaces old Expandables Stack) -->
+                    <div class="home-showcase-block" id="cosExpandStack">
 
-                        <!-- EXPANDABLE 1: Biblioteca 3D Coverflow + Scraper HD -->
-                        <article class="cos-expand-card" data-expand-card>
-                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
-                                <div class="expand-trigger-left">
-                                    <span data-cos-sticker="scraper" data-size="34"></span>
-                                    <div>
-                                        <h3 data-i18n="exp_lib_t">Biblioteca 3D & Scraper HD</h3>
-                                        <p data-i18n="exp_lib_s">Carrusel 3D, XMB y carátulas automáticas desde ScreenScraper y SteamGridDB</p>
-                                    </div>
-                                </div>
-                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </button>
-                            <div class="cos-expand-body">
-                                <div class="cos-expand-inner">
-                                    <div class="coverflow-stage compact-cf">
-                                        <div class="coverflow-viewport" id="coverflowViewport">
-                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #0EA5E9, #2563EB);"
-                                                data-title="Super Mario Bros. 3"
-                                                data-console="NES · 8-Bit"
-                                                data-scraper="ScreenScraper HD"
-                                                data-hlb="HLB ~5h">
-                                                <span class="tile-console-pill">NES</span>
-                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-star"></i></div>
-                                                <div class="tile-meta"><strong>Super Mario 3</strong><span>Plataformas</span></div>
-                                            </div>
-                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #F59E0B, #EA580C);"
-                                                data-title="Pokémon Eevee"
-                                                data-console="NSW · Portátil"
-                                                data-scraper="SteamGridDB"
-                                                data-hlb="HLB ~26h">
-                                                <span class="tile-console-pill">NSW</span>
-                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-bolt"></i></div>
-                                                <div class="tile-meta"><strong>Pokémon Eevee</strong><span>Aventura</span></div>
-                                            </div>
-                                            <div class="coverflow-tile active" style="--tile-bg: linear-gradient(145deg, #10B981, #0369A1);"
-                                                data-title="AM2R: Return of Samus"
-                                                data-console="Android Native Port"
-                                                data-scraper="SteamGridDB + RA"
-                                                data-hlb="HLB ~7h">
-                                                <span class="tile-console-pill">AND</span>
-                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-rocket"></i></div>
-                                                <div class="tile-meta"><strong>AM2R</strong><span>Metroidvania</span></div>
-                                            </div>
-                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #6366F1, #312E81);"
-                                                data-title="Metroid Fusion"
-                                                data-console="GBA · Portátil"
-                                                data-scraper="ScreenScraper HD"
-                                                data-hlb="HLB ~5.5h">
-                                                <span class="tile-console-pill">GBA</span>
-                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-shield-halved"></i></div>
-                                                <div class="tile-meta"><strong>Metroid Fusion</strong><span>32 logros</span></div>
-                                            </div>
-                                            <div class="coverflow-tile" style="--tile-bg: linear-gradient(145deg, #EC4899, #9333EA);"
-                                                data-title="Mega Man X4"
-                                                data-console="PSX · 32-Bit"
-                                                data-scraper="ScreenScraper HD"
-                                                data-hlb="HLB ~4h">
-                                                <span class="tile-console-pill">PSX</span>
-                                                <div class="tile-artwork-emblem"><i class="fa-solid fa-jet-fighter"></i></div>
-                                                <div class="tile-meta"><strong>Mega Man X4</strong><span>Acción</span></div>
-                                            </div>
-                                        </div>
-
-                                        <div class="coverflow-hud">
-                                            <div class="coverflow-title-pill">
-                                                <span data-cos-sticker="play" data-size="20"></span>
-                                                <span id="cfActiveTitle">AM2R: Return of Samus</span>
-                                            </div>
-                                            <div class="coverflow-controls">
-                                                <button type="button" class="coverflow-arrow-btn" id="cfPrevBtn" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                                                <span class="hud-chip"><span data-cos-sticker="console" data-size="16"></span><span id="cfConsoleMeta">Android Native Port</span></span>
-                                                <span class="hud-chip"><span data-cos-sticker="scraper" data-size="16"></span><span id="cfScraperMeta">SteamGridDB + RA</span></span>
-                                                <span class="hud-chip tnum"><i class="fa-regular fa-clock" style="color:var(--accent-mid);"></i><span id="cfHlbMeta">HLB ~7h</span></span>
-                                                <button type="button" class="coverflow-arrow-btn" id="cfNextBtn" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <!-- Split 1: Left Intro / Right System Capabilities List -->
+                        <div class="home-features-split">
+                            <div class="features-intro-col">
+                                <span class="view-kicker"><i class="fa-solid fa-microchip"></i> <span data-i18n="feat_kicker">CARACTERÍSTICAS DE LA APP</span></span>
+                                <h2 class="features-main-title" data-i18n="feat_title">Transforma tu Android en una consola pura.</h2>
+                                <p class="features-desc" data-i18n="feat_desc">
+                                    COS Launcher es un frontend nativo de alto rendimiento desarrollado en Kotlin y Jetpack Compose. Diseñado específicamente para portátiles Android, consolas dedicadas y Smart TVs con navegación nativa por mando.
+                                </p>
+                                <div class="features-badge-row">
+                                    <span class="feat-badge-chip"><i class="fa-solid fa-bolt"></i> 60 / 120 FPS</span>
+                                    <span class="feat-badge-chip"><i class="fa-solid fa-shield-halved"></i> 0 Anuncios</span>
+                                    <span class="feat-badge-chip"><i class="fa-solid fa-gamepad"></i> 100% Gamepad</span>
                                 </div>
                             </div>
-                        </article>
 
-                        <!-- EXPANDABLE 2: Panel Rápido COS HUB + Audio BGM Real -->
-                        <article class="cos-expand-card" data-expand-card>
-                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
-                                <div class="expand-trigger-left">
-                                    <span data-cos-sticker="overlay" data-size="34"></span>
-                                    <div>
-                                        <h3 data-i18n="exp_hub_t">Panel Rápido · COS HUB</h3>
-                                        <p data-i18n="exp_hub_s">Controla volumen, brillo, logros, música BGM, notas y temperaturas sobre cualquier juego</p>
-                                    </div>
+                            <div class="cos-window-card features-list-card">
+                                <h3 class="card-section-title" data-i18n="feat_list_h">Capacidades del Sistema</h3>
+                                <ul class="features-list">
+                                    <li>
+                                        <div class="feat-icon-box cyan"><span data-cos-sticker="scraper" data-size="24"></span></div>
+                                        <div>
+                                            <strong data-i18n="fl_1_t">Carátulas HD Multi-Fuente</strong>
+                                            <p data-i18n="fl_1_d">Conexión directa con ScreenScraper, SteamGridDB, IGDB e iiDB.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="feat-icon-box orange"><span data-cos-sticker="store" data-size="24"></span></div>
+                                        <div>
+                                            <strong data-i18n="fl_2_t">Panel Rápido COS HUB & SoundBytes</strong>
+                                            <p data-i18n="fl_2_d">Ajustes de brillo, volumen, notas y SoundBytes sobre cualquier juego.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="feat-icon-box gold"><span data-cos-sticker="achievements" data-size="24"></span></div>
+                                        <div>
+                                            <strong data-i18n="fl_3_t">RetroAchievements & rcheevos</strong>
+                                            <p data-i18n="fl_3_d">Sincronización en tiempo real de trofeos y progreso Hardcore.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="feat-icon-box green"><span data-cos-sticker="gamepad" data-size="24"></span></div>
+                                        <div>
+                                            <strong data-i18n="fl_4_t">Control Nivel Consola (XInput)</strong>
+                                            <p data-i18n="fl_4_d">Navegación fluida sin necesidad de tocar la pantalla táctil.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 4 Tech & Integration Specs Cards with API Credits -->
+                        <div class="home-specs-grid">
+                            <div class="cos-window-card spec-card">
+                                <div class="spec-head">
+                                    <span data-cos-sticker="scraper" data-size="32"></span>
+                                    <span class="spec-tag-pill sky">APIs & METADATOS</span>
                                 </div>
-                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </button>
-                            <div class="cos-expand-body">
-                                <div class="cos-expand-inner">
-                                    <div class="hub-3d-layout compact-hub">
-                                        <div class="hub-perspective-stage">
-                                            <div class="hub-3d-window" id="hub3DWindow">
-                                                <div class="hub-topbar">
-                                                    <div class="hub-brand-row">
-                                                        <span data-cos-sticker="overlay" data-size="24"></span>
-                                                        <span>COS HUB</span>
-                                                    </div>
-                                                    <div class="hub-tabs-bar" role="tablist">
-                                                        <button type="button" class="hub-tab-btn active" data-hub-tab="playing" title="Playing"><span data-cos-sticker="play" data-size="18"></span></button>
-                                                        <button type="button" class="hub-tab-btn" data-hub-tab="tools" title="Tools"><span data-cos-sticker="volume" data-size="18"></span></button>
-                                                        <button type="button" class="hub-tab-btn" data-hub-tab="music" title="BGM"><span data-cos-sticker="music" data-size="18"></span></button>
-                                                        <button type="button" class="hub-tab-btn" data-hub-tab="hardware" title="Stats"><span data-cos-sticker="console" data-size="18"></span></button>
-                                                    </div>
-                                                </div>
-
-                                                <div class="hub-viewport">
-                                                    <div class="hub-panel active" data-hub-panel="playing">
-                                                        <div class="hub-now-playing">
-                                                            <img src="img/cos_home_new.jpg" alt="COS HUB" class="hub-game-thumb">
-                                                            <div>
-                                                                <span class="hub-pill-tag" data-i18n="hub_playing_tag">JUGANDO AHORA</span>
-                                                                <h3 class="hub-game-name">AM2R: Return of Samus</h3>
-                                                                <p class="hub-game-sub" data-i18n="hub_playing_sub">RetroAchievements activo · 25 / 50 logros</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hub-panel" data-hub-panel="tools">
-                                                        <div class="hub-tools-grid">
-                                                            <div class="hub-tool-box">
-                                                                <div class="hub-tool-head"><span><i class="fa-solid fa-volume-high" style="color:#38BDF8;"></i> <span data-i18n="hub_vol">Volumen</span></span><span class="tnum" id="hubVolText">75%</span></div>
-                                                                <input type="range" class="aurora-range" id="hubVolRange" min="0" max="100" value="75">
-                                                            </div>
-                                                            <div class="hub-tool-box">
-                                                                <div class="hub-tool-head"><span><i class="fa-solid fa-sun" style="color:#FBBF24;"></i> <span data-i18n="hub_bright">Brillo</span></span><span class="tnum" id="hubBrightText">85%</span></div>
-                                                                <input type="range" class="aurora-range" id="hubBrightRange" min="5" max="100" value="85">
-                                                            </div>
-                                                            <div class="hub-tool-box">
-                                                                <button type="button" class="hub-dnd-toggle" id="hubDndBtn" aria-pressed="true">
-                                                                    <div><div style="font-weight:800; font-size:0.84rem;" data-i18n="hub_dnd">No molestar</div></div>
-                                                                    <div class="aurora-switch on" id="hubDndSwitch"><span class="aurora-switch-knob"></span></div>
-                                                                </button>
-                                                            </div>
-                                                            <div class="hub-tool-box">
-                                                                <input type="text" class="hub-note-input" data-i18n-val="hub_note_ph" value="Notas rápidas en partida..." aria-label="Notas">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="hub-panel" data-hub-panel="music">
-                                                        <div class="hub-music-box">
-                                                            <audio id="hubBgmAudio" src="m4a/cos_launcher_background.m4a" preload="metadata"></audio>
-                                                            <div class="hub-music-row">
-                                                                <div>
-                                                                    <span class="hub-pill-tag" data-i18n="hub_bgm_tag">MÚSICA AMBIENTAL</span>
-                                                                    <h3 class="hub-game-name" style="margin:0;">COS Soundtrack</h3>
-                                                                    <span class="tnum" id="hubMusicTime" style="font-size:0.78rem; color:#94A3B8; font-weight:700;">00:00 / 00:00</span>
-                                                                </div>
-                                                                <button type="button" class="hub-play-circle" id="hubMusicPlayBtn" aria-label="Play BGM"><i class="fa-solid fa-play" id="hubMusicIcon"></i></button>
-                                                            </div>
-                                                            <input type="range" class="aurora-range" id="hubMusicSeek" min="0" max="100" value="0">
-                                                        </div>
-                                                    </div>
-                                                    <div class="hub-panel" data-hub-panel="hardware">
-                                                        <div class="hub-hw-grid">
-                                                            <div class="hub-hw-stat"><small>CPU</small><strong class="tnum">42 °C</strong></div>
-                                                            <div class="hub-hw-stat"><small data-i18n="hub_bat">Batería</small><strong class="tnum">34 °C · 76%</strong></div>
-                                                            <div class="hub-hw-stat"><small data-i18n="hub_pad">Mando</small><strong class="tnum" style="color:#4ADE80;">85%</strong></div>
-                                                            <div class="hub-hw-stat"><small>RAM</small><strong class="tnum">4.5 GB</strong></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="hub-copy-list">
-                                            <div class="hub-feature-line active" data-hub-jump="playing" role="button" tabindex="0">
-                                                <span data-cos-sticker="play" data-size="26"></span>
-                                                <div><h4 data-i18n="hub_f1_t">Jugando ahora & Logros</h4><p data-i18n="hub_f1_d">Consulta logros de RetroAchievements sin cerrar el emulador.</p></div>
-                                            </div>
-                                            <div class="hub-feature-line" data-hub-jump="tools" role="button" tabindex="0">
-                                                <span data-cos-sticker="brightness" data-size="26"></span>
-                                                <div><h4 data-i18n="hub_f2_t">Brillo, Volumen y Notas</h4><p data-i18n="hub_f2_d">Ajustes instantáneos Aurora sobre la pantalla de juego.</p></div>
-                                            </div>
-                                            <div class="hub-feature-line" data-hub-jump="music" role="button" tabindex="0">
-                                                <span data-cos-sticker="music" data-size="26"></span>
-                                                <div><h4 data-i18n="hub_f3_t">Reproductor BGM y Telemetría</h4><p data-i18n="hub_f3_d">Banda sonora ambiental más temperaturas en vivo.</p></div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <h3>Raspado HD Multi-Fuente</h3>
+                                <p>Descarga portadas 3D, títulos y metadatos oficiales en segundos gracias a la integración con APIs externas.</p>
+                                <div class="spec-credits-bar">
+                                    <small><i class="fa-solid fa-heart" style="color:#EF4444;"></i> Créditos: <strong>ScreenScraper</strong> · <strong>SteamGridDB</strong> · <strong>IGDB</strong> · <strong>iiDB</strong></small>
                                 </div>
                             </div>
-                        </article>
 
-                        <!-- EXPANDABLE 3: Estadísticas 2D (Columnas + Diagrama Circular) -->
-                        <article class="cos-expand-card" data-expand-card id="estadisticasCard">
-                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
-                                <div class="expand-trigger-left">
-                                    <span data-cos-sticker="achievements" data-size="34"></span>
-                                    <div>
-                                        <h3 data-i18n="exp_stats_t">Estadísticas & Diagramas 2D</h3>
-                                        <p data-i18n="exp_stats_s">Gráfica interactiva por columnas, diagrama circular de sistemas y medidores de rendimiento</p>
-                                    </div>
+                            <div class="cos-window-card spec-card">
+                                <div class="spec-head">
+                                    <span data-cos-sticker="store" data-size="32"></span>
+                                    <span class="spec-tag-pill orange">OVERLAY IN-GAME</span>
                                 </div>
-                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </button>
-                            <div class="cos-expand-body">
-                                <div class="cos-expand-inner">
-                                    <div class="analytics-windows-grid" style="margin-top:0;">
-                                        <!-- 2D Column Chart -->
-                                        <div class="cos-window-card">
-                                            <div class="cos-win-bar">
-                                                <div class="cos-win-title"><span data-cos-sticker="play" data-size="20"></span><span data-i18n="chart_cols_title">Actividad por Columnas</span></div>
-                                                <div class="cos-win-tabs" role="tablist">
-                                                    <button type="button" class="win-pill-tab active" data-chart-mode="week" data-i18n="chart_tab_week">Semana</button>
-                                                    <button type="button" class="win-pill-tab" data-chart-mode="consoles" data-i18n="chart_tab_consoles">Sistemas</button>
-                                                    <button type="button" class="win-pill-tab" data-chart-mode="trophies" data-i18n="chart_tab_trophies">Logros</button>
-                                                </div>
-                                            </div>
-                                            <div class="col-chart-stage">
-                                                <div class="col-chart-tooltip tnum" id="colChartTooltip">...</div>
-                                                <div class="col-chart-grid" id="colChartGrid"></div>
-                                            </div>
-                                            <div class="cos-win-footer">
-                                                <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span><span id="colChartTotal">Total: 21.4 h</span></span>
-                                                <span class="win-kpi-pill tnum"><span class="kpi-dot lilac"></span><span id="colChartAvg">Media: 3.1 h / día</span></span>
-                                            </div>
-                                        </div>
-
-                                        <!-- 2D Multi-Ring Donut + Gauges -->
-                                        <div class="cos-window-card">
-                                            <div class="cos-win-bar">
-                                                <div class="cos-win-title"><span data-cos-sticker="all_apps" data-size="20"></span><span data-i18n="chart_donut_title">Diagrama Circular</span></div>
-                                                <span class="win-live-tag">2D LIVE</span>
-                                            </div>
-                                            <div class="donut-layout">
-                                                <div class="donut-svg-wrap">
-                                                    <svg class="donut-2d-svg" viewBox="0 0 160 160">
-                                                        <defs>
-                                                            <linearGradient id="segSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient>
-                                                            <linearGradient id="segLilac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#7C6CF6"/></linearGradient>
-                                                            <linearGradient id="segMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
-                                                            <linearGradient id="segAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
-                                                        </defs>
-                                                        <circle cx="80" cy="80" r="58" fill="none" stroke="var(--surface-subtle)" stroke-width="18" />
-                                                        <circle class="donut-arc active" data-seg="0" cx="80" cy="80" r="58" fill="none" stroke="url(#segSky)" stroke-width="18" stroke-linecap="round" stroke-dasharray="146 365" stroke-dashoffset="0" />
-                                                        <circle class="donut-arc" data-seg="1" cx="80" cy="80" r="58" fill="none" stroke="url(#segLilac)" stroke-width="18" stroke-linecap="round" stroke-dasharray="94 365" stroke-dashoffset="-155" />
-                                                        <circle class="donut-arc" data-seg="2" cx="80" cy="80" r="58" fill="none" stroke="url(#segMint)" stroke-width="18" stroke-linecap="round" stroke-dasharray="62 365" stroke-dashoffset="-258" />
-                                                        <circle class="donut-arc" data-seg="3" cx="80" cy="80" r="58" fill="none" stroke="url(#segAmber)" stroke-width="18" stroke-linecap="round" stroke-dasharray="36 365" stroke-dashoffset="-328" />
-                                                    </svg>
-                                                    <div class="donut-center-readout">
-                                                        <strong class="tnum" id="donutCenterVal">42%</strong>
-                                                        <span id="donutCenterLbl" data-i18n="leg_emu">Emuladores</span>
-                                                    </div>
-                                                </div>
-                                                <div class="donut-legend">
-                                                    <button type="button" class="donut-legend-row active" data-seg="0" data-pct="42%" data-lbl-key="leg_emu"><span class="leg-dot" style="background:#0EA5E9;"></span><span class="leg-name" data-i18n="leg_emu">Emuladores</span><strong class="tnum">42%</strong></button>
-                                                    <button type="button" class="donut-legend-row" data-seg="1" data-pct="27%" data-lbl-key="leg_nat"><span class="leg-dot" style="background:#7C6CF6;"></span><span class="leg-name" data-i18n="leg_nat">Android Nativos</span><strong class="tnum">27%</strong></button>
-                                                    <button type="button" class="donut-legend-row" data-seg="2" data-pct="19%" data-lbl-key="leg_ports"><span class="leg-dot" style="background:#10B981;"></span><span class="leg-name" data-i18n="leg_ports">Ports & Indie</span><strong class="tnum">19%</strong></button>
-                                                    <button type="button" class="donut-legend-row" data-seg="3" data-pct="12%" data-lbl-key="leg_fav"><span class="leg-dot" style="background:#F59E0B;"></span><span class="leg-name" data-i18n="leg_fav">Favoritos</span><strong class="tnum">12%</strong></button>
-                                                </div>
-                                            </div>
-                                            <div class="mini-gauges-row">
-                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="10"/></svg><div><strong class="tnum">60 FPS</strong><small data-i18n="gauge_ui">Fluidez UI</small></div></div>
-                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#7C6CF6" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="36"/></svg><div><strong class="tnum">~44 MB</strong><small data-i18n="gauge_ram">Huella RAM</small></div></div>
-                                                <div class="mini-gauge-item"><svg viewBox="0 0 56 56" class="mini-gauge-svg"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--surface-subtle)" stroke-width="5.5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#10B981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="0"/></svg><div><strong class="tnum">0 Ads</strong><small data-i18n="gauge_ads">Sin anuncios</small></div></div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <h3>COS HUB & SoundBytes</h3>
+                                <p>Superposición rápida sin pausas para controlar brillo, notas y reproducir paquetes de efectos sonoros táctiles.</p>
+                                <div class="spec-credits-bar">
+                                    <small><i class="fa-solid fa-sliders"></i> Control de Hardware & Audio Táctil</small>
                                 </div>
                             </div>
-                        </article>
 
-                        <!-- EXPANDABLE 4: Descargas Oficiales -->
-                        <article class="cos-expand-card" data-expand-card>
-                            <button type="button" class="cos-expand-trigger" aria-expanded="false">
-                                <div class="expand-trigger-left">
-                                    <span data-cos-sticker="download" data-size="34"></span>
-                                    <div>
-                                        <h3 data-i18n="exp_dl_t">Descargas Oficiales & Live Wallpaper</h3>
-                                        <p data-i18n="exp_dl_s">Google Play Store, COS Store Complements y Conceptual Live Wallpaper sin anuncios</p>
-                                    </div>
+                            <div class="cos-window-card spec-card">
+                                <div class="spec-head">
+                                    <span data-cos-sticker="achievements" data-size="32"></span>
+                                    <span class="spec-tag-pill gold">RCHEEVOS ENGINE</span>
                                 </div>
-                                <span class="expand-pill-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </button>
-                            <div class="cos-expand-body">
-                                <div class="cos-expand-inner">
-                                    <div class="download-grid" style="margin-top:0;">
-                                        <div class="cos-window-card">
-                                            <span class="dl-badge primary"><i class="fa-brands fa-google-play"></i> <span data-i18n="dl1_badge">TIENDA OFICIAL</span></span>
-                                            <h3 class="dl-title" data-i18n="dl1_title">COS Launcher</h3>
-                                            <p class="dl-desc" data-i18n="dl1_desc">Instala y actualiza desde Google Play Store. Hasta 2 consolas gratis; $1.50 USD único opcional para ilimitadas.</p>
-                                            <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="margin-top:12px;">
-                                                <i class="fa-brands fa-google-play"></i> <span data-i18n="dl1_btn">Abrir en Google Play</span>
-                                            </a>
-                                        </div>
-                                        <div class="cos-window-card">
-                                            <span class="dl-badge violet"><span data-cos-sticker="store" data-size="16"></span> <span data-i18n="dl2_badge">PLUGIN OFICIAL</span></span>
-                                            <h3 class="dl-title" data-i18n="dl2_title">COS Store Complements</h3>
-                                            <p class="dl-desc" data-i18n="dl2_desc">Amplía la tienda con paquetes de audio, temas y accesos directos de emuladores.</p>
-                                            <div class="store-dl-btns">
-                                                <a href="https://github.com/austix22/ConceptualOS-Web/releases/download/v1.0.0/COS-Store-Complements.apk" class="btn btn-secondary btn-full">
-                                                    <i class="fa-solid fa-download"></i> <span data-i18n="dl2_btn">Descargar APK</span>
-                                                </a>
-                                                <a href="wallpaper.html" class="btn-soft btn-full" style="justify-content:center;">
-                                                    <span data-i18n="wp_btn">Live Wallpaper</span> <i class="fa-solid fa-arrow-right"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <h3>RetroAchievements Nativo</h3>
+                                <p>Integración en C/Kotlin con el motor rcheevos para desbloquear logros e insignias en modo Hardcore.</p>
+                                <div class="spec-credits-bar">
+                                    <small><i class="fa-solid fa-trophy"></i> rcheevos Core · Hardcore Mode</small>
                                 </div>
                             </div>
-                        </article>
+
+                            <div class="cos-window-card spec-card">
+                                <div class="spec-head">
+                                    <span data-cos-sticker="console" data-size="32"></span>
+                                    <span class="spec-tag-pill emerald">ARQUITECTURA NATIVA</span>
+                                </div>
+                                <h3>Jetpack Compose + Room</h3>
+                                <p>Interfaz declarativa ultra rápida con base de datos local Room. Encendido instantáneo y 0 rastreadores.</p>
+                                <div class="spec-credits-bar">
+                                    <small><i class="fa-brands fa-android"></i> Android Native · 0 Ads · Local DB</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Telemetry & Performance Gauges Diagram Bar -->
+                        <div class="cos-window-card home-diagram-bar">
+                            <div class="diagram-item">
+                                <span class="diagram-kpi">0.2 ms</span>
+                                <span class="diagram-lbl"><i class="fa-solid fa-gamepad"></i> Latencia Mando</span>
+                            </div>
+                            <div class="diagram-sep"></div>
+                            <div class="diagram-item">
+                                <span class="diagram-kpi">60 / 120</span>
+                                <span class="diagram-lbl"><i class="fa-solid fa-bolt"></i> FPS UI Fluida</span>
+                            </div>
+                            <div class="diagram-sep"></div>
+                            <div class="diagram-item">
+                                <span class="diagram-kpi">&lt; 45 MB</span>
+                                <span class="diagram-lbl"><i class="fa-solid fa-microchip"></i> Huella RAM</span>
+                            </div>
+                            <div class="diagram-sep"></div>
+                            <div class="diagram-item">
+                                <span class="diagram-kpi">100%</span>
+                                <span class="diagram-lbl"><i class="fa-solid fa-lock"></i> Privacidad Local</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
