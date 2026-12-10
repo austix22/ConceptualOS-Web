@@ -1920,7 +1920,7 @@
         }
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    const startApp = () => {
         renderCosStickers();
         initCosDotGrid();
         initThreeScene();
@@ -1938,5 +1938,11 @@
         initLightbox();
         applyLanguage(currentLang);
         if (typeof window.__syncSettingsSwitches === 'function') window.__syncSettingsSwitches();
-    });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startApp);
+    } else {
+        startApp();
+    }
 })();
