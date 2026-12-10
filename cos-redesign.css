@@ -1548,71 +1548,84 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     text-align: left;
 }
 
-/* Home Showcase Section (Features Split + Specs Grid + Diagram Bar) */
+/* Home Showcase Section (Widescreen Breakout + Bento Box Design) */
 .home-showcase-block {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    margin-top: 36px;
+    gap: 32px;
+    margin-top: 44px;
+    width: calc(100% + 140px);
+    max-width: 1340px;
+    margin-left: -70px;
+    margin-right: -70px;
 }
 
 .home-features-split {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 32px;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 36px;
     align-items: center;
 }
 
 .features-intro-col {
     text-align: left;
+    padding-right: 12px;
 }
 
 .features-main-title {
-    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-size: clamp(1.8rem, 3.6vw, 2.7rem);
     font-weight: 900;
-    line-height: 1.2;
-    margin: 12px 0 16px;
-    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin: 14px 0 18px;
+    letter-spacing: -0.025em;
     color: var(--text-primary);
 }
 
 .features-desc {
-    font-size: 0.98rem;
-    line-height: 1.6;
+    font-size: 1.02rem;
+    line-height: 1.65;
     color: var(--text-secondary);
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .features-badge-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
 .feat-badge-chip {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 7px 16px;
     border-radius: var(--radius-pill);
     background: var(--surface-glass-strong);
-    border: 1px solid var(--border-glass);
-    font-size: 0.82rem;
+    backdrop-filter: blur(16px);
+    border: 1.5px solid var(--border-glass);
+    font-size: 0.86rem;
     font-weight: 800;
     color: var(--text-primary);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
 }
 
 .features-list-card {
-    padding: 28px 32px;
+    padding: 32px 36px;
     text-align: left;
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(24px);
+    border: 1.5px solid var(--border-glass);
+    border-left: 5px solid var(--accent-mid);
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(14, 165, 233, 0.08);
 }
 
 .card-section-title {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 900;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     color: var(--text-primary);
+    letter-spacing: -0.01em;
 }
 
 .features-list {
@@ -1621,54 +1634,71 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
 }
 
 .features-list li {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
 }
 
 .feat-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     background: var(--surface-subtle);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .features-list strong {
     display: block;
-    font-size: 0.96rem;
+    font-size: 1.02rem;
     font-weight: 800;
     color: var(--text-primary);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 
 .features-list p {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
+    line-height: 1.5;
     margin: 0;
 }
 
-/* 4 Specs Cards Grid */
+/* 4 Specs Bento Box Cards Grid */
 .home-specs-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
     text-align: left;
 }
 
 .spec-card {
-    padding: 24px 28px;
+    padding: 28px 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: 26px;
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid var(--border-glass);
+    transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.spec-card:nth-child(1) { border-top: 4px solid #0EA5E9; }
+.spec-card:nth-child(2) { border-top: 4px solid #EA580C; }
+.spec-card:nth-child(3) { border-top: 4px solid #F59E0B; }
+.spec-card:nth-child(4) { border-top: 4px solid #10B981; }
+
+.spec-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(14, 165, 233, 0.14);
 }
 
 .spec-head {
@@ -1676,40 +1706,41 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .spec-tag-pill {
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: var(--radius-pill);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 900;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
-.spec-tag-pill.sky { background: rgba(14, 165, 233, 0.12); color: var(--accent-deep); }
-.spec-tag-pill.orange { background: rgba(249, 115, 22, 0.12); color: #EA580C; }
-.spec-tag-pill.gold { background: rgba(245, 158, 11, 0.12); color: #D97706; }
-.spec-tag-pill.emerald { background: rgba(16, 185, 129, 0.12); color: #059669; }
+.spec-tag-pill.sky { background: rgba(14, 165, 233, 0.14); color: var(--accent-deep); }
+.spec-tag-pill.orange { background: rgba(249, 115, 22, 0.14); color: #EA580C; }
+.spec-tag-pill.gold { background: rgba(245, 158, 11, 0.14); color: #D97706; }
+.spec-tag-pill.emerald { background: rgba(16, 185, 129, 0.14); color: #059669; }
 
 .spec-card h3 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 900;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
 }
 
 .spec-card p {
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 16px;
+    line-height: 1.55;
+    margin-bottom: 20px;
 }
 
 .spec-credits-bar {
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px solid var(--border-subtle);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 800;
     color: var(--text-muted);
 }
@@ -1719,34 +1750,37 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 20px 24px;
-    border-radius: var(--radius-lg);
+    padding: 24px 36px;
+    border-radius: 26px;
     background: var(--surface-glass-strong);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(24px);
+    border: 1.5px solid var(--border-glass);
+    box-shadow: 0 12px 32px rgba(14, 165, 233, 0.08);
 }
 
 .diagram-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
 }
 
 .diagram-kpi {
-    font-size: 1.45rem;
+    font-size: 1.7rem;
     font-weight: 900;
-    color: var(--text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    background: var(--cos-gradient-h);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .diagram-lbl {
-    font-size: 0.80rem;
+    font-size: 0.84rem;
     font-weight: 800;
     color: var(--text-muted);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .diagram-lbl i {
@@ -1754,9 +1788,18 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
 }
 
 .diagram-sep {
-    width: 1px;
-    height: 32px;
+    width: 1.5px;
+    height: 36px;
     background: var(--border-subtle);
+}
+
+@media (max-width: 1360px) {
+    .home-showcase-block {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
 }
 
 @media (max-width: 900px) {
@@ -1766,7 +1809,7 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
     }
     .home-diagram-bar {
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 20px;
     }
     .diagram-sep { display: none; }
 }
