@@ -888,15 +888,22 @@
             const py = s.ny * b.halfH;
             o.position.set(px, py, s.z);
             o.scale.setScalar(s.scale);
-            o.rotation.set(idx * 0.45, idx * 0.75, idx * 0.3);
-            // Velocidades de rotación aumentadas un pelín (multiplicador 0.45x)
+            // Parámetros de oscilación pendular (para que NUNCA queden volteadas)
             o.userData = {
                 z: s.z,
                 vx: s.vx,
                 vy: s.vy,
-                rotX: (0.25 + (idx % 3) * 0.12) * 0.45,
-                rotY: (0.40 + (idx % 4) * 0.14) * 0.45,
-                rotZ: (0.12 + (idx % 2) * 0.10) * 0.45
+                freqY: 0.9 + (idx % 3) * 0.22,
+                phaseY: idx * 1.2,
+                maxY: 0.60, // Ángulo máximo ~34 grados antes de devolverse
+
+                freqX: 0.7 + (idx % 2) * 0.18,
+                phaseX: idx * 0.8,
+                maxX: 0.30, // Inclinación suave ~17 grados
+
+                freqZ: 0.5 + (idx % 4) * 0.12,
+                phaseZ: idx * 1.0,
+                maxZ: 0.20  // Balanceo lateral ~11 grados
             };
             group.add(o);
             return o;
@@ -912,6 +919,7 @@
         const animate = () => {
             requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.05);
+            const time = clock.getElapsedTime();
 
             for (let i = 0; i < meshes.length; i++) {
                 const m = meshes[i];
@@ -922,15 +930,16 @@
                 m.position.x += d.vx * dt;
                 m.position.y += d.vy * dt;
 
-                // Seamless screen wrapping across the full viewport
+                // Seamless screen wrapping
                 if (m.position.x > b.halfW + pad) m.position.x = -b.halfW - pad;
                 if (m.position.x < -b.halfW - pad) m.position.x = b.halfW + pad;
                 if (m.position.y > b.halfH + pad) m.position.y = -b.halfH - pad;
                 if (m.position.y < -b.halfH - pad) m.position.y = b.halfH + pad;
 
-                m.rotation.x += d.rotX * dt;
-                m.rotation.y += d.rotY * dt;
-                m.rotation.z += d.rotZ * dt;
+                // Oscilación pendular suave (las letras siempre miran al frente y NUNCA se voltean)
+                m.rotation.y = Math.sin(time * d.freqY + d.phaseY) * d.maxY;
+                m.rotation.x = Math.sin(time * d.freqX + d.phaseX) * d.maxX;
+                m.rotation.z = Math.sin(time * d.freqZ + d.phaseZ) * d.maxZ;
             }
             renderer.render(scene, camera);
         };
