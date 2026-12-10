@@ -485,15 +485,15 @@
         const initAudio = () => {
             if (!sndMove) {
                 sndMove = new Audio('m4a/sf_movimiento.wav');
-                sndMove.volume = 0.20;
+                sndMove.volume = 0.22;
             }
             if (!sndOpen) {
                 sndOpen = new Audio('m4a/sf_abrirventanacentral.wav');
-                sndOpen.volume = 0.18;
+                sndOpen.volume = 0.20;
             }
             if (!bgm) {
                 bgm = new Audio('m4a/glassbreeze.wav');
-                bgm.volume = 0.10; // Normalizado al 10% para fondo ambiental sutil sin molestar
+                bgm.volume = 0.12; // Normalizado suave para ambiente continuo
                 bgm.loop = true;
             }
         };
@@ -503,7 +503,7 @@
             bgm.play().then(() => {
                 audioUnlocked = true;
             }).catch(() => {
-                // Bloqueado por el navegador hasta el primer movimiento de usuario
+                // Se desbloqueará al menor movimiento de cursor del usuario
             });
         };
 
@@ -512,12 +512,12 @@
             tryStartBgm();
         };
 
-        // Activación inmediata en cuanto la página se carga
+        // Activación inmediata en cuanto se ejecuta el script
         initAudio();
         tryStartBgm();
 
-        // Escuchadores de desbloqueo instantáneo al menor movimiento/interacción en la pantalla
-        const unlockEvents = ['pointerdown', 'touchstart', 'mousemove', 'scroll', 'keydown', 'wheel'];
+        // Escuchadores de desbloqueo instantáneo al mover el ratón o tocar la pantalla
+        const unlockEvents = ['mousemove', 'pointermove', 'mouseover', 'pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
         const handleFirstInteraction = () => {
             if (!audioUnlocked) {
                 unlockAudioAndPlay();
@@ -525,7 +525,8 @@
         };
 
         unlockEvents.forEach(evt => {
-            window.addEventListener(evt, handleFirstInteraction, { once: true, passive: true });
+            window.addEventListener(evt, handleFirstInteraction, { passive: true });
+            document.addEventListener(evt, handleFirstInteraction, { passive: true });
         });
 
         const play = (type = 'tap') => {
@@ -533,7 +534,7 @@
             initAudio();
             if (!audioUnlocked) unlockAudioAndPlay();
 
-            const src = type === 'back' || type === 'open' ? sndOpen : sndMove;
+            const src = (type === 'back' || type === 'open' || type === 'tap') ? sndOpen : sndMove;
             if (!src) return;
             try {
                 const clone = src.cloneNode(true);
@@ -542,13 +543,36 @@
             } catch (_) {}
         };
 
+        // Reproducción de sonido de movimiento al pasar el cursor (Hover) sobre cualquier botón o tarjeta
+        let lastHoverTarget = null;
+        let lastMoveSoundTime = 0;
+
+        document.body.addEventListener('mouseover', (e) => {
+            const target = e.target.closest('button, a, .cos-window-card, .seg-btn, .shoulder-key, .sim-game-tile, .sim-prompt-btn, .sim-mini-btn, .dock-btn, .cos-expand-trigger, .faq-trigger, .icon-pill-btn, [role="button"], [tabindex]');
+            if (target && target !== lastHoverTarget) {
+                lastHoverTarget = target;
+                const now = Date.now();
+                if (now - lastMoveSoundTime > 35) { // Debounce sutil de 35ms para respuesta táctil limpia
+                    lastMoveSoundTime = now;
+                    if (!enabled) return;
+                    initAudio();
+                    if (!audioUnlocked) unlockAudioAndPlay();
+                    try {
+                        const clone = sndMove.cloneNode(true);
+                        clone.volume = sndMove.volume;
+                        clone.play().catch(() => {});
+                    } catch (_) {}
+                }
+            }
+        }, { passive: true });
+
         const toggle = () => {
             enabled = !enabled;
             localStorage.setItem('cos_sfx', enabled ? 'on' : 'off');
             initAudio();
             if (enabled) {
                 unlockAudioAndPlay();
-                play('tap');
+                play('open');
             } else {
                 if (bgm) {
                     bgm.pause();
