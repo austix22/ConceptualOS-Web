@@ -473,42 +473,65 @@
     let currentDockIdx = 0;
 
     /* ----------------------------------------------------------------------
-       3. Tactile Console SFX & Background Music
+       3. Tactile Console SFX & Official BGM (Glass Breeze)
        ---------------------------------------------------------------------- */
     const SFX = (() => {
         let enabled = localStorage.getItem('cos_sfx') !== 'off';
         let sndMove = null;
         let sndOpen = null;
         let bgm = null;
-        let userInteracted = false;
+        let audioUnlocked = false;
 
         const initAudio = () => {
             if (!sndMove) {
                 sndMove = new Audio('m4a/sf_movimiento.wav');
-                sndMove.volume = 0.28;
+                sndMove.volume = 0.20;
             }
             if (!sndOpen) {
                 sndOpen = new Audio('m4a/sf_abrirventanacentral.wav');
-                sndOpen.volume = 0.25;
+                sndOpen.volume = 0.18;
             }
             if (!bgm) {
-                bgm = new Audio('m4a/cos_launcher_background.m4a');
-                bgm.volume = 0.15; // Volumen normalizado más bajo para que no moleste ni tape los SFX
+                bgm = new Audio('m4a/glassbreeze.wav');
+                bgm.volume = 0.10; // Normalizado al 10% para fondo ambiental sutil sin molestar
                 bgm.loop = true;
             }
         };
 
-        const tryPlayBgm = () => {
-            if (enabled && bgm && userInteracted && bgm.paused) {
-                bgm.play().catch(() => {});
+        const tryStartBgm = () => {
+            if (!enabled || !bgm) return;
+            bgm.play().then(() => {
+                audioUnlocked = true;
+            }).catch(() => {
+                // Bloqueado por el navegador hasta el primer movimiento de usuario
+            });
+        };
+
+        const unlockAudioAndPlay = () => {
+            initAudio();
+            tryStartBgm();
+        };
+
+        // Activación inmediata en cuanto la página se carga
+        initAudio();
+        tryStartBgm();
+
+        // Escuchadores de desbloqueo instantáneo al menor movimiento/interacción en la pantalla
+        const unlockEvents = ['pointerdown', 'touchstart', 'mousemove', 'scroll', 'keydown', 'wheel'];
+        const handleFirstInteraction = () => {
+            if (!audioUnlocked) {
+                unlockAudioAndPlay();
             }
         };
+
+        unlockEvents.forEach(evt => {
+            window.addEventListener(evt, handleFirstInteraction, { once: true, passive: true });
+        });
 
         const play = (type = 'tap') => {
             if (!enabled) return;
             initAudio();
-            userInteracted = true;
-            tryPlayBgm();
+            if (!audioUnlocked) unlockAudioAndPlay();
 
             const src = type === 'back' || type === 'open' ? sndOpen : sndMove;
             if (!src) return;
@@ -524,26 +547,15 @@
             localStorage.setItem('cos_sfx', enabled ? 'on' : 'off');
             initAudio();
             if (enabled) {
-                userInteracted = true;
+                unlockAudioAndPlay();
                 play('tap');
-                tryPlayBgm();
             } else {
                 if (bgm) {
                     bgm.pause();
-                    bgm.currentTime = 0;
                 }
             }
             return enabled;
         };
-
-        // Resume BGM on first global interaction if enabled
-        document.body.addEventListener('click', () => {
-            userInteracted = true;
-            if (enabled) {
-                initAudio();
-                tryPlayBgm();
-            }
-        }, { once: true });
 
         return { play, toggle, isEnabled: () => enabled };
     })();
