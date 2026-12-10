@@ -732,7 +732,7 @@
             return c1.lerp(c2, t);
         };
 
-        const createCardFaceTexture = (abbr, hex) => {
+        const createCardFaceTexture = (abbr, hexColorStr) => {
             const w = 512;
             const h = 320;
             const c = document.createElement('canvas');
@@ -741,18 +741,14 @@
             const g = c.getContext('2d');
             if (!g) return null;
 
-            const base = new THREE.Color(hex);
             g.clearRect(0, 0, w, h);
 
-            // Clean typography floating with no background capsule
+            // Clean typography without black borders or dark shadows
             const fontSize = abbr.length >= 5 ? 120 : abbr.length === 4 ? 140 : 160;
             g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
-            g.shadowColor = 'rgba(0,0,0,0.2)';
-            g.shadowBlur = 10;
-            g.shadowOffsetY = 4;
-            g.fillStyle = '#' + base.getHexString();
+            g.fillStyle = hexColorStr;
             g.fillText(abbr, w / 2, h / 2 + 10);
 
             const tex = new THREE.CanvasTexture(c);
@@ -763,15 +759,39 @@
         const buildConsoleAbbrevCard = (abbr, hex) => {
             const g = new THREE.Group();
 
-            // Single flat card (minimal shape)
-            const frontPlateGeo = new THREE.PlaneGeometry(1.64, 0.98);
-            const frontTex = createCardFaceTexture(abbr, hex);
-            const frontPlate = new THREE.Mesh(
-                frontPlateGeo,
-                new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0, side: THREE.DoubleSide })
-            );
+            const baseColor = new THREE.Color(hex);
+            const frontColorHex = '#' + baseColor.getHexString();
+            const sideColorHex = '#' + mixHex(hex, 0x050814, 0.40).getHexString();
 
-            g.add(frontPlate);
+            const frontTex = createCardFaceTexture(abbr, frontColorHex);
+            const sideTex = createCardFaceTexture(abbr, sideColorHex);
+
+            const frontGeo = new THREE.PlaneGeometry(1.64, 0.98);
+
+            // Front face (bright colored text)
+            const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 });
+            const frontMesh = new THREE.Mesh(frontGeo, frontMat);
+            frontMesh.position.z = 0.04;
+            g.add(frontMesh);
+
+            // Back face (bright colored text, mirrored)
+            const backMesh = new THREE.Mesh(frontGeo, frontMat);
+            backMesh.position.z = -0.04;
+            backMesh.rotation.y = Math.PI;
+            g.add(backMesh);
+
+            // Extruded 3D depth layers (stacked planes to form volumetric 3D letters)
+            const sideMat = new THREE.MeshBasicMaterial({ map: sideTex, transparent: true, opacity: 0.92 });
+            const layers = 10;
+            for (let i = 0; i < layers; i++) {
+                const zPos = -0.038 + (i / (layers - 1)) * 0.076;
+                if (Math.abs(zPos) > 0.005) {
+                    const layerMesh = new THREE.Mesh(frontGeo, sideMat);
+                    layerMesh.position.z = zPos;
+                    g.add(layerMesh);
+                }
+            }
+
             return g;
         };
 
