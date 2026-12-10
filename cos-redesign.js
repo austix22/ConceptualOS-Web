@@ -212,12 +212,12 @@
 
             dl1_badge: 'TIENDA OFICIAL',
             dl1_title: 'COS Launcher',
-            dl1_desc: 'Instala y actualiza desde Google Play Store. Hasta 2 consolas gratis; $1.50 USD único opcional para ilimitadas.',
+            dl1_desc: 'Instala la aplicación oficial de forma segura directamente desde Google Play Store.',
             dl1_btn: 'Abrir en Google Play',
-            dl2_badge: 'PLUGIN OFICIAL',
+            dl2_badge: 'EXTENSIÓN OFICIAL',
             dl2_title: 'COS Store Complements',
-            dl2_desc: 'Amplía la tienda con paquetes de audio, temas y accesos directos de emuladores.',
-            dl2_btn: 'Descargar APK',
+            dl2_desc: 'Instala esta extensión oficial para desbloquear más secciones, emuladores y paquetes de audio dentro de la tienda.',
+            dl2_btn: 'Descargar APK de la Extensión',
             wp_btn: 'Live Wallpaper',
 
             faq_eyebrow: 'ACERCA DE & PREGUNTAS FRECUENTES',
@@ -375,12 +375,12 @@
 
             dl1_badge: 'OFFICIAL STORE',
             dl1_title: 'COS Launcher',
-            dl1_desc: 'Install and update via Google Play Store. Up to 2 consoles free; optional $1.50 one-time unlock for unlimited.',
-            dl1_btn: 'Open Google Play',
+            dl1_desc: 'Safely install and update the official launcher from the Google Play Store.',
+            dl1_btn: 'Launch on Google Play',
             dl2_badge: 'OFFICIAL PLUGIN',
             dl2_title: 'COS Store Complements',
-            dl2_desc: 'Expand the built-in store with UI sound packs, themes, and emulator shortcuts.',
-            dl2_btn: 'Download APK',
+            dl2_desc: 'Install this official extension to unlock extra store sections, emulators, themes, and audio packs.',
+            dl2_btn: 'Download Extension APK',
             wp_btn: 'Live Wallpaper',
 
             faq_eyebrow: 'ABOUT & FAQ',

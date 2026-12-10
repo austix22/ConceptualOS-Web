@@ -1539,6 +1539,46 @@ body.dark-mode .dock-bubble-title { color: var(--accent-light); }
 
 .tilt-card:hover { box-shadow: var(--shadow-lg); }
 
+/* Hero Dual Download Cards Grid */
+.hero-download-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+    text-align: left;
+}
+
+.download-mini-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.28s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.download-mini-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(14, 165, 233, 0.12);
+}
+
+.dl-badge.sky {
+    background: rgba(14, 165, 233, 0.12);
+    color: var(--accent-deep);
+}
+
+body.dark-mode .dl-badge.sky {
+    color: var(--accent-light);
+}
+
+.btn-full {
+    width: 100%;
+    justify-content: center;
+}
+
 .dl-badge {
     display: inline-flex;
     align-items: center;
