@@ -792,54 +792,35 @@
         </section>
 
         <!-- ==================================================================
-             VIEW 7: INFORMACIÓN ("i" Dock Tab: Concise Personal + Technical Info)
+             VIEW 7: ACERCA DE ("i" Dock Tab: Unified About & Project Card)
              ================================================================== -->
         <section class="cos-view-panel" id="view-info" data-view-panel="info" aria-hidden="true">
             <div class="container view-container">
-                <div class="view-hero-bar">
-                    <div class="view-hero-left">
-                        <span data-cos-sticker="info" data-size="40"></span>
-                        <div>
-                            <span class="view-kicker" data-i18n="info_kicker">ACERCA DE · ESPECIFICACIONES · CONTACTO</span>
-                            <h2 data-i18n="tab_info_h">Información de COS Launcher</h2>
+                <!-- Tarjeta Maestra Unificada de Acerca de -->
+                <div class="cos-window-card unified-about-view-card">
+                    <div class="view-hero-bar about-hero-header">
+                        <div class="view-hero-left">
+                            <span data-cos-sticker="info" data-size="40"></span>
+                            <div>
+                                <span class="view-kicker" data-i18n="info_kicker">ACERCA DE · ESPECIFICACIONES · CONTACTO</span>
+                                <h2 data-i18n="tab_info_h">Acerca de COS Launcher</h2>
+                            </div>
                         </div>
+                        <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span> v1.1.6 · Android 9.0+</span>
                     </div>
-                    <span class="win-kpi-pill tnum"><span class="kpi-dot sky"></span> v1.1.6 · Android 9.0+</span>
-                </div>
 
-                <div class="info-summary-grid">
-                    <div class="cos-window-card info-mini-card">
-                        <img src="app_icon.png?v=7" alt="COS Launcher" class="info-app-avatar">
-                        <div>
-                            <strong>COS Launcher (Conceptual OS)</strong>
-                            <p class="tnum" data-i18n="info_c1_d">Frontend Android nativo · Gratis y 0 anuncios.</p>
-                        </div>
-                    </div>
-                    <div class="cos-window-card info-mini-card">
-                        <span data-cos-sticker="console" data-size="36"></span>
-                        <div>
-                            <strong data-i18n="info_c2_t">+25 Plataformas Soportadas</strong>
-                            <p data-i18n="info_c2_d">Android, PS2, PSP, GBA, N64, GC, Wii, Dreamcast y más.</p>
-                        </div>
-                    </div>
-                    <div class="cos-window-card info-mini-card">
-                        <span data-cos-sticker="scraper" data-size="36"></span>
-                        <div>
-                            <strong data-i18n="info_c3_t">Privacidad Total</strong>
-                            <p data-i18n="info_c3_d">Cero rastreadores ni publicidad; tus ROMs permanecen locales.</p>
-                        </div>
-                    </div>
-                </div>
+                    <hr class="about-divider">
 
-                <div class="support-card compact-support" style="margin-top: 20px;">
-                    <div class="support-copy">
-                        <h3 data-i18n="support_title">Proyecto independiente hecho en Costa Rica.</h3>
-                        <p data-i18n="support_desc">Creado con dedicación por Austin González para una experiencia de consola ligera y sin anuncios.</p>
-                    </div>
-                    <div class="support-actions">
-                        <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="btn-kofi"><i class="fa-solid fa-mug-hot"></i> <span data-i18n="support_kofi">Apoyar en Ko-fi</span></a>
-                        <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="social-pill"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
-                        <a href="mailto:conceptualos.dev@gmail.com" class="social-pill"><i class="fa-regular fa-envelope"></i> <span>Email</span></a>
+                    <div class="about-support-body">
+                        <div class="support-copy">
+                            <h3 data-i18n="support_title">Proyecto independiente hecho en Costa Rica.</h3>
+                            <p data-i18n="support_desc">Creado con dedicación por Austin González para una experiencia de consola ligera y sin anuncios.</p>
+                        </div>
+                        <div class="support-actions">
+                            <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="btn-kofi"><i class="fa-solid fa-mug-hot"></i> <span data-i18n="support_kofi">Apoyar en Ko-fi</span></a>
+                            <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="social-pill"><i class="fa-brands fa-youtube"></i> <span>YouTube</span></a>
+                            <a href="mailto:conceptualos.dev@gmail.com" class="social-pill"><i class="fa-regular fa-envelope"></i> <span>Email</span></a>
+                        </div>
                     </div>
                 </div>
             </div>

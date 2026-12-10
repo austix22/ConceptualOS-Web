@@ -2838,6 +2838,28 @@ body.dark-mode .col-chart-tooltip {
     pointer-events: none;
 }
 
+/* Unified About View Card */
+.unified-about-view-card {
+    padding: 28px 32px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.about-hero-header {
+    margin-bottom: 0;
+}
+
+.about-support-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 6px;
+}
+
 .cos-fixed-dock-wrap:hover .cos-dock-tooltip,
 .cos-dock-tooltip.visible {
     opacity: 1;
@@ -2989,14 +3011,13 @@ body.dark-mode .cos-fixed-dock-pill {
 }
 
 .shell-brand-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
     object-fit: cover;
     background: #FFFFFF;
-    padding: 3px;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.18);
-    border: 1.5px solid rgba(14, 165, 233, 0.12);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.20);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
     flex-shrink: 0;
 }
 

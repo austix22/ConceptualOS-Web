@@ -296,7 +296,7 @@
             set_shot_d: 'Explora la captura oficial de Ajustes de Consola.',
 
             info_kicker: 'ACERCA DE · ESPECIFICACIONES · CONTACTO',
-            tab_info_h: 'Información de COS Launcher',
+            tab_info_h: 'Acerca de COS Launcher',
             info_c1_d: 'Frontend Android nativo · Gratis y 0 anuncios.',
             info_c2_t: '+25 Plataformas Soportadas',
             info_c2_d: 'Android, PS2, PSP, GBA, N64, GC, Wii, Dreamcast y más.',
