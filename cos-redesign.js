@@ -769,10 +769,27 @@
             return s;
         };
 
-        // ------------------------------------------------------------------
-        // 3D Floating Official Dock Stickers (Exact COS Launcher Dock Badges)
-        // 3D Die-Cut Medals with White Rim and 360° Continuous Tumble Rotation
-        // ------------------------------------------------------------------
+        // Polyfill de roundRect para Canvas 2D en cualquier navegador
+        if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+                let rx = 0, ry = 0;
+                if (typeof r === 'number') rx = ry = r;
+                else if (Array.isArray(r)) { rx = r[0] || 0; ry = r[1] || r[0] || 0; }
+                this.beginPath();
+                this.moveTo(x + rx, y);
+                this.lineTo(x + w - rx, y);
+                this.quadraticCurveTo(x + w, y, x + w, y + ry);
+                this.lineTo(x + w, y + h - ry);
+                this.quadraticCurveTo(x + w, y + h, x + w - rx, y + h);
+                this.lineTo(x + rx, y + h);
+                this.quadraticCurveTo(x, y + h, x, y + h - ry);
+                this.lineTo(x, y + rx);
+                this.quadraticCurveTo(x, y, x + rx, y);
+                this.closePath();
+                return this;
+            };
+        }
+
         const createDockStickerTexture = (iconType, hexColor) => {
             const w = 512;
             const h = 512;
@@ -2007,23 +2024,25 @@
     };
 
     const startApp = () => {
-        renderCosStickers();
-        initCosDotGrid();
-        initThreeScene();
-        initUI();
-        initHandheld3D();
-        init3DCoverflow();
-        initCosHub3D();
-        initAchievementsStage();
-        initDockNavigation();
-        init2DAnalytics();
-        initDockViewsInteractive();
-        initTiltCards();
-        initExpandables();
-        initFAQ();
-        initLightbox();
-        applyLanguage(currentLang);
-        if (typeof window.__syncSettingsSwitches === 'function') window.__syncSettingsSwitches();
+        try { renderCosStickers(); } catch (e) { console.error('Stickers:', e); }
+        try { initCosDotGrid(); } catch (e) { console.error('DotGrid:', e); }
+        try { initThreeScene(); } catch (e) { console.error('ThreeScene:', e); }
+        try { initUI(); } catch (e) { console.error('UI:', e); }
+        try { initHandheld3D(); } catch (e) { console.error('Handheld3D:', e); }
+        try { init3DCoverflow(); } catch (e) { console.error('Coverflow:', e); }
+        try { initCosHub3D(); } catch (e) { console.error('CosHub3D:', e); }
+        try { initAchievementsStage(); } catch (e) { console.error('Achievements:', e); }
+        try { initDockNavigation(); } catch (e) { console.error('DockNav:', e); }
+        try { init2DAnalytics(); } catch (e) { console.error('Analytics:', e); }
+        try { initDockViewsInteractive(); } catch (e) { console.error('DockViews:', e); }
+        try { initTiltCards(); } catch (e) { console.error('TiltCards:', e); }
+        try { initExpandables(); } catch (e) { console.error('Expandables:', e); }
+        try { initFAQ(); } catch (e) { console.error('FAQ:', e); }
+        try { initLightbox(); } catch (e) { console.error('Lightbox:', e); }
+        try { applyLanguage(currentLang); } catch (e) { console.error('Language:', e); }
+        if (typeof window.__syncSettingsSwitches === 'function') {
+            try { window.__syncSettingsSwitches(); } catch (_) {}
+        }
     };
 
     if (document.readyState === 'loading') {
