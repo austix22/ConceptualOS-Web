@@ -770,19 +770,12 @@
         };
 
         // ------------------------------------------------------------------
-        // 3D Floating Console Abbreviation Cards (Exact ConsoleUtils.kt Colors)
-        // Double-sided beveled hardware badges with sculpted 3D inverted backs
+        // 3D Floating Official Dock Stickers (Exact COS Launcher Dock Badges)
+        // 3D Die-Cut Medals with White Rim and 360° Continuous Tumble Rotation
         // ------------------------------------------------------------------
-        const mixHex = (hex, targetHex, t) => {
-            const c1 = new THREE.Color(hex);
-            const c2 = new THREE.Color(targetHex);
-            return c1.lerp(c2, t);
-        };
-
-        const createCardFaceTexture = (abbr, hexColorStr) => {
-            // Textura 2K Ultra HD (1024x640) para eliminar los bordes pixelados y lograr anti-aliasing perfecto
-            const w = 1024;
-            const h = 640;
+        const createDockStickerTexture = (iconType, hexColor) => {
+            const w = 512;
+            const h = 512;
             const c = document.createElement('canvas');
             c.width = w;
             c.height = h;
@@ -793,54 +786,104 @@
             g.imageSmoothingEnabled = true;
             g.imageSmoothingQuality = 'high';
 
-            if (abbr === 'AND' || abbr === 'ANDROID') {
-                // Dibujar el icono oficial de Android Bugdroid + Texto en Hi-Res
-                g.fillStyle = hexColorStr;
-                const cx = w / 2;
-                const cy = h / 2 - 20;
-                const r = 104;
+            const baseStr = '#' + new THREE.Color(hexColor).getHexString();
 
-                // Cabeza de Android (Domo)
+            // 1. Die-cut white outer rim circle
+            g.fillStyle = '#FFFFFF';
+            g.beginPath();
+            g.arc(256, 256, 236, 0, Math.PI * 2);
+            g.fill();
+
+            // 2. Inner sticker circle in official console accent color
+            g.fillStyle = baseStr;
+            g.beginPath();
+            g.arc(256, 256, 208, 0, Math.PI * 2);
+            g.fill();
+
+            // 3. Official crisp white vector icon in center
+            g.fillStyle = '#FFFFFF';
+            g.strokeStyle = '#FFFFFF';
+            g.lineCap = 'round';
+            g.lineJoin = 'round';
+
+            if (iconType === 'NEWS') {
                 g.beginPath();
-                g.arc(cx, cy, r, Math.PI, 0);
+                g.moveTo(150, 150);
+                g.lineTo(362, 150);
+                g.lineTo(362, 300);
+                g.lineTo(270, 300);
+                g.lineTo(210, 360);
+                g.lineTo(210, 300);
+                g.lineTo(150, 300);
+                g.closePath();
                 g.fill();
-
-                // Ojos
-                g.fillStyle = '#ffffff';
+                g.fillStyle = baseStr;
+                g.fillRect(180, 190, 150, 24);
+                g.fillRect(180, 234, 100, 24);
+            } else if (iconType === 'ACHIEVEMENTS') {
                 g.beginPath();
-                g.arc(cx - 40, cy - 44, 12, 0, Math.PI * 2);
-                g.arc(cx + 40, cy - 44, 12, 0, Math.PI * 2);
+                g.fillRect(180, 130, 152, 120);
+                g.lineWidth = 20;
+                g.beginPath();
+                g.arc(160, 170, 35, Math.PI * 0.5, Math.PI * 1.5);
+                g.stroke();
+                g.beginPath();
+                g.arc(352, 170, 35, Math.PI * 1.5, Math.PI * 0.5);
+                g.stroke();
+                g.fillRect(236, 250, 40, 50);
+                g.fillRect(190, 300, 132, 36);
+                g.fillStyle = baseStr;
+                const star = new Path2D("M256,150 L264,172 L288,172 L268,186 L276,208 L256,194 L236,208 L244,186 L224,172 L248,172 Z");
+                g.fill(star);
+            } else if (iconType === 'STORE') {
+                g.beginPath();
+                g.fillRect(150, 190, 212, 170);
+                g.lineWidth = 22;
+                g.beginPath();
+                g.arc(256, 190, 52, Math.PI, 0);
+                g.stroke();
+            } else if (iconType === 'GALLERY') {
+                g.beginPath();
+                g.fillRect(130, 130, 252, 252);
+                g.fillStyle = baseStr;
+                g.beginPath();
+                g.arc(190, 190, 28, 0, Math.PI * 2);
                 g.fill();
-
-                // Antenas
-                g.strokeStyle = hexColorStr;
-                g.lineWidth = 12;
-                g.lineCap = 'round';
-
                 g.beginPath();
-                g.moveTo(cx - 44, cy - 84);
-                g.lineTo(cx - 72, cy - 128);
-                g.stroke();
-
+                g.moveTo(160, 340);
+                g.lineTo(240, 240);
+                g.lineTo(320, 340);
+                g.closePath();
+                g.fill();
+            } else if (iconType === 'GAMEPAD') {
                 g.beginPath();
-                g.moveTo(cx + 44, cy - 84);
-                g.lineTo(cx + 72, cy - 128);
-                g.stroke();
-
-                // Texto "ANDROID" debajo del robot
-                g.font = `900 136px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
-                g.textAlign = 'center';
-                g.textBaseline = 'top';
-                g.fillStyle = hexColorStr;
-                g.fillText('ANDROID', cx, cy + 36);
-            } else {
-                // Tipografía ultra suave de alta resolución
-                const fontSize = abbr.length >= 5 ? 240 : abbr.length === 4 ? 280 : 320;
-                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
-                g.textAlign = 'center';
-                g.textBaseline = 'middle';
-                g.fillStyle = hexColorStr;
-                g.fillText(abbr, w / 2, h / 2 + 20);
+                g.fillRect(120, 170, 272, 170);
+                g.fillStyle = baseStr;
+                g.fillRect(170, 220, 16, 42);
+                g.fillRect(157, 233, 42, 16);
+                g.beginPath();
+                g.arc(320, 225, 10, 0, Math.PI * 2);
+                g.arc(345, 250, 10, 0, Math.PI * 2);
+                g.arc(320, 275, 10, 0, Math.PI * 2);
+                g.arc(295, 250, 10, 0, Math.PI * 2);
+                g.fill();
+            } else if (iconType === 'SETTINGS') {
+                const cx = 256, cy = 256;
+                g.beginPath();
+                g.arc(cx, cy, 130, 0, Math.PI * 2);
+                g.fill();
+                g.lineWidth = 36;
+                for (let i = 0; i < 6; i++) {
+                    const angle = (i * Math.PI) / 3;
+                    g.beginPath();
+                    g.moveTo(cx + Math.cos(angle) * 105, cy + Math.sin(angle) * 105);
+                    g.lineTo(cx + Math.cos(angle) * 160, cy + Math.sin(angle) * 160);
+                    g.stroke();
+                }
+                g.fillStyle = baseStr;
+                g.beginPath();
+                g.arc(cx, cy, 52, 0, Math.PI * 2);
+                g.fill();
             }
 
             const tex = new THREE.CanvasTexture(c);
@@ -851,36 +894,29 @@
             return tex;
         };
 
-        const buildConsoleAbbrevCard = (abbr, hex) => {
+        const build3DDockStickerBadge = (iconType, hexColor) => {
             const g = new THREE.Group();
 
-            const baseColor = new THREE.Color(hex);
-            const frontColorHex = '#' + baseColor.getHexString();
+            const stickerTex = createDockStickerTexture(iconType, hexColor);
 
-            // Textura transparente con la tipografía en Ultra HD
-            const frontTex = createCardFaceTexture(abbr, frontColorHex);
+            // Cilindro 3D macizo estilo medalla/sticker troquelado
+            const radius = 0.95;
+            const height = 0.18;
+            const cylinderGeo = new THREE.CylinderGeometry(radius, radius, height, 36);
 
-            const width = 1.64;
-            const height = 0.98;
-            const frontGeo = new THREE.PlaneGeometry(width, height);
-
-            // Material con alphaTest suave (0.05) para conservar bordes suavizados (Anti-Aliasing) sin recortar en escalones
-            const textMat = new THREE.MeshBasicMaterial({
-                map: frontTex,
+            // Materiales: Borde lateral 100% blanco troquelado macizo + tapas con transparencia alphaTest=0.05
+            const whiteRimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const faceMat = new THREE.MeshBasicMaterial({
+                map: stickerTex,
                 transparent: true,
                 alphaTest: 0.05,
                 side: THREE.DoubleSide
             });
 
-            // Extrusión de 14 capas para generar volumen 3D real
-            const layers = 14;
-            const depth = 0.10;
-            for (let i = 0; i < layers; i++) {
-                const zPos = -depth / 2 + (i / (layers - 1)) * depth;
-                const layerMesh = new THREE.Mesh(frontGeo, textMat);
-                layerMesh.position.z = zPos;
-                g.add(layerMesh);
-            }
+            // En Three.js CylinderGeometry: [0]=lados, [1]=tapa superior (frente), [2]=tapa inferior (atrás)
+            const cylinderMesh = new THREE.Mesh(cylinderGeo, [whiteRimMat, faceMat, faceMat]);
+            cylinderMesh.rotation.x = Math.PI / 2; // Orientar la tapa hacia la cámara
+            g.add(cylinderMesh);
 
             return g;
         };
@@ -896,23 +932,22 @@
             return { halfW, halfH };
         };
 
-        // 14 Real COS Launcher Consoles & Official Accent Colors (ConsoleUtils.kt)
-        // Velocidades de desplazamiento y rotación ligeramente más vivas (0.45x)
+        // 14 Stickers flotantes 3D oficiales usando los 6 accesos del Dock de COS Launcher
         const specs = [
-            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.18, vy: -0.11 },
-            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.16, vy: -0.11 },
-            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.17, vy: 0.11 },
-            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.17, vy: 0.12 },
-            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.19, vy: 0.09 },
-            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.19, vy: -0.12 },
-            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.14, vy: 0.15 },
-            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.18, vy: 0.12 },
-            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.16, vy: 0.14 },
-            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.16, vy: -0.12 },
-            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.15, vy: -0.11 },
-            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.17, vy: 0.11 },
-            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.14, vy: 0.11 },
-            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.14, vy: -0.11 }
+            { obj: build3DDockStickerBadge('NEWS', 0xE11D48), nx: -0.85, ny: 0.70, z: 1.5, scale: 1.25, vx: 0.18, vy: -0.11 },
+            { obj: build3DDockStickerBadge('ACHIEVEMENTS', 0xF59E0B), nx: 0.85, ny: 0.65, z: 1.2, scale: 1.25, vx: -0.16, vy: -0.11 },
+            { obj: build3DDockStickerBadge('STORE', 0xEA580C), nx: -0.82, ny: -0.55, z: 1.8, scale: 1.30, vx: 0.17, vy: 0.11 },
+            { obj: build3DDockStickerBadge('GALLERY', 0x0284C7), nx: 0.82, ny: -0.58, z: 1.4, scale: 1.25, vx: -0.17, vy: 0.12 },
+            { obj: build3DDockStickerBadge('GAMEPAD', 0x10B981), nx: -0.45, ny: 0.82, z: 0.5, scale: 1.20, vx: 0.19, vy: 0.09 },
+            { obj: build3DDockStickerBadge('SETTINGS', 0x7C3AED), nx: 0.45, ny: 0.78, z: 0.8, scale: 1.20, vx: -0.19, vy: -0.12 },
+            { obj: build3DDockStickerBadge('NEWS', 0xE11D48), nx: -0.42, ny: -0.78, z: 0.2, scale: 1.15, vx: -0.14, vy: 0.15 },
+            { obj: build3DDockStickerBadge('ACHIEVEMENTS', 0xF59E0B), nx: 0.42, ny: -0.82, z: 0.4, scale: 1.20, vx: 0.18, vy: 0.12 },
+            { obj: build3DDockStickerBadge('STORE', 0xEA580C), nx: -0.92, ny: 0.08, z: 1.0, scale: 1.25, vx: 0.16, vy: 0.14 },
+            { obj: build3DDockStickerBadge('GALLERY', 0x0284C7), nx: 0.92, ny: -0.08, z: 1.0, scale: 1.25, vx: -0.16, vy: -0.12 },
+            { obj: build3DDockStickerBadge('GAMEPAD', 0x10B981), nx: -0.12, ny: 0.92, z: -0.5, scale: 1.10, vx: 0.15, vy: -0.11 },
+            { obj: build3DDockStickerBadge('SETTINGS', 0x7C3AED), nx: 0.12, ny: -0.92, z: -0.5, scale: 1.10, vx: 0.17, vy: 0.11 },
+            { obj: build3DDockStickerBadge('NEWS', 0xE11D48), nx: -0.68, ny: 0.12, z: -1.2, scale: 1.05, vx: -0.14, vy: 0.11 },
+            { obj: build3DDockStickerBadge('ACHIEVEMENTS', 0xF59E0B), nx: 0.68, ny: -0.12, z: -1.2, scale: 1.05, vx: 0.14, vy: -0.11 }
         ];
 
         const meshes = specs.map((s, idx) => {
@@ -922,22 +957,13 @@
             const py = s.ny * b.halfH;
             o.position.set(px, py, s.z);
             o.scale.setScalar(s.scale);
-            // Parámetros de oscilación pendular (para que NUNCA queden volteadas)
             o.userData = {
                 z: s.z,
                 vx: s.vx,
                 vy: s.vy,
-                freqY: 0.9 + (idx % 3) * 0.22,
-                phaseY: idx * 1.2,
-                maxY: 0.60, // Ángulo máximo ~34 grados antes de devolverse
-
-                freqX: 0.7 + (idx % 2) * 0.18,
-                phaseX: idx * 0.8,
-                maxX: 0.30, // Inclinación suave ~17 grados
-
-                freqZ: 0.5 + (idx % 4) * 0.12,
-                phaseZ: idx * 1.0,
-                maxZ: 0.20  // Balanceo lateral ~11 grados
+                rotX: (0.28 + (idx % 3) * 0.14) * 0.5,
+                rotY: (0.42 + (idx % 4) * 0.16) * 0.5,
+                rotZ: (0.15 + (idx % 2) * 0.12) * 0.5
             };
             group.add(o);
             return o;
@@ -953,7 +979,6 @@
         const animate = () => {
             requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.05);
-            const time = clock.getElapsedTime();
 
             for (let i = 0; i < meshes.length; i++) {
                 const m = meshes[i];
@@ -970,10 +995,10 @@
                 if (m.position.y > b.halfH + pad) m.position.y = -b.halfH - pad;
                 if (m.position.y < -b.halfH - pad) m.position.y = b.halfH + pad;
 
-                // Oscilación pendular suave (las letras siempre miran al frente y NUNCA se voltean)
-                m.rotation.y = Math.sin(time * d.freqY + d.phaseY) * d.maxY;
-                m.rotation.x = Math.sin(time * d.freqX + d.phaseX) * d.maxX;
-                m.rotation.z = Math.sin(time * d.freqZ + d.phaseZ) * d.maxZ;
+                // Rotación continua de 360 grados fluida en 3D
+                m.rotation.x += d.rotX * dt;
+                m.rotation.y += d.rotY * dt;
+                m.rotation.z += d.rotZ * dt;
             }
             renderer.render(scene, camera);
         };
