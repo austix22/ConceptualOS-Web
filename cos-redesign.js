@@ -761,32 +761,30 @@
 
             const baseColor = new THREE.Color(hex);
             const frontColorHex = '#' + baseColor.getHexString();
-            const sideColorHex = '#' + mixHex(hex, 0x050814, 0.40).getHexString();
 
+            // Single texture used for front, back AND extruded depth layers so ALL sides are 100% identical in color!
             const frontTex = createCardFaceTexture(abbr, frontColorHex);
-            const sideTex = createCardFaceTexture(abbr, sideColorHex);
 
             const frontGeo = new THREE.PlaneGeometry(1.64, 0.98);
 
-            // Front face (bright colored text)
+            // Front face
             const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 });
             const frontMesh = new THREE.Mesh(frontGeo, frontMat);
             frontMesh.position.z = 0.04;
             g.add(frontMesh);
 
-            // Back face (bright colored text, mirrored)
+            // Back face (mirrored)
             const backMesh = new THREE.Mesh(frontGeo, frontMat);
             backMesh.position.z = -0.04;
             backMesh.rotation.y = Math.PI;
             g.add(backMesh);
 
-            // Extruded 3D depth layers (stacked planes to form volumetric 3D letters)
-            const sideMat = new THREE.MeshBasicMaterial({ map: sideTex, transparent: true, opacity: 0.92 });
+            // Extruded 3D depth layers with the EXACT same bright color texture
             const layers = 10;
             for (let i = 0; i < layers; i++) {
                 const zPos = -0.038 + (i / (layers - 1)) * 0.076;
                 if (Math.abs(zPos) > 0.005) {
-                    const layerMesh = new THREE.Mesh(frontGeo, sideMat);
+                    const layerMesh = new THREE.Mesh(frontGeo, frontMat);
                     layerMesh.position.z = zPos;
                     g.add(layerMesh);
                 }
@@ -807,21 +805,22 @@
         };
 
         // 14 Real COS Launcher Consoles & Official Accent Colors (ConsoleUtils.kt)
+        // Velocidades de desplazamiento reducidas a 0.25x para mayor sutileza
         const specs = [
-            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.42, vy: -0.24 },
-            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.38, vy: -0.26 },
-            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.40, vy: 0.26 },
-            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.40, vy: 0.28 },
-            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.46, vy: 0.22 },
-            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.44, vy: -0.28 },
-            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.34, vy: 0.36 },
-            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.42, vy: 0.30 },
-            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.38, vy: 0.32 },
-            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.38, vy: -0.30 },
-            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.36, vy: -0.24 },
-            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.40, vy: 0.26 },
-            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.32, vy: 0.26 },
-            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.34, vy: -0.26 }
+            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.10, vy: -0.06 },
+            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.09, vy: -0.06 },
+            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.10, vy: 0.06 },
+            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.10, vy: 0.07 },
+            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.11, vy: 0.05 },
+            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.11, vy: -0.07 },
+            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.08, vy: 0.09 },
+            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.10, vy: 0.07 },
+            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.09, vy: 0.08 },
+            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.09, vy: -0.07 },
+            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.09, vy: -0.06 },
+            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.10, vy: 0.06 },
+            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.08, vy: 0.06 },
+            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.08, vy: -0.06 }
         ];
 
         const meshes = specs.map((s, idx) => {
@@ -832,13 +831,14 @@
             o.position.set(px, py, s.z);
             o.scale.setScalar(s.scale);
             o.rotation.set(idx * 0.45, idx * 0.75, idx * 0.3);
+            // Velocidades de rotación suaves y sutiles (reducidas a 0.20x)
             o.userData = {
                 z: s.z,
                 vx: s.vx,
                 vy: s.vy,
-                rotX: 0.25 + (idx % 3) * 0.12,
-                rotY: 0.40 + (idx % 4) * 0.14,
-                rotZ: 0.12 + (idx % 2) * 0.10
+                rotX: (0.25 + (idx % 3) * 0.12) * 0.20,
+                rotY: (0.40 + (idx % 4) * 0.14) * 0.20,
+                rotZ: (0.12 + (idx % 2) * 0.10) * 0.20
             };
             group.add(o);
             return o;
