@@ -1334,6 +1334,25 @@
                 : (tab.getAttribute('data-label-es') || '');
         };
 
+        const positionDockRing = (activeTab) => {
+            const ring = document.getElementById('cosDockFocusRing');
+            const dockPill = document.getElementById('cosBottomDock');
+            if (!ring || !activeTab || !dockPill) return;
+
+            const pillRect = dockPill.getBoundingClientRect();
+            const tabRect = activeTab.getBoundingClientRect();
+
+            if (tabRect.width === 0 || pillRect.width === 0) return;
+
+            const ringSize = tabRect.height + 6;
+            const leftOffset = (tabRect.left - pillRect.left) - 3;
+            const topOffset = (tabRect.top - pillRect.top) - 3;
+
+            ring.style.width = `${ringSize}px`;
+            ring.style.height = `${ringSize}px`;
+            ring.style.transform = `translate3d(${leftOffset.toFixed(1)}px, ${topOffset.toFixed(1)}px, 0)`;
+        };
+
         const switchView = (targetId, playSound = true) => {
             activeView = targetId;
             let activeLabel = '';
@@ -1342,7 +1361,10 @@
                 const isTarget = tab.getAttribute('data-dock-target') === targetId;
                 tab.classList.toggle('active', isTarget);
                 tab.setAttribute('aria-selected', String(isTarget));
-                if (isTarget) activeLabel = getTabLabel(tab);
+                if (isTarget) {
+                    activeLabel = getTabLabel(tab);
+                    requestAnimationFrame(() => positionDockRing(tab));
+                }
             });
 
             viewPanels.forEach((panel) => {
@@ -1353,9 +1375,6 @@
 
             if (activeTabBadgeText && activeLabel) {
                 activeTabBadgeText.textContent = activeLabel;
-            }
-            if (tooltip && activeLabel) {
-                tooltip.textContent = activeLabel;
             }
 
             if (playSound) {
@@ -1384,7 +1403,8 @@
             const activeTab = dockTabs.find((t) => t.getAttribute('data-dock-target') === activeView);
             const lbl = getTabLabel(activeTab);
             if (activeTabBadgeText && lbl) activeTabBadgeText.textContent = lbl;
-            if (tooltip && lbl) tooltip.textContent = lbl;
+            const cur = dockTabs.find((t) => t.classList.contains('active')) || dockTabs[0];
+            if (cur) positionDockRing(cur);
         };
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -1398,6 +1418,21 @@
             if (hashEl) {
                 requestAnimationFrame(() => hashEl.scrollIntoView({ behavior: 'auto' }));
             }
+        }
+
+        const activeNow = dockTabs.find((t) => t.classList.contains('active')) || dockTabs[0];
+        if (activeNow) positionDockRing(activeNow);
+
+        window.addEventListener('resize', () => {
+            const activeCur = dockTabs.find((t) => t.classList.contains('active')) || dockTabs[0];
+            if (activeCur) positionDockRing(activeCur);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                const activeCur = dockTabs.find((t) => t.classList.contains('active')) || dockTabs[0];
+                if (activeCur) positionDockRing(activeCur);
+            });
         }
     };
 

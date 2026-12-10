@@ -3279,10 +3279,11 @@ body.dark-mode .col-chart-tooltip {
 }
 
 .cos-fixed-dock-pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
+    gap: 8px;
+    padding: 10px 18px;
     border-radius: var(--radius-pill);
     background: var(--surface-glass-strong);
     backdrop-filter: blur(24px) saturate(180%);
@@ -3292,6 +3293,28 @@ body.dark-mode .col-chart-tooltip {
     overflow: visible;
     max-width: 100%;
     scrollbar-width: none;
+}
+
+/* Anillo de enfoque con gradiente animado multitono desplazable estilo COS Launcher */
+.cos-dock-focus-ring {
+    position: absolute;
+    top: 7px;
+    left: 15px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(120deg, var(--accent-mid), var(--accent-secondary), var(--accent-light), var(--accent-mid));
+    background-size: 260% 260%;
+    animation: cosGradientOrbit 2.4s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.38s ease, height 0.38s ease;
+    will-change: transform;
 }
 
 .cos-fixed-dock-pill::-webkit-scrollbar { display: none; }
@@ -3313,47 +3336,39 @@ body.dark-mode .col-chart-tooltip {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    line-height: 0;
     background: var(--surface-subtle);
     border: 1px solid var(--border-subtle);
-    transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    transform: translateZ(0) scale(1);
+    will-change: transform;
+    z-index: 3;
 }
 
-/* Hover sin borde azul previo ni destellos */
+.cos-dock-tab .cos-sticker {
+    display: block;
+    margin: auto;
+}
+
+/* Hover sin sobresaltos ni bordes desfasados */
 .cos-dock-tab:hover,
 .cos-dock-tab:focus-visible {
-    transform: scale(1.08);
+    transform: translateZ(0) scale(1.10);
     background: var(--surface);
     border-color: var(--border-subtle);
     box-shadow: none;
 }
 
-/* Pestaña activa con anillo gradiente animado cosFocusRing */
+/* Pestaña activa con anillo de enfoque deslizante */
 .cos-dock-tab.active {
     background: var(--surface);
     border-color: transparent;
-    transform: scale(1.10);
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.20);
+    transform: translateZ(0) scale(1.10);
 }
 
-.cos-dock-tab.active::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    padding: 2.5px;
-    background: linear-gradient(120deg, var(--accent-mid), var(--accent-secondary), var(--accent-light), var(--accent-mid));
-    background-size: 260% 260%;
-    animation: cosGradientOrbit 2.4s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    box-sizing: border-box;
-    pointer-events: none;
-    z-index: 2;
-}
-
+.cos-dock-tab.active::before,
 .cos-dock-tab.active::after {
-    display: none;
+    display: none !important;
 }
 
 /* Dark Mode Specific Refinements */
