@@ -769,8 +769,9 @@
         };
 
         const createCardFaceTexture = (abbr, hexColorStr) => {
-            const w = 512;
-            const h = 320;
+            // Textura 2K Ultra HD (1024x640) para eliminar los bordes pixelados y lograr anti-aliasing perfecto
+            const w = 1024;
+            const h = 640;
             const c = document.createElement('canvas');
             c.width = w;
             c.height = h;
@@ -778,13 +779,15 @@
             if (!g) return null;
 
             g.clearRect(0, 0, w, h);
+            g.imageSmoothingEnabled = true;
+            g.imageSmoothingQuality = 'high';
 
             if (abbr === 'AND' || abbr === 'ANDROID') {
-                // Dibujar el icono oficial de Android Bugdroid + Texto
+                // Dibujar el icono oficial de Android Bugdroid + Texto en Hi-Res
                 g.fillStyle = hexColorStr;
                 const cx = w / 2;
-                const cy = h / 2 - 10;
-                const r = 52;
+                const cy = h / 2 - 20;
+                const r = 104;
 
                 // Cabeza de Android (Domo)
                 g.beginPath();
@@ -794,43 +797,46 @@
                 // Ojos
                 g.fillStyle = '#ffffff';
                 g.beginPath();
-                g.arc(cx - 20, cy - 22, 6, 0, Math.PI * 2);
-                g.arc(cx + 20, cy - 22, 6, 0, Math.PI * 2);
+                g.arc(cx - 40, cy - 44, 12, 0, Math.PI * 2);
+                g.arc(cx + 40, cy - 44, 12, 0, Math.PI * 2);
                 g.fill();
 
                 // Antenas
                 g.strokeStyle = hexColorStr;
-                g.lineWidth = 6;
+                g.lineWidth = 12;
                 g.lineCap = 'round';
 
                 g.beginPath();
-                g.moveTo(cx - 22, cy - 42);
-                g.lineTo(cx - 36, cy - 64);
+                g.moveTo(cx - 44, cy - 84);
+                g.lineTo(cx - 72, cy - 128);
                 g.stroke();
 
                 g.beginPath();
-                g.moveTo(cx + 22, cy - 42);
-                g.lineTo(cx + 36, cy - 64);
+                g.moveTo(cx + 44, cy - 84);
+                g.lineTo(cx + 72, cy - 128);
                 g.stroke();
 
                 // Texto "ANDROID" debajo del robot
-                g.font = `900 68px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+                g.font = `900 136px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'top';
                 g.fillStyle = hexColorStr;
-                g.fillText('ANDROID', cx, cy + 18);
+                g.fillText('ANDROID', cx, cy + 36);
             } else {
-                // Tipografía limpia de abreviatura de consola
-                const fontSize = abbr.length >= 5 ? 120 : abbr.length === 4 ? 140 : 160;
+                // Tipografía ultra suave de alta resolución
+                const fontSize = abbr.length >= 5 ? 240 : abbr.length === 4 ? 280 : 320;
                 g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
                 g.fillStyle = hexColorStr;
-                g.fillText(abbr, w / 2, h / 2 + 10);
+                g.fillText(abbr, w / 2, h / 2 + 20);
             }
 
             const tex = new THREE.CanvasTexture(c);
-            tex.anisotropy = 4;
+            tex.generateMipmaps = true;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 8;
             return tex;
         };
 
@@ -840,22 +846,22 @@
             const baseColor = new THREE.Color(hex);
             const frontColorHex = '#' + baseColor.getHexString();
 
-            // Textura transparente con la tipografía en el color oficial de la consola
+            // Textura transparente con la tipografía en Ultra HD
             const frontTex = createCardFaceTexture(abbr, frontColorHex);
 
             const width = 1.64;
             const height = 0.98;
             const frontGeo = new THREE.PlaneGeometry(width, height);
 
-            // Material con alphaTest=0.3 para descartar fondos transparentes y dar densidad Z a las letras
+            // Material con alphaTest suave (0.05) para conservar bordes suavizados (Anti-Aliasing) sin recortar en escalones
             const textMat = new THREE.MeshBasicMaterial({
                 map: frontTex,
                 transparent: true,
-                alphaTest: 0.3,
+                alphaTest: 0.05,
                 side: THREE.DoubleSide
             });
 
-            // Extrusión por apilamiento de 14 capas de la tipografía para dar grosor 3D real SIN NINGUNA CÁPSULA de fondo
+            // Extrusión de 14 capas para generar volumen 3D real
             const layers = 14;
             const depth = 0.10;
             for (let i = 0; i < layers; i++) {
