@@ -2829,14 +2829,14 @@ body.dark-mode .col-chart-tooltip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 12px;
+    padding: 10px 16px;
     border-radius: var(--radius-pill);
     background: var(--surface-glass-strong);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1.5px solid var(--border-glass);
     box-shadow: var(--shadow-lg);
-    overflow-x: auto;
+    overflow: visible;
     max-width: 100%;
     scrollbar-width: none;
 }
@@ -2845,23 +2845,23 @@ body.dark-mode .col-chart-tooltip {
 
 .cos-dock-sep {
     width: 1.5px;
-    height: 24px;
+    height: 22px;
     background: var(--border-subtle);
-    margin: 0 3px;
+    margin: 0 2px;
     flex-shrink: 0;
 }
 
 .cos-dock-tab {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     background: var(--surface-subtle);
-    border: 1.5px solid var(--border-subtle);
+    border: 1px solid var(--border-subtle);
     transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -2894,6 +2894,7 @@ body.dark-mode .col-chart-tooltip {
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+    box-sizing: border-box;
     pointer-events: none;
     z-index: 2;
 }
