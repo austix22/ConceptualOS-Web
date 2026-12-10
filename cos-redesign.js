@@ -755,13 +755,55 @@
 
             g.clearRect(0, 0, w, h);
 
-            // Clean typography without black borders or dark shadows
-            const fontSize = abbr.length >= 5 ? 120 : abbr.length === 4 ? 140 : 160;
-            g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
-            g.textAlign = 'center';
-            g.textBaseline = 'middle';
-            g.fillStyle = hexColorStr;
-            g.fillText(abbr, w / 2, h / 2 + 10);
+            if (abbr === 'AND' || abbr === 'ANDROID') {
+                // Dibujar el icono oficial de Android Bugdroid + Texto
+                g.fillStyle = hexColorStr;
+                const cx = w / 2;
+                const cy = h / 2 - 10;
+                const r = 52;
+
+                // Cabeza de Android (Domo)
+                g.beginPath();
+                g.arc(cx, cy, r, Math.PI, 0);
+                g.fill();
+
+                // Ojos
+                g.fillStyle = '#ffffff';
+                g.beginPath();
+                g.arc(cx - 20, cy - 22, 6, 0, Math.PI * 2);
+                g.arc(cx + 20, cy - 22, 6, 0, Math.PI * 2);
+                g.fill();
+
+                // Antenas
+                g.strokeStyle = hexColorStr;
+                g.lineWidth = 6;
+                g.lineCap = 'round';
+
+                g.beginPath();
+                g.moveTo(cx - 22, cy - 42);
+                g.lineTo(cx - 36, cy - 64);
+                g.stroke();
+
+                g.beginPath();
+                g.moveTo(cx + 22, cy - 42);
+                g.lineTo(cx + 36, cy - 64);
+                g.stroke();
+
+                // Texto "ANDROID" debajo del robot
+                g.font = `900 68px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+                g.textAlign = 'center';
+                g.textBaseline = 'top';
+                g.fillStyle = hexColorStr;
+                g.fillText('ANDROID', cx, cy + 18);
+            } else {
+                // Tipografía limpia de abreviatura de consola
+                const fontSize = abbr.length >= 5 ? 120 : abbr.length === 4 ? 140 : 160;
+                g.font = `900 ${fontSize}px "Plus Jakarta Sans", "Inter", system-ui, sans-serif`;
+                g.textAlign = 'center';
+                g.textBaseline = 'middle';
+                g.fillStyle = hexColorStr;
+                g.fillText(abbr, w / 2, h / 2 + 10);
+            }
 
             const tex = new THREE.CanvasTexture(c);
             tex.anisotropy = 4;
@@ -774,33 +816,37 @@
             const baseColor = new THREE.Color(hex);
             const frontColorHex = '#' + baseColor.getHexString();
 
-            // Single texture used for front, back AND extruded depth layers so ALL sides are 100% identical in color!
+            // Textura del frente y posterior
             const frontTex = createCardFaceTexture(abbr, frontColorHex);
 
-            const frontGeo = new THREE.PlaneGeometry(1.64, 0.98);
+            // Bloque 3D macizo extruido para que los lados estén 100% RELLENOS y nunca se desactiven al girar
+            const width = 1.64;
+            const height = 0.98;
+            const depth = 0.16;
 
-            // Front face
+            const solidBoxGeo = new THREE.ExtrudeGeometry(
+                roundedRectShape(width, height, 0.22),
+                extrudeOpts(depth, 0.03)
+            );
+            solidBoxGeo.center();
+
+            // Material del cuerpo macizo del mismo color de la consola
+            const solidMat = new THREE.MeshBasicMaterial({ color: hex });
+            const solidMesh = new THREE.Mesh(solidBoxGeo, solidMat);
+            g.add(solidMesh);
+
+            // Tapa frontal
+            const frontGeo = new THREE.PlaneGeometry(width - 0.02, height - 0.02);
             const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 });
             const frontMesh = new THREE.Mesh(frontGeo, frontMat);
-            frontMesh.position.z = 0.04;
+            frontMesh.position.z = depth / 2 + 0.01;
             g.add(frontMesh);
 
-            // Back face (mirrored)
+            // Tapa posterior (mirrored)
             const backMesh = new THREE.Mesh(frontGeo, frontMat);
-            backMesh.position.z = -0.04;
+            backMesh.position.z = -(depth / 2 + 0.01);
             backMesh.rotation.y = Math.PI;
             g.add(backMesh);
-
-            // Extruded 3D depth layers with the EXACT same bright color texture
-            const layers = 10;
-            for (let i = 0; i < layers; i++) {
-                const zPos = -0.038 + (i / (layers - 1)) * 0.076;
-                if (Math.abs(zPos) > 0.005) {
-                    const layerMesh = new THREE.Mesh(frontGeo, frontMat);
-                    layerMesh.position.z = zPos;
-                    g.add(layerMesh);
-                }
-            }
 
             return g;
         };
@@ -817,22 +863,22 @@
         };
 
         // 14 Real COS Launcher Consoles & Official Accent Colors (ConsoleUtils.kt)
-        // Velocidades de desplazamiento reducidas a 0.25x para mayor sutileza
+        // Velocidades de desplazamiento y rotación ligeramente más vivas (0.45x)
         const specs = [
-            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.10, vy: -0.06 },
-            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.09, vy: -0.06 },
-            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.10, vy: 0.06 },
-            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.10, vy: 0.07 },
-            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.11, vy: 0.05 },
-            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.11, vy: -0.07 },
-            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.08, vy: 0.09 },
-            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.10, vy: 0.07 },
-            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.09, vy: 0.08 },
-            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.09, vy: -0.07 },
-            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.09, vy: -0.06 },
-            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.10, vy: 0.06 },
-            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.08, vy: 0.06 },
-            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.08, vy: -0.06 }
+            { obj: buildConsoleAbbrevCard('PSP', 0x666666), nx: -0.78, ny: 0.72, z: -1.4, scale: 0.68, vx: 0.18, vy: -0.11 },
+            { obj: buildConsoleAbbrevCard('PS2', 0x004BB0), nx: 0.76, ny: 0.68, z: -1.6, scale: 0.68, vx: -0.16, vy: -0.11 },
+            { obj: buildConsoleAbbrevCard('NSW', 0xE60012), nx: -0.74, ny: -0.58, z: -1.3, scale: 0.68, vx: 0.17, vy: 0.11 },
+            { obj: buildConsoleAbbrevCard('GBA', 0x483A89), nx: 0.74, ny: -0.60, z: -1.5, scale: 0.66, vx: -0.17, vy: 0.12 },
+            { obj: buildConsoleAbbrevCard('N64', 0x4169E1), nx: -0.40, ny: 0.34, z: -2.4, scale: 0.62, vx: 0.19, vy: 0.09 },
+            { obj: buildConsoleAbbrevCard('GC', 0x574A96), nx: 0.40, ny: 0.28, z: -2.2, scale: 0.62, vx: -0.19, vy: -0.12 },
+            { obj: buildConsoleAbbrevCard('SNES', 0x6554C0), nx: -0.36, ny: -0.28, z: -2.0, scale: 0.62, vx: -0.14, vy: 0.15 },
+            { obj: buildConsoleAbbrevCard('3DS', 0xFF8C00), nx: 0.36, ny: -0.34, z: -2.0, scale: 0.64, vx: 0.18, vy: 0.12 },
+            { obj: buildConsoleAbbrevCard('WIIU', 0x00A0E9), nx: -0.86, ny: 0.06, z: -1.8, scale: 0.64, vx: 0.16, vy: 0.14 },
+            { obj: buildConsoleAbbrevCard('D-CAST', 0xFF5500), nx: 0.86, ny: -0.06, z: -1.8, scale: 0.64, vx: -0.16, vy: -0.12 },
+            { obj: buildConsoleAbbrevCard('X-B', 0x107C41), nx: 0.04, ny: 0.80, z: -2.0, scale: 0.62, vx: 0.15, vy: -0.11 },
+            { obj: buildConsoleAbbrevCard('AND', 0x3DDC84), nx: -0.06, ny: -0.80, z: -2.0, scale: 0.62, vx: 0.17, vy: 0.11 },
+            { obj: buildConsoleAbbrevCard('PSX', 0x8C9095), nx: -0.56, ny: 0.04, z: -2.8, scale: 0.58, vx: -0.14, vy: 0.11 },
+            { obj: buildConsoleAbbrevCard('PSV', 0x0088E6), nx: 0.56, ny: -0.04, z: -2.8, scale: 0.58, vx: 0.14, vy: -0.11 }
         ];
 
         const meshes = specs.map((s, idx) => {
@@ -843,14 +889,14 @@
             o.position.set(px, py, s.z);
             o.scale.setScalar(s.scale);
             o.rotation.set(idx * 0.45, idx * 0.75, idx * 0.3);
-            // Velocidades de rotación suaves y sutiles (reducidas a 0.20x)
+            // Velocidades de rotación aumentadas un pelín (multiplicador 0.45x)
             o.userData = {
                 z: s.z,
                 vx: s.vx,
                 vy: s.vy,
-                rotX: (0.25 + (idx % 3) * 0.12) * 0.20,
-                rotY: (0.40 + (idx % 4) * 0.14) * 0.20,
-                rotZ: (0.12 + (idx % 2) * 0.10) * 0.20
+                rotX: (0.25 + (idx % 3) * 0.12) * 0.45,
+                rotY: (0.40 + (idx % 4) * 0.14) * 0.45,
+                rotZ: (0.12 + (idx % 2) * 0.10) * 0.45
             };
             group.add(o);
             return o;
