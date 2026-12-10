@@ -816,37 +816,30 @@
             const baseColor = new THREE.Color(hex);
             const frontColorHex = '#' + baseColor.getHexString();
 
-            // Textura del frente y posterior
+            // Textura transparente con la tipografía en el color oficial de la consola
             const frontTex = createCardFaceTexture(abbr, frontColorHex);
 
-            // Bloque 3D macizo extruido para que los lados estén 100% RELLENOS y nunca se desactiven al girar
             const width = 1.64;
             const height = 0.98;
-            const depth = 0.16;
+            const frontGeo = new THREE.PlaneGeometry(width, height);
 
-            const solidBoxGeo = new THREE.ExtrudeGeometry(
-                roundedRectShape(width, height, 0.22),
-                extrudeOpts(depth, 0.03)
-            );
-            solidBoxGeo.center();
+            // Material con alphaTest=0.3 para descartar fondos transparentes y dar densidad Z a las letras
+            const textMat = new THREE.MeshBasicMaterial({
+                map: frontTex,
+                transparent: true,
+                alphaTest: 0.3,
+                side: THREE.DoubleSide
+            });
 
-            // Material del cuerpo macizo del mismo color de la consola
-            const solidMat = new THREE.MeshBasicMaterial({ color: hex });
-            const solidMesh = new THREE.Mesh(solidBoxGeo, solidMat);
-            g.add(solidMesh);
-
-            // Tapa frontal
-            const frontGeo = new THREE.PlaneGeometry(width - 0.02, height - 0.02);
-            const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, transparent: true, opacity: 1.0 });
-            const frontMesh = new THREE.Mesh(frontGeo, frontMat);
-            frontMesh.position.z = depth / 2 + 0.01;
-            g.add(frontMesh);
-
-            // Tapa posterior (mirrored)
-            const backMesh = new THREE.Mesh(frontGeo, frontMat);
-            backMesh.position.z = -(depth / 2 + 0.01);
-            backMesh.rotation.y = Math.PI;
-            g.add(backMesh);
+            // Extrusión por apilamiento de 14 capas de la tipografía para dar grosor 3D real SIN NINGUNA CÁPSULA de fondo
+            const layers = 14;
+            const depth = 0.10;
+            for (let i = 0; i < layers; i++) {
+                const zPos = -depth / 2 + (i / (layers - 1)) * depth;
+                const layerMesh = new THREE.Mesh(frontGeo, textMat);
+                layerMesh.position.z = zPos;
+                g.add(layerMesh);
+            }
 
             return g;
         };
