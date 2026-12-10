@@ -16,7 +16,7 @@
        ---------------------------------------------------------------------- */
     const STICKER_DEFS = {
         news: {
-            colorTop: '#34D399', colorBottom: '#059669',
+            colorTop: '#FB7185', colorBottom: '#E11D48',
             silhouette: '<rect x="4" y="4.6" width="16" height="11.8" rx="3.2"/><path d="M9.8 15.8 L12 19.8 L14.2 15.8 Z"/>',
             inner: '<rect x="6.8" y="8" width="10.4" height="2.1" rx="1.05" fill="#fff"/><rect x="6.8" y="11.8" width="6.4" height="2.1" rx="1.05" fill="#fff"/>'
         },
@@ -478,105 +478,67 @@
     const SFX = (() => {
         let enabled = localStorage.getItem('cos_sfx') !== 'off';
         let sndMove = null;
+        let sndTap = null;
+        let sndBack = null;
         let sndOpen = null;
-        let bgm = null;
-        let audioUnlocked = false;
+
+        // Sonidos nativos específicos de pestañas de COS Launcher (UiSoundManager.kt)
+        let sndTabHome = null;
+        let sndTabNews = null;
+        let sndTabStore = null;
+        let sndTabGallery = null;
+        let sndTabGamepad = null;
+        let sndTabAchievements = null;
+        let sndTabSettings = null;
 
         const initAudio = () => {
-            if (!sndMove) {
-                sndMove = new Audio('m4a/sf_movimiento.wav');
-                sndMove.volume = 0.22;
-            }
-            if (!sndOpen) {
-                sndOpen = new Audio('m4a/sf_abrirventanacentral.wav');
-                sndOpen.volume = 0.20;
-            }
-            if (!bgm) {
-                bgm = new Audio('m4a/glassbreeze.wav');
-                bgm.volume = 0.12; // Normalizado suave para ambiente continuo
-                bgm.loop = true;
-            }
+            if (!sndMove) { sndMove = new Audio('m4a/sf_movimiento.wav'); sndMove.volume = 0.20; }
+            if (!sndTap) { sndTap = new Audio('m4a/sf_guardarconfirmar.wav'); sndTap.volume = 0.22; }
+            if (!sndBack) { sndBack = new Audio('m4a/sf_volvercancelar.wav'); sndBack.volume = 0.20; }
+            if (!sndOpen) { sndOpen = new Audio('m4a/sf_abrirventanacentral.wav'); sndOpen.volume = 0.22; }
+
+            if (!sndTabHome) { sndTabHome = new Audio('m4a/sf_inicio.wav'); sndTabHome.volume = 0.26; }
+            if (!sndTabNews) { sndTabNews = new Audio('m4a/sf_novedades.wav'); sndTabNews.volume = 0.26; }
+            if (!sndTabStore) { sndTabStore = new Audio('m4a/sf_tienda.wav'); sndTabStore.volume = 0.26; }
+            if (!sndTabGallery) { sndTabGallery = new Audio('m4a/sf_galeria.wav'); sndTabGallery.volume = 0.26; }
+            if (!sndTabGamepad) { sndTabGamepad = new Audio('m4a/sf_mandos.wav'); sndTabGamepad.volume = 0.26; }
+            if (!sndTabAchievements) { sndTabAchievements = new Audio('m4a/sf_logros.wav'); sndTabAchievements.volume = 0.26; }
+            if (!sndTabSettings) { sndTabSettings = new Audio('m4a/sf_config.wav'); sndTabSettings.volume = 0.26; }
         };
-
-        const tryStartBgm = () => {
-            if (!enabled || !bgm) return;
-            bgm.play().then(() => {
-                audioUnlocked = true;
-            }).catch(() => {
-                // Se desbloqueará al menor movimiento de cursor del usuario
-            });
-        };
-
-        const unlockAudioAndPlay = () => {
-            initAudio();
-            tryStartBgm();
-        };
-
-        // Activación inmediata en cuanto se ejecuta el script
-        initAudio();
-        tryStartBgm();
-
-        // Escuchadores de desbloqueo instantáneo al mover el ratón o tocar la pantalla
-        const unlockEvents = ['mousemove', 'pointermove', 'mouseover', 'pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
-        const handleFirstInteraction = () => {
-            if (!audioUnlocked) {
-                unlockAudioAndPlay();
-            }
-        };
-
-        unlockEvents.forEach(evt => {
-            window.addEventListener(evt, handleFirstInteraction, { passive: true });
-            document.addEventListener(evt, handleFirstInteraction, { passive: true });
-        });
 
         const play = (type = 'tap') => {
             if (!enabled) return;
-            initAudio();
-            if (!audioUnlocked) unlockAudioAndPlay();
+            setTimeout(() => {
+                initAudio();
 
-            const src = (type === 'back' || type === 'open' || type === 'tap') ? sndOpen : sndMove;
-            if (!src) return;
-            try {
-                const clone = src.cloneNode(true);
-                clone.volume = src.volume;
-                clone.play().catch(() => {});
-            } catch (_) {}
+                let audioObj = null;
+                if (type === 'move') audioObj = sndMove;
+                else if (type === 'back') audioObj = sndBack;
+                else if (type === 'open') audioObj = sndOpen;
+                else if (type === 'tap') audioObj = sndTap;
+                else if (type === 'tab_home') audioObj = sndTabHome;
+                else if (type === 'tab_news') audioObj = sndTabNews;
+                else if (type === 'tab_store') audioObj = sndTabStore;
+                else if (type === 'tab_gallery') audioObj = sndTabGallery;
+                else if (type === 'tab_gamepad') audioObj = sndTabGamepad;
+                else if (type === 'tab_achievements') audioObj = sndTabAchievements;
+                else if (type === 'tab_settings') audioObj = sndTabSettings;
+                else if (type === 'tab_info') audioObj = sndOpen;
+
+                if (!audioObj || !audioObj.src) return;
+                try {
+                    const sound = new Audio(audioObj.src);
+                    sound.volume = audioObj.volume;
+                    sound.play().catch(() => {});
+                } catch (_) {}
+            }, 0);
         };
-
-        // Reproducción de sonido de movimiento al pasar el cursor (Hover) sobre cualquier botón o tarjeta
-        let lastHoverTarget = null;
-        let lastMoveSoundTime = 0;
-
-        document.body.addEventListener('mouseover', (e) => {
-            const target = e.target.closest('button, a, .cos-window-card, .seg-btn, .shoulder-key, .sim-game-tile, .sim-prompt-btn, .sim-mini-btn, .dock-btn, .cos-expand-trigger, .faq-trigger, .icon-pill-btn, [role="button"], [tabindex]');
-            if (target && target !== lastHoverTarget) {
-                lastHoverTarget = target;
-                const now = Date.now();
-                if (now - lastMoveSoundTime > 35) { // Debounce sutil de 35ms para respuesta táctil limpia
-                    lastMoveSoundTime = now;
-                    if (!enabled) return;
-                    initAudio();
-                    if (!audioUnlocked) unlockAudioAndPlay();
-                    try {
-                        const clone = sndMove.cloneNode(true);
-                        clone.volume = sndMove.volume;
-                        clone.play().catch(() => {});
-                    } catch (_) {}
-                }
-            }
-        }, { passive: true });
 
         const toggle = () => {
             enabled = !enabled;
             localStorage.setItem('cos_sfx', enabled ? 'on' : 'off');
-            initAudio();
             if (enabled) {
-                unlockAudioAndPlay();
                 play('open');
-            } else {
-                if (bgm) {
-                    bgm.pause();
-                }
             }
             return enabled;
         };
@@ -1349,24 +1311,13 @@
 
             if (playSound) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-                SFX.play(targetId === 'home' ? 'back' : 'tap');
+                SFX.play('tab_' + targetId);
             }
         };
 
         dockTabs.forEach((tab) => {
             const targetId = tab.getAttribute('data-dock-target');
             tab.addEventListener('click', () => switchView(targetId, true));
-            tab.addEventListener('mouseenter', () => {
-                if (!tooltip) return;
-                tooltip.textContent = getTabLabel(tab);
-                tooltip.classList.add('visible');
-            });
-            tab.addEventListener('mouseleave', () => {
-                if (!tooltip) return;
-                const activeTab = dockTabs.find((t) => t.classList.contains('active'));
-                tooltip.textContent = getTabLabel(activeTab);
-                tooltip.classList.remove('visible');
-            });
         });
 
         if (brandHomeBtn) {

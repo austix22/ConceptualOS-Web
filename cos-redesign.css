@@ -2866,11 +2866,15 @@ body.dark-mode .col-chart-tooltip {
     transform: translateY(0);
 }
 
+.cos-dock-tooltip {
+    display: none !important;
+}
+
 .cos-fixed-dock-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
+    gap: 8px;
+    padding: 10px 16px;
     border-radius: var(--radius-pill);
     background: var(--surface-glass-strong);
     backdrop-filter: blur(24px) saturate(180%);
@@ -2886,16 +2890,16 @@ body.dark-mode .col-chart-tooltip {
 
 .cos-dock-sep {
     width: 1.5px;
-    height: 26px;
+    height: 28px;
     background: var(--border-subtle);
-    margin: 0 2px;
+    margin: 0 4px;
     flex-shrink: 0;
 }
 
 .cos-dock-tab {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
