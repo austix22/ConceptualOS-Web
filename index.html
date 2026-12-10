@@ -50,28 +50,28 @@
         <div class="cos-view-panel active" id="view-home" data-view-panel="home">
             <section id="inicio" class="hero-compact-section">
                 <div class="container">
-                    <!-- Centralized Main Container Card (Replaces external Top Header) -->
-                    <div class="cos-hero-shell">
-                        <!-- Top bar INSIDE container: ONLY Brand + Language & Dark Mode toggles -->
-                        <div class="shell-top-controls">
-                            <div class="shell-brand-badge">
-                                <img src="app_icon.png?v=12" alt="COS Launcher" class="shell-brand-icon">
-                                <div class="shell-brand-copy">
-                                    <strong>COS Launcher</strong>
-                                </div>
-                            </div>
-
-                            <div class="shell-utility-pills">
-                                <button type="button" class="icon-pill-btn lang-btn" id="langToggle" title="Cambiar idioma / Change language">
-                                    <i class="fa-solid fa-globe"></i>
-                                    <span id="langCode">EN</span>
-                                </button>
-                                <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Modo Claro / Oscuro" aria-label="Cambiar tema claro u oscuro">
-                                    <i class="fa-solid fa-moon"></i>
-                                </button>
+                    <!-- Top bar OUTSIDE container card: ONLY Brand + Language & Dark Mode toggles -->
+                    <div class="shell-top-controls">
+                        <div class="shell-brand-badge">
+                            <img src="app_icon.png?v=12" alt="COS Launcher" class="shell-brand-icon">
+                            <div class="shell-brand-copy">
+                                <strong>COS Launcher</strong>
                             </div>
                         </div>
 
+                        <div class="shell-utility-pills">
+                            <button type="button" class="icon-pill-btn lang-btn" id="langToggle" title="Cambiar idioma / Change language">
+                                <i class="fa-solid fa-globe"></i>
+                                <span id="langCode">EN</span>
+                            </button>
+                            <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Modo Claro / Oscuro" aria-label="Cambiar tema claro u oscuro">
+                                <i class="fa-solid fa-moon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Container Card -->
+                    <div class="cos-hero-shell">
                         <!-- Compact Hero Copy -->
                         <div class="hero-header compact">
                             <h1 class="hero-title">
@@ -81,16 +81,6 @@
                             <p class="hero-subtitle" data-i18n="hero_subtitle">
                                 Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.
                             </p>
-                            <div class="hero-actions">
-                                <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    <i class="fa-brands fa-google-play"></i>
-                                    <span data-i18n="hero_btn_dl">Descargar en Google Play</span>
-                                </a>
-                                <button type="button" class="btn btn-secondary" id="heroOpenModulesBtn">
-                                    <span data-i18n="hero_btn_explore">Explorar funciones</span>
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </button>
-                            </div>
                         </div>
 
                         <!-- Segmented Switcher LB [ Inicio | Biblioteca | Ajustes ] RB -->
@@ -119,16 +109,27 @@
                             <div class="handheld-3d-wrapper" id="handheld3D">
                                 <div class="handheld-float">
                                     <div class="handheld-floor-shadow"></div>
-                                    <div class="handheld-body">
-                                        <span class="trigger-l" aria-hidden="true"></span>
-                                        <span class="trigger-r" aria-hidden="true"></span>
 
-                                        <div class="grip-side" aria-hidden="true">
+                                    <!-- Telescopic Back Bridge -->
+                                    <div class="telescopic-bridge" aria-hidden="true">
+                                        <span class="bridge-rail"></span>
+                                    </div>
+
+                                    <div class="handheld-body telescopic-gamepad">
+                                        <!-- Left Telescopic Grip -->
+                                        <div class="grip-side grip-left" aria-hidden="true">
+                                            <span class="trigger-l" aria-hidden="true"></span>
+                                            <div class="clamp-cushion clamp-left"></div>
                                             <div class="thumbstick"></div>
                                             <div class="dpad-cluster"></div>
                                         </div>
 
-                                        <div class="handheld-screen-bezel" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
+                                        <!-- Clamped Smartphone Screen -->
+                                        <div class="handheld-screen-bezel smartphone-frame" id="handheldScreenBezel" role="button" tabindex="0" aria-label="Ampliar captura de COS Launcher">
+                                            <div class="phone-top-bar" aria-hidden="true">
+                                                <span class="phone-camera-hole"></span>
+                                                <span class="phone-earpiece"></span>
+                                            </div>
                                             <div class="handheld-viewport">
                                                 <img src="img/cos_home_new.jpg" alt="COS Launcher — Pantalla de Inicio" class="screen-slide active" loading="eager">
                                                 <img src="img/cos_library_new.jpg" alt="COS Launcher — Biblioteca de Juegos" class="screen-slide" loading="lazy">
@@ -141,7 +142,10 @@
                                             </div>
                                         </div>
 
-                                        <div class="grip-side" aria-hidden="true">
+                                        <!-- Right Telescopic Grip -->
+                                        <div class="grip-side grip-right" aria-hidden="true">
+                                            <span class="trigger-r" aria-hidden="true"></span>
+                                            <div class="clamp-cushion clamp-right"></div>
                                             <div class="abxy-cluster">
                                                 <span class="abxy-dot dot-y"></span>
                                                 <span class="abxy-dot dot-b"></span>
@@ -162,10 +166,14 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <p class="console-caption" id="consoleCaption">
-                                Inicio — Carrusel fluido con fondos dinámicos y accesos rápidos en el dock flotante.
-                            </p>
+                        <!-- Single Download Action Button (Positioned BELOW the 3D console simulator) -->
+                        <div class="hero-actions hero-actions-bottom">
+                            <a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                                <i class="fa-brands fa-google-play"></i>
+                                <span data-i18n="hero_btn_dl">Lanzamiento oficial en Google Play</span>
+                            </a>
                         </div>
                     </div>
 

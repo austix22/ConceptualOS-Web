@@ -146,7 +146,7 @@
             hero_title_2: 'en una consola limpia.',
             hero_subtitle:
                 'Organiza juegos de Android y emuladores con navegación nativa para mandos, biblioteca 3D, logros de RetroAchievements y panel rápido en partida.',
-            hero_btn_dl: 'Descargar en Google Play',
+            hero_btn_dl: 'Lanzamiento oficial en Google Play',
             hero_btn_explore: 'Explorar funciones',
 
             tab_home: 'Inicio',
@@ -309,7 +309,7 @@
             hero_title_2: 'in a clean console.',
             hero_subtitle:
                 'Organize Android games and emulators with native controller navigation, a 3D library, RetroAchievements tracking, and an in-game quick overlay.',
-            hero_btn_dl: 'Get it on Google Play',
+            hero_btn_dl: 'Official release on Google Play',
             hero_btn_explore: 'Explore features',
 
             tab_home: 'Home',
