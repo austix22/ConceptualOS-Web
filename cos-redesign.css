@@ -2963,6 +2963,13 @@ body.dark-mode .cos-fixed-dock-pill {
 .cos-hero-shell {
     position: relative;
     text-align: center;
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 32px;
+    padding: 24px 28px 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
     transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
@@ -2971,7 +2978,7 @@ body.dark-mode .cos-fixed-dock-pill {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .shell-brand-badge {
@@ -3014,14 +3021,13 @@ body.dark-mode .cos-fixed-dock-pill {
 
 .hero-header.compact {
     max-width: 680px;
-    margin: 0 auto 22px;
-    background: var(--surface-glass-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-glass);
-    border-radius: 28px;
-    padding: 24px 32px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    margin: 0 auto 26px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    padding: 0;
+    box-shadow: none;
 }
 
 .hero-header.compact .hero-title {
