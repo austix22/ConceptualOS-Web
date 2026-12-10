@@ -534,6 +534,29 @@
             }, 0);
         };
 
+        let bgmAudio = null;
+        let bgmPlaying = false;
+
+        const toggleBgm = () => {
+            if (!bgmAudio) {
+                bgmAudio = new Audio('m4a/glassbreeze.wav');
+                bgmAudio.volume = 0.12;
+                bgmAudio.loop = true;
+            }
+            bgmPlaying = !bgmPlaying;
+            if (bgmPlaying) {
+                bgmAudio.play().then(() => {
+                    bgmPlaying = true;
+                }).catch(() => {
+                    bgmPlaying = false;
+                });
+            } else {
+                bgmAudio.pause();
+                bgmPlaying = false;
+            }
+            return bgmPlaying;
+        };
+
         const toggle = () => {
             enabled = !enabled;
             localStorage.setItem('cos_sfx', enabled ? 'on' : 'off');
@@ -543,7 +566,7 @@
             return enabled;
         };
 
-        return { play, toggle, isEnabled: () => enabled };
+        return { play, toggle, toggleBgm, isEnabled: () => enabled, isBgmPlaying: () => bgmPlaying };
     })();
 
     /* ----------------------------------------------------------------------
@@ -1806,6 +1829,25 @@
             langBtn.addEventListener('click', () => {
                 SFX.play('tap');
                 applyLanguage(currentLang === 'es' ? 'en' : 'es');
+            });
+        }
+
+        // BGM Background Music Header Toggle Button
+        const bgmBtn = document.getElementById('bgmToggleBtn');
+        const syncBgmIcon = (isPlaying) => {
+            if (!bgmBtn) return;
+            bgmBtn.innerHTML = isPlaying
+                ? '<i class="fa-solid fa-music"></i>'
+                : '<i class="fa-solid fa-volume-xmark"></i>';
+            bgmBtn.classList.toggle('active', isPlaying);
+            bgmBtn.setAttribute('aria-pressed', String(isPlaying));
+        };
+        syncBgmIcon(false);
+        if (bgmBtn) {
+            bgmBtn.addEventListener('click', () => {
+                const isPlaying = SFX.toggleBgm();
+                syncBgmIcon(isPlaying);
+                SFX.play('tap');
             });
         }
 

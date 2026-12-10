@@ -50,8 +50,8 @@
         <div class="cos-view-panel active" id="view-home" data-view-panel="home">
             <section id="inicio" class="hero-compact-section">
                 <div class="container">
-                    <!-- Top bar OUTSIDE container card: ONLY Brand + Language & Dark Mode toggles -->
-                    <div class="shell-top-controls">
+                    <!-- Encapsulated Top Header Card -->
+                    <div class="shell-top-controls shell-top-card">
                         <div class="shell-brand-badge">
                             <img src="app_icon.png?v=12" alt="COS Launcher" class="shell-brand-icon">
                             <div class="shell-brand-copy">
@@ -67,6 +67,15 @@
                             <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="Modo Claro / Oscuro" aria-label="Cambiar tema claro u oscuro">
                                 <i class="fa-solid fa-moon"></i>
                             </button>
+                            <button type="button" class="icon-pill-btn bgm-header-btn" id="bgmToggleBtn" title="Música de fondo / Background Music" aria-label="Activar música de fondo">
+                                <i class="fa-solid fa-volume-xmark"></i>
+                            </button>
+                            <a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="icon-pill-btn yt-header-btn" title="Canal de YouTube">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                            <a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="icon-pill-btn kofi-header-btn" title="Apoyar en Ko-fi">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </a>
                         </div>
                     </div>
 
@@ -795,15 +804,58 @@
 
     </main>
 
-    <!-- Footer -->
+    <!-- Modern Complete Footer (Without GitHub) -->
     <footer class="cos-footer">
         <div class="container">
-            <div class="footer-inner">
-                <span data-i18n="footer_rights">© 2026 COS Launcher.</span>
-                <a href="mailto:conceptualos.dev@gmail.com" class="footer-email"><i class="fa-regular fa-envelope"></i> conceptualos.dev@gmail.com</a>
+            <div class="footer-main-grid">
+                <!-- Column 1: Brand & Tagline -->
+                <div class="footer-brand-col">
+                    <div class="footer-brand-badge">
+                        <img src="app_icon.png?v=12" alt="COS Launcher" class="footer-brand-icon">
+                        <span class="footer-brand-title">COS Launcher</span>
+                    </div>
+                    <p class="footer-tagline" data-i18n="footer_tagline">
+                        Un launcher de consola moderno, minimalista y ultra fluido, diseñado desde cero con Jetpack Compose para Android, portátiles y emulación.
+                    </p>
+                    <div class="footer-badge-pills">
+                        <span class="footer-pill"><i class="fa-brands fa-android"></i> Android 9.0+</span>
+                        <span class="footer-pill"><i class="fa-solid fa-gamepad"></i> 100% Gamepad</span>
+                        <span class="footer-pill"><i class="fa-solid fa-code"></i> v1.1.6</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Navigation -->
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title" data-i18n="footer_nav_title">Navegación</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#inicio"><i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav_home">Inicio</span></a></li>
+                        <li><a href="#view-info"><i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav_features">Biblioteca 3D</span></a></li>
+                        <li><a href="#view-info"><i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav_retroachievements">RetroAchievements</span></a></li>
+                        <li><a href="#view-info"><i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav_store">Tienda & Applets</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact & Community -->
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title" data-i18n="footer_contact_title">Contacto & Comunidad</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="mailto:conceptualos.dev@gmail.com" class="footer-contact-link"><i class="fa-regular fa-envelope"></i> conceptualos.dev@gmail.com</a></li>
+                        <li><a href="https://ko-fi.com/austix" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><i class="fa-solid fa-mug-hot"></i> Apoyar en Ko-fi</a></li>
+                        <li><a href="https://www.youtube.com/@ConceptualOS" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><i class="fa-brands fa-youtube"></i> Canal de YouTube</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.austin.conceptualos" target="_blank" rel="noopener noreferrer" class="footer-contact-link"><i class="fa-brands fa-google-play"></i> Google Play Store</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <span data-i18n="footer_rights">© 2026 COS Launcher. Todos los derechos reservados.</span>
+                <div class="footer-status-chip">
+                    <span class="status-dot"></span>
+                    <span data-i18n="footer_status">COS v1.1.6 Operativo</span>
+                </div>
                 <span class="footer-author">
                     <span data-i18n="footer_dev">Desarrollado por</span> <strong>Austin González</strong>
-                    <svg width="18" height="12" viewBox="0 0 6 4" xmlns="http://www.w3.org/2000/svg" aria-label="Costa Rica"><rect width="6" height="4" fill="#002B7F"/><rect y="0.667" width="6" height="2.667" fill="#FFFFFF"/><rect y="1.333" width="6" height="1.333" fill="#CE1126"/></svg>
+                    <svg width="20" height="13" viewBox="0 0 6 4" xmlns="http://www.w3.org/2000/svg" class="cr-flag" aria-label="Costa Rica"><rect width="6" height="4" fill="#002B7F"/><rect y="0.667" width="6" height="2.667" fill="#FFFFFF"/><rect y="1.333" width="6" height="1.333" fill="#CE1126"/></svg>
                 </span>
             </div>
         </div>
