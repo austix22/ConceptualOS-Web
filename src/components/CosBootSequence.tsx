@@ -188,7 +188,7 @@ export function CosBootSequence({
       <div className="relative z-10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <img
-            src="/assets/aistudio/cos_app_icon_b6d6363e.png"
+            src="./assets/aistudio/cos_app_icon_b6d6363e.png"
             alt=""
             aria-hidden="true"
             width={22}

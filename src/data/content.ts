@@ -22,7 +22,7 @@ export const SOCIAL_LINKS = {
 export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'home-light',
-    src: '/assets/aistudio/Screenshot_20261222_201229_COS_Launcher_12be15f0.jpg',
+    src: './assets/aistudio/Screenshot_20261222_201229_COS_Launcher_12be15f0.jpg',
     title: {
       es: 'Inicio · Modo Claro',
       en: 'Home · Light Mode',
@@ -38,7 +38,7 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     id: 'home-dark-xmb',
-    src: '/assets/aistudio/Screenshot_20261222_201246_COS_Launcher_d786ae8c.jpg',
+    src: './assets/aistudio/Screenshot_20261222_201246_COS_Launcher_d786ae8c.jpg',
     title: {
       es: 'Vista Vertical · Modo Oscuro',
       en: 'Vertical List · Dark Mode',
@@ -54,7 +54,7 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     id: 'all-software',
-    src: '/assets/aistudio/Screenshot_20261222_201258_COS_Launcher_e93d2c34.jpg',
+    src: './assets/aistudio/Screenshot_20261222_201258_COS_Launcher_e93d2c34.jpg',
     title: {
       es: 'Biblioteca Completa',
       en: 'All Software Library',
@@ -70,7 +70,7 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     id: 'collection-consoles',
-    src: '/assets/aistudio/Screenshot_20261222_201310_COS_Launcher_5c23a7ed.jpg',
+    src: './assets/aistudio/Screenshot_20261222_201310_COS_Launcher_5c23a7ed.jpg',
     title: {
       es: 'Colección por Consolas',
       en: 'Console Collection',

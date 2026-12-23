@@ -13,7 +13,7 @@ interface CosHeaderProps {
 function CosLogoMark() {
   return (
     <img
-      src="/assets/aistudio/cos_app_icon_b6d6363e.png"
+      src="./assets/aistudio/cos_app_icon_b6d6363e.png"
       alt="COS Launcher"
       width={36}
       height={36}

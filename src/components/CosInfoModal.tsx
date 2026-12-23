@@ -92,7 +92,7 @@ export function CosInfoModal({
         <div className="shrink-0 h-14 px-4 sm:px-6 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-4 bg-[#F8FAFC] dark:bg-[#151B2B]">
           <div className="flex items-center gap-2.5 min-w-0">
             <img
-              src="/assets/aistudio/cos_app_icon_b6d6363e.png"
+              src="./assets/aistudio/cos_app_icon_b6d6363e.png"
               alt=""
               aria-hidden="true"
               width={26}

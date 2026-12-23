@@ -1,7 +1,7 @@
 import type { Language } from './content';
 
 export const COS_HUB_SCREENSHOT =
-  '/assets/aistudio/Screenshot_20261222_202357_RetroArch_ff2ef71e.jpg';
+  './assets/aistudio/Screenshot_20261222_202357_RetroArch_ff2ef71e.jpg';
 
 export type PillarId = 'gamepad' | 'scraping' | 'rcheevos' | 'overlay';
 

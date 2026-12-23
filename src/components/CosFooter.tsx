@@ -32,7 +32,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
           <CosReveal variant="up" delay={0} className="md:col-span-5">
             <div className="inline-flex items-center gap-2.5">
               <img
-                src="/assets/aistudio/cos_app_icon_b6d6363e.png"
+                src="./assets/aistudio/cos_app_icon_b6d6363e.png"
                 alt="COS Launcher"
                 width={32}
                 height={32}
