@@ -1,0 +1,6 @@
+{
+  "name": "COS Launcher",
+  "description": "Mejora tu experiencia de juego en Android. Organiza tus juegos, consolas y emuladores en un solo lugar con COS Launcher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
