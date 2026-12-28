@@ -40,16 +40,16 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'home-dark-xmb',
     src: './assets/aistudio/Screenshot_20261222_201246_COS_Launcher_d786ae8c.jpg',
     title: {
-      es: 'Diseño Vertical · Modo Oscuro',
-      en: 'Vertical Layout · Dark Mode',
+      es: 'Diseño de 3 filas · Modo Oscuro',
+      en: '3-Row Layout · Dark Mode',
     },
     subtitle: {
-      es: 'Lista vertical en lienzo Obsidiana con cuadrícula Aurora animada.',
-      en: 'Vertical list on Obsidian canvas with animated Aurora dot grid.',
+      es: 'Vista de 3 filas en lienzo Obsidiana con cuadrícula Aurora animada.',
+      en: '3-row layout on Obsidian canvas with animated Aurora dot grid.',
     },
     alt: {
-      es: 'Captura de pantalla de COS Launcher en modo oscuro con diseño vertical',
-      en: 'COS Launcher screenshot in dark mode with vertical layout',
+      es: 'Captura de pantalla de COS Launcher en modo oscuro con diseño de 3 filas',
+      en: 'COS Launcher screenshot in dark mode with 3-row layout',
     },
   },
   {
