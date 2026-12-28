@@ -89,9 +89,8 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
 export const COPY = {
   es: {
     header: {
-      youtubeLabel: 'YouTube',
-      youtubeAria: 'Ir al canal de YouTube de ConceptualOS',
-      kofiAria: 'Apoyar en Ko-fi',
+      kofiLabel: 'Apoyar',
+      kofiAria: 'Apoyar el proyecto en Ko-fi',
       themeToDark: 'Cambiar a modo oscuro',
       themeToLight: 'Cambiar a modo claro',
       languageAria: 'Cambiar idioma',
@@ -118,9 +117,8 @@ export const COPY = {
   },
   en: {
     header: {
-      youtubeLabel: 'YouTube',
-      youtubeAria: 'Visit the ConceptualOS YouTube channel',
-      kofiAria: 'Support on Ko-fi',
+      kofiLabel: 'Support',
+      kofiAria: 'Support the project on Ko-fi',
       themeToDark: 'Switch to dark mode',
       themeToLight: 'Switch to light mode',
       languageAria: 'Switch language',

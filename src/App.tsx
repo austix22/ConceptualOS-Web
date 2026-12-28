@@ -8,6 +8,7 @@ import { CosHubOverlaySection } from './components/CosHubOverlaySection';
 import { CosInfoModal } from './components/CosInfoModal';
 import { CosInfoSection } from './components/CosInfoSection';
 import { CosKeyPillarsSection } from './components/CosKeyPillarsSection';
+import { CosKofiModal } from './components/CosKofiModal';
 import type { Language, ThemeMode } from './data/content';
 import type { InfoModalTab } from './data/info';
 import { resolveModuleAlias, type ModuleId } from './data/modules';
@@ -44,6 +45,7 @@ export default function App() {
     () => parseModuleFromHash() ?? 'novedades'
   );
   const [infoModalTab, setInfoModalTab] = useState<InfoModalTab | null>(null);
+  const [isKofiModalOpen, setIsKofiModalOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -102,6 +104,7 @@ export default function App() {
         onChangeLanguage={setLanguage}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onOpenKofiModal={() => setIsKofiModalOpen(true)}
         onNavigateHome={navigateHome}
       />
 
@@ -133,6 +136,13 @@ export default function App() {
         language={language}
         onChangeTab={setInfoModalTab}
         onClose={() => setInfoModalTab(null)}
+      />
+
+      {/* Dedicated Ko-fi Support Window */}
+      <CosKofiModal
+        isOpen={isKofiModalOpen}
+        language={language}
+        onClose={() => setIsKofiModalOpen(false)}
       />
     </div>
   );
