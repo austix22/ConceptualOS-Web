@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Language } from '../data/content';
 import { KEY_PILLARS, SECTIONS_COPY } from '../data/features';
 import { CosReveal, useAnimatedCounter } from './CosReveal';
-import { CosStickerIcon } from './CosStickerIcon';
+import { CosGamepadArt, CosStickerIcon } from './CosStickerIcon';
 
 interface CosKeyPillarsSectionProps {
   language: Language;
@@ -12,74 +12,18 @@ const SCRAPER_SOURCES = ['ScreenScraper', 'SteamGridDB', 'IGDB'] as const;
 
 function CosLargeGamepadVisual() {
   return (
-    <div className="relative overflow-hidden rounded-[10px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.10] py-3.5 px-4 flex items-center justify-center min-h-[104px]">
+    <div className="relative overflow-hidden rounded-[10px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.10] py-3 px-4 flex items-center justify-center min-h-[108px]">
       {/* Subtle COS ambient halo behind controller */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute w-36 h-16 rounded-full blur-2xl cos-gradient-bg opacity-20 dark:opacity-30 transition-opacity duration-300 group-hover/card:opacity-40"
+        className="pointer-events-none absolute w-40 h-16 rounded-full blur-2xl cos-gradient-bg opacity-18 dark:opacity-28 transition-opacity duration-300 group-hover/card:opacity-38"
       />
 
-      <svg
-        width="136"
-        height="78"
-        viewBox="0 0 136 78"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="relative z-10 cos-dock-gamepad drop-shadow-[0_8px_16px_rgba(14,165,233,0.18)]"
-      >
-        <defs>
-          <linearGradient id="cosPadBodyLight" x1="14" y1="12" x2="122" y2="66" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#E6EDF6" />
-          </linearGradient>
-          <linearGradient id="cosPadAccent" x1="22" y1="20" x2="114" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0EA5E9" />
-            <stop offset="50%" stopColor="#7C6CF6" />
-            <stop offset="100%" stopColor="#38BDF8" />
-          </linearGradient>
-        </defs>
-
-        {/* Shoulder triggers LB / RB */}
-        <path
-          d="M27 14C27 10.5 31 8.5 36.5 8.5H47C49.5 8.5 51 10 51 12.5V16H27V14Z"
-          fill="url(#cosPadAccent)"
-          opacity="0.9"
-        />
-        <path
-          d="M85 12.5C85 10 86.5 8.5 89 8.5H99.5C105 8.5 109 10.5 109 14V16H85V12.5Z"
-          fill="url(#cosPadAccent)"
-          opacity="0.9"
-        />
-
-        {/* Ergonomic console controller shell */}
-        <path
-          d="M35 15H101C113 15 121.5 23.5 124.5 36.5L128 53.5C129.6 61.5 124.6 68.5 117.2 68.5C112.4 68.5 108.4 65.5 105.6 61.2L98.4 50.5C96.8 48.2 94.3 47 91.5 47H44.5C41.7 47 39.2 48.2 37.6 50.5L30.4 61.2C27.6 65.5 23.6 68.5 18.8 68.5C11.4 68.5 6.4 61.5 8 53.5L11.5 36.5C14.5 23.5 23 15 35 15Z"
-          className="fill-[#FFFFFF] dark:fill-[#1E2638] stroke-[#CBD5E1] dark:stroke-white/20"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-
-        {/* Left D-Pad cross */}
-        <rect x="31" y="25" width="7" height="19" rx="2.2" className="fill-[#334155] dark:fill-[#CBD5E1]" />
-        <rect x="25" y="31" width="19" height="7" rx="2.2" className="fill-[#334155] dark:fill-[#CBD5E1]" />
-
-        {/* Left & Right Analog Sticks with COS Cyan-Lilac rings */}
-        <circle cx="51" cy="41" r="7.5" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#0EA5E9" strokeWidth="1.8" />
-        <circle cx="51" cy="41" r="4.2" className="fill-[#182538] dark:fill-[#38BDF8]" />
-
-        <circle cx="85" cy="41" r="7.5" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#7C6CF6" strokeWidth="1.8" />
-        <circle cx="85" cy="41" r="4.2" className="fill-[#182538] dark:fill-[#A78BFA]" />
-
-        {/* Center COS Menu / Guide Pill */}
-        <rect x="61.5" y="26.5" width="13" height="5" rx="2.5" fill="url(#cosPadAccent)" />
-
-        {/* Authentic COS A/B/X/Y Face Buttons */}
-        <circle cx="101.5" cy="26.5" r="3.4" fill="#F59E0B" />
-        <circle cx="109" cy="34" r="3.4" fill="#EF4444" />
-        <circle cx="101.5" cy="41.5" r="3.4" fill="#22C55E" />
-        <circle cx="94" cy="34" r="3.4" fill="#3B82F6" />
-      </svg>
+      <CosGamepadArt
+        width={154}
+        height={92}
+        className="relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:-translate-y-1 group-hover/card:scale-[1.03]"
+      />
     </div>
   );
 }

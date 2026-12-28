@@ -335,3 +335,114 @@ export function CosStickerIcon({
     </svg>
   );
 }
+
+interface CosGamepadArtProps {
+  width?: number;
+  height?: number;
+  className?: string;
+}
+
+/**
+ * Sleek, ergonomic COS console controller illustration with contoured grips,
+ * sculpted triggers, D-pad, dual thumbsticks, and ABXY buttons.
+ */
+export function CosGamepadArt({
+  width = 148,
+  height = 90,
+  className = '',
+}: CosGamepadArtProps) {
+  const uid = useId().replace(/:/g, '');
+  const triggerLeftGrad = `cos-pad-tl-${uid}`;
+  const triggerRightGrad = `cos-pad-tr-${uid}`;
+  const guideGrad = `cos-pad-guide-${uid}`;
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 160 96"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={`shrink-0 drop-shadow-[0_10px_18px_rgba(14,165,233,0.16)] dark:drop-shadow-[0_12px_22px_rgba(0,0,0,0.5)] ${className}`}
+    >
+      <defs>
+        <linearGradient id={triggerLeftGrad} x1="28" y1="10" x2="54" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0EA5E9" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+        <linearGradient id={triggerRightGrad} x1="106" y1="10" x2="132" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#0EA5E9" />
+        </linearGradient>
+        <linearGradient id={guideGrad} x1="74" y1="27" x2="86" y2="39" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0EA5E9" />
+          <stop offset="100%" stopColor="#7C6CF6" />
+        </linearGradient>
+      </defs>
+
+      {/* Sculpted Shoulder Bumpers (LB / RB) */}
+      <path
+        d="M27 23C29 14.5 36.5 11.5 49 12.2C52.2 12.4 54.5 14 55.2 17.5L27 23Z"
+        fill={`url(#${triggerLeftGrad})`}
+      />
+      <path
+        d="M133 23C131 14.5 123.5 11.5 111 12.2C107.8 12.4 105.5 14 104.8 17.5L133 23Z"
+        fill={`url(#${triggerRightGrad})`}
+      />
+
+      {/* Ergonomic Controller Shell */}
+      <path
+        d="M44 17.5C64 16.5 96 16.5 116 17.5C133 18.4 144.5 31 149 58.5C151.4 73.2 142.2 83 130.8 81C121.5 79.4 116.2 69.2 109.5 61.5C105.4 56.8 100 55.5 93.5 55.5H66.5C60 55.5 54.6 56.8 50.5 61.5C43.8 69.2 38.5 79.4 29.2 81C17.8 83 8.6 73.2 11 58.5C15.5 31 27 18.4 44 17.5Z"
+        className="fill-[#FFFFFF] dark:fill-[#1E2638] stroke-[#CBD5E1] dark:stroke-white/[0.18]"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+
+      {/* Subtle Palm Grip Contour Seams */}
+      <path
+        d="M32 23.5C24.5 37 21.5 55 24 75.5"
+        className="stroke-[#E2E8F0] dark:stroke-white/[0.08]"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M128 23.5C135.5 37 138.5 55 136 75.5"
+        className="stroke-[#E2E8F0] dark:stroke-white/[0.08]"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+
+      {/* Left Sculpted D-Pad */}
+      <g>
+        <rect x="38" y="25.5" width="6.4" height="19" rx="2" className="fill-[#1E293B] dark:fill-[#E2E8F0]" />
+        <rect x="31.7" y="31.8" width="19" height="6.4" rx="2" className="fill-[#1E293B] dark:fill-[#E2E8F0]" />
+        <circle cx="41.2" cy="35" r="2.1" className="fill-[#475569] dark:fill-[#94A3B8]" />
+      </g>
+
+      {/* Center Menu (- / Guide / +) */}
+      <rect x="65" y="28.5" width="5.5" height="2.6" rx="1.3" className="fill-[#94A3B8] dark:fill-[#64748B]" />
+      <circle cx="80" cy="31" r="4.6" fill={`url(#${guideGrad})`} />
+      <circle cx="80" cy="31" r="1.9" fill="#FFFFFF" opacity="0.92" />
+      <rect x="89.5" y="28.5" width="5.5" height="2.6" rx="1.3" className="fill-[#94A3B8] dark:fill-[#64748B]" />
+
+      {/* Dual Recessed Analog Thumbsticks */}
+      <g>
+        <circle cx="60.5" cy="44.5" r="8" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#0EA5E9" strokeWidth="1.5" />
+        <circle cx="60.5" cy="44.5" r="5.1" className="fill-[#1E293B] dark:fill-[#334155]" />
+        <circle cx="60.5" cy="44.5" r="2.2" className="fill-[#38BDF8]" opacity="0.85" />
+      </g>
+      <g>
+        <circle cx="99.5" cy="44.5" r="8" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#7C6CF6" strokeWidth="1.5" />
+        <circle cx="99.5" cy="44.5" r="5.1" className="fill-[#1E293B] dark:fill-[#334155]" />
+        <circle cx="99.5" cy="44.5" r="2.2" className="fill-[#A78BFA]" opacity="0.85" />
+      </g>
+
+      {/* Authentic COS A / B / X / Y Face Buttons */}
+      <circle cx="119" cy="27.2" r="3.3" fill="#F59E0B" />
+      <circle cx="126.8" cy="35" r="3.3" fill="#EF4444" />
+      <circle cx="119" cy="42.8" r="3.3" fill="#22C55E" />
+      <circle cx="111.2" cy="35" r="3.3" fill="#3B82F6" />
+    </svg>
+  );
+}

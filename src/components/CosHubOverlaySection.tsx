@@ -18,7 +18,6 @@ import {
   type HubFeatureId,
 } from '../data/features';
 import { CosReveal } from './CosReveal';
-import { CosStickerIcon } from './CosStickerIcon';
 
 interface CosHubOverlaySectionProps {
   language: Language;
@@ -91,12 +90,9 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
       {/* Split Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-7 sm:mb-8">
         <CosReveal variant="left" delay={0} className="max-w-[540px]">
-          <div className="inline-flex items-center gap-2.5 mb-2">
-            <CosStickerIcon id="overlay" size={28} />
-            <span className="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8]">
-              {ui.hubKicker}
-            </span>
-          </div>
+          <p className="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
+            {ui.hubKicker}
+          </p>
           <h2
             id="cos-hub-heading"
             className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-tight leading-[1.12] text-[#182538] dark:text-[#F8FAFC]"
