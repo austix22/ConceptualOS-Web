@@ -137,8 +137,8 @@ export const HUB_FEATURES: HubFeatureItem[] = [
       en: 'Stats',
     },
     description: {
-      es: 'Monitorea temperatura de batería y CPU, RAM libre, procesador y tiempo de sesión.',
-      en: 'Monitor battery and CPU temperatures, free RAM, SoC processor, and session timer.',
+      es: 'Monitorea temperatura de batería y CPU, RAM libre y procesador.',
+      en: 'Monitor battery and CPU temperatures, free RAM, and SoC processor.',
     },
   },
 ];

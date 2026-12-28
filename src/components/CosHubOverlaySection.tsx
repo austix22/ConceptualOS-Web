@@ -224,9 +224,6 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
 
             {activeFeature.id === 'stats' && (
               <div className="flex items-center gap-2 shrink-0 text-[12px] font-extrabold tabular-nums">
-                <span className="px-2.5 py-1 rounded-[7px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8]">
-                  60 FPS
-                </span>
                 <span className="px-2.5 py-1 rounded-[7px] bg-[#FEF3C7] dark:bg-[#F59E0B]/20 text-[#D97706] dark:text-[#FBBF24]">
                   38°C CPU
                 </span>
