@@ -52,7 +52,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
             </p>
           </CosReveal>
 
-          {/* Column 2: Essential Information & Download */}
+          {/* Column 2: Project Info & FAQ */}
           <CosReveal variant="up" delay={90} className="md:col-span-3">
             <h3 className="text-[13.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
               {f.infoTitle}
@@ -76,30 +76,10 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                   {ui.tabs.faq}
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenInfoModal('support')}
-                  className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  {ui.tabs.support}
-                </button>
-              </li>
-              <li>
-                <a
-                  href={SOCIAL_LINKS.playStore}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline whitespace-nowrap"
-                >
-                  <span>{f.downloadLink}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
-                </a>
-              </li>
             </ul>
           </CosReveal>
 
-          {/* Column 3: Direct Support & Single-Line Links */}
+          {/* Column 3: Contact (Email + Ko-fi) */}
           <CosReveal variant="up" delay={180} className="md:col-span-4">
             <h3 className="text-[13.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
               {f.supportTitle}
@@ -136,20 +116,8 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
               </p>
             )}
 
-            {/* Clean Single-Line Channel Links */}
-            <div className="flex items-center gap-3 text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
-              <a
-                href={SOCIAL_LINKS.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>YouTube</span>
-                <ExternalLink className="w-3 h-3 opacity-70" strokeWidth={2.2} />
-              </a>
-              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-white/25">
-                ·
-              </span>
+            {/* Ko-fi link */}
+            <div className="flex items-center text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
               <a
                 href={SOCIAL_LINKS.kofi}
                 target="_blank"
