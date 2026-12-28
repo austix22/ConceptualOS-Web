@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChevronDown,
   Code2,
@@ -80,14 +81,16 @@ export function CosInfoModal({
 
   const pillarIcons = [Code2, ShieldCheck, Gamepad2];
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal={isOpen}
       aria-hidden={!isOpen}
       aria-label={ui.modalTitle}
       onClick={onClose}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
           ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/65 pointer-events-auto'
           : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
@@ -332,6 +335,7 @@ export function CosInfoModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

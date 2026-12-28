@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { COPY, SHOWCASE_SLIDES, type Language } from '../data/content';
 
@@ -65,21 +66,23 @@ export function CosScreenshotModal({
   const t = COPY[language].showcase;
   const durationClass = isOpen ? 'duration-[320ms]' : 'duration-[260ms]';
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal={isOpen}
       aria-hidden={!isOpen}
       aria-label={slide.title[language]}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/65 pointer-events-auto'
+          ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/68 pointer-events-auto'
           : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
       }`}
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-[1220px] rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
           isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -158,6 +161,7 @@ export function CosScreenshotModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
