@@ -114,13 +114,6 @@ export const COPY = {
       closeModal: 'Cerrar vista ampliada',
       pausedLabel: 'En pausa',
       autoLabel: 'Rotación automática',
-      replayIntro: 'Ver intro',
-      replayIntroAria: 'Repetir animación de bienvenida',
-    },
-    intro: {
-      welcomeTitle: 'Bienvenido',
-      welcomeSub: 'COS Launcher',
-      skipIntro: 'Ver capturas',
     },
   },
   en: {
@@ -150,13 +143,6 @@ export const COPY = {
       closeModal: 'Close expanded view',
       pausedLabel: 'Paused',
       autoLabel: 'Auto-rotating',
-      replayIntro: 'Replay intro',
-      replayIntroAria: 'Replay welcome animation',
-    },
-    intro: {
-      welcomeTitle: 'Welcome',
-      welcomeSub: 'COS Launcher',
-      skipIntro: 'View screenshots',
     },
   },
 } as const;
