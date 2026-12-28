@@ -52,12 +52,10 @@ export const COS_MODULES: CosModuleItem[] = [
     bullets: {
       es: [
         'Agrega o edita tus canales favoritos',
-        'Reproductor integrado adaptado al mando',
         'Resumen diario ordenado sin salir de COS',
       ],
       en: [
         'Add or customize your favorite channels',
-        'Built-in player tailored for controller input',
         'Clean daily feed without leaving COS',
       ],
     },
@@ -104,23 +102,21 @@ export const COS_MODULES: CosModuleItem[] = [
       en: 'Store',
     },
     kicker: {
-      es: 'C-Shop · Recursos iiDB',
-      en: 'C-Shop · iiDB Resources',
+      es: 'Tienda · Recursos iiDB',
+      en: 'Store · iiDB Resources',
     },
     teaser: {
-      es: 'Descarga íconos, carátulas, hero banners y recursos de la comunidad para vestir tu biblioteca.',
-      en: 'Browse C-Shop and iiDB community icons, covers, and hero banners to customize your library.',
+      es: 'Descarga íconos, carátulas, fondos y recursos de la comunidad para vestir tu biblioteca.',
+      en: 'Browse Store and iiDB community icons, covers, and backgrounds to customize your library.',
     },
     bullets: {
       es: [
-        'Explora C-Shop y la base visual iiDB',
+        'Explora la tienda y la base visual iiDB',
         'Descarga directa a tus juegos y consolas',
-        'Navegación fluida con D-Pad o tacto',
       ],
       en: [
-        'Explore C-Shop and the iiDB visual hub',
+        'Explore the Store and the iiDB visual hub',
         'Direct download for your games and consoles',
-        'Smooth D-Pad and touch browsing',
       ],
     },
   },
@@ -206,14 +202,16 @@ export const COS_MODULES: CosModuleItem[] = [
     },
     bullets: {
       es: [
-        'Diseños Cuadrícula, Vertical (XMB) y Tarjetas',
-        'Música de fondo (BGM) y sonidos del sistema',
-        'Cuentas RA/SGDB/ScreenScraper y respaldos',
+        'Conexión',
+        'Cuentas',
+        'Diseño',
+        'Sistema',
       ],
       en: [
-        'Grid, Vertical (XMB), and Card layouts',
-        'Background music (BGM) & UI sound effects',
-        'RA/SGDB/ScreenScraper accounts & backups',
+        'Connection',
+        'Accounts',
+        'Layout',
+        'System',
       ],
     },
   },

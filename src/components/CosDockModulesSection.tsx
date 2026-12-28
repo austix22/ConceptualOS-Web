@@ -108,17 +108,23 @@ export function CosDockModulesSection({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  data-focused={isSelected ? 'true' : 'false'}
                   onClick={() => handleSelect(item.id)}
                   onMouseEnter={() => handleSelect(item.id)}
-                  className={`cos-focus-ring group/card relative flex flex-col items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-[transform,background-color] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none ${
+                  className={`group/card relative flex flex-col items-center gap-1.5 px-2 py-1 rounded-[12px] transition-transform duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none ${
                     isSelected
-                      ? 'bg-[#E0F2FE]/80 dark:bg-[#28344B] -translate-y-1 scale-[1.06]'
-                      : 'hover:bg-[#F2F4F8] dark:hover:bg-white/[0.06] hover:-translate-y-0.5'
+                      ? '-translate-y-1 scale-[1.06]'
+                      : 'hover:-translate-y-0.5'
                   }`}
                 >
-                  <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFFFFF] dark:bg-[#151B2B] border border-[#E2E8F0] dark:border-white/[0.12] shadow-xs flex items-center justify-center">
-                    <CosModuleIcon id={item.id} size={32} />
+                  <span
+                    data-focused={isSelected ? 'true' : 'false'}
+                    className={`cos-focus-ring relative w-11 h-11 sm:w-12 sm:h-12 rounded-full border shadow-xs flex items-center justify-center transition-colors duration-180 ${
+                      isSelected
+                        ? 'bg-[#E0F2FE] dark:bg-[#28344B] border-[#0EA5E9]/30 dark:border-white/[0.16]'
+                        : 'bg-[#F2F4F8] dark:bg-[#151B2B] border-[#E2E8F0] dark:border-white/[0.12] group-hover/card:bg-[#E0F2FE]/55 dark:group-hover/card:bg-[#28344B]/70'
+                    }`}
+                  >
+                    <CosModuleIcon id={item.id} size={30} />
                   </span>
                   <span
                     className={`text-[11.5px] leading-none whitespace-nowrap transition-colors duration-180 ${

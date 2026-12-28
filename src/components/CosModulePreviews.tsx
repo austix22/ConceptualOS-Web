@@ -1,4 +1,4 @@
-import { Bluetooth, Check, Gamepad2, Wifi, Volume2 } from 'lucide-react';
+import { Bluetooth, Check, KeyRound, Volume2 } from 'lucide-react';
 import { SHOWCASE_SLIDES, type Language } from '../data/content';
 import type { ModuleId } from '../data/modules';
 import { CosStickerIcon, type CosStickerIconId } from './CosStickerIcon';
@@ -153,7 +153,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           <div className="grid grid-cols-2 gap-2">
             {[
               { title: isEs ? 'Completados' : 'Unlocked', val: '42' },
-              { title: 'rcheevos', val: 'Sync ON' },
+              { title: isEs ? 'Posición' : 'Rank', val: '#100' },
             ].map((stat) => (
               <div
                 key={stat.title}
@@ -174,24 +174,21 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           className="relative w-[88%] max-w-[330px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-5deg)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          {/* C-Shop / iiDB segmented bar */}
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+          {/* Tienda / iiDB bar */}
+          <div className="flex items-center px-3 py-1.5 rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
             <div className="flex items-center gap-2">
               <CosStickerIcon id="store" size={22} />
               <span className="text-[12px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
-                C-Shop · iiDB
+                {isEs ? 'Tienda · iiDB' : 'Store · iiDB'}
               </span>
             </div>
-            <span className="text-[11px] font-bold text-[#EA580C] dark:text-[#FB923C]">
-              {isEs ? 'Recursos HD' : 'HD Assets'}
-            </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
             {[
               { label: isEs ? 'Íconos' : 'Icons', from: '#0EA5E9', to: '#7C6CF6', lift: '-translate-y-0.5 group-hover/card:-translate-y-2' },
               { label: isEs ? 'Carátulas' : 'Covers', from: '#FB923C', to: '#EA580C', lift: '-translate-y-1.5 group-hover/card:-translate-y-3' },
-              { label: 'Banners', from: '#38BDF8', to: '#0284C7', lift: '-translate-y-0.5 group-hover/card:-translate-y-1.5' },
+              { label: isEs ? 'Fondos' : 'Backgrounds', from: '#38BDF8', to: '#0284C7', lift: '-translate-y-0.5 group-hover/card:-translate-y-1.5' },
             ].map((tile) => (
               <div
                 key={tile.label}
@@ -254,15 +251,15 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'mandos' && (
         <div
-          className="relative w-[86%] max-w-[320px] space-y-3 transition-transform duration-300 group-hover/card:[transform:rotateX(6deg)_rotateY(-5deg)]"
+          className="relative w-[86%] max-w-[320px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(6deg)_rotateY(-5deg)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
           <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[12px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_10px_24px_-8px_rgba(22,163,74,0.2)]">
             <div className="flex items-center gap-3">
-              <CosStickerIcon id="gamepad" size={34} className="cos-dock-gamepad" />
+              <CosStickerIcon id="gamepad" size={32} className="cos-dock-gamepad" />
               <div>
                 <p className="text-[12.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
-                  {isEs ? 'Probador de Mandos' : 'Gamepad Tester'}
+                  {isEs ? 'Mando' : 'Controller'}
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#16A34A] dark:text-[#4ADE80]">
                   <Bluetooth className="w-3 h-3 text-[#0EA5E9]" strokeWidth={2.4} />
@@ -275,34 +272,52 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
             </span>
           </div>
 
-          {/* Interactive-style Stick + Face Button Visualizer */}
-          <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.12] p-2 flex items-center justify-center gap-2">
-              <span className="w-5 h-5 rounded-full border-2 border-[#0EA5E9]/45 flex items-center justify-center">
-                <span className="w-2.5 h-2.5 rounded-full cos-gradient-bg translate-x-0.5 -translate-y-0.5" />
-              </span>
-              <span className="text-[11px] font-extrabold text-[#334155] dark:text-[#CBD5E1]">L3</span>
-            </div>
-            <div className="rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.12] p-2 flex items-center justify-center gap-1">
-              {['A', 'B', 'X', 'Y'].map((btn, i) => (
-                <span
-                  key={btn}
-                  className={`w-4 h-4 rounded-full text-[9.5px] font-black inline-flex items-center justify-center ${
-                    i === 0
-                      ? 'bg-[#16A34A] text-white'
-                      : 'bg-[#F2F4F8] dark:bg-[#28344B] text-[#334155] dark:text-[#CBD5E1]'
-                  }`}
-                >
-                  {btn}
-                </span>
-              ))}
-            </div>
-            <div className="rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.12] p-2 flex items-center justify-center gap-2">
-              <span className="w-5 h-5 rounded-full border-2 border-[#7C6CF6]/45 flex items-center justify-center">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#7C6CF6]" />
-              </span>
-              <span className="text-[11px] font-extrabold text-[#334155] dark:text-[#CBD5E1]">R3</span>
-            </div>
+          {/* Clean COS Controller Visual */}
+          <div className="rounded-[12px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.12] py-2.5 px-4 flex items-center justify-center shadow-xs">
+            <svg
+              width="120"
+              height="68"
+              viewBox="0 0 136 78"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="cos-dock-gamepad"
+            >
+              <defs>
+                <linearGradient id="dockPadAccent" x1="22" y1="20" x2="114" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#0EA5E9" />
+                  <stop offset="50%" stopColor="#7C6CF6" />
+                  <stop offset="100%" stopColor="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M27 14C27 10.5 31 8.5 36.5 8.5H47C49.5 8.5 51 10 51 12.5V16H27V14Z"
+                fill="url(#dockPadAccent)"
+                opacity="0.9"
+              />
+              <path
+                d="M85 12.5C85 10 86.5 8.5 89 8.5H99.5C105 8.5 109 10.5 109 14V16H85V12.5Z"
+                fill="url(#dockPadAccent)"
+                opacity="0.9"
+              />
+              <path
+                d="M35 15H101C113 15 121.5 23.5 124.5 36.5L128 53.5C129.6 61.5 124.6 68.5 117.2 68.5C112.4 68.5 108.4 65.5 105.6 61.2L98.4 50.5C96.8 48.2 94.3 47 91.5 47H44.5C41.7 47 39.2 48.2 37.6 50.5L30.4 61.2C27.6 65.5 23.6 68.5 18.8 68.5C11.4 68.5 6.4 61.5 8 53.5L11.5 36.5C14.5 23.5 23 15 35 15Z"
+                className="fill-[#F8FAFC] dark:fill-[#151B2B] stroke-[#CBD5E1] dark:stroke-white/20"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <rect x="31" y="25" width="7" height="19" rx="2.2" className="fill-[#334155] dark:fill-[#CBD5E1]" />
+              <rect x="25" y="31" width="19" height="7" rx="2.2" className="fill-[#334155] dark:fill-[#CBD5E1]" />
+              <circle cx="51" cy="41" r="7.5" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#0EA5E9" strokeWidth="1.8" />
+              <circle cx="51" cy="41" r="4.2" className="fill-[#182538] dark:fill-[#38BDF8]" />
+              <circle cx="85" cy="41" r="7.5" className="fill-[#E2E8F0] dark:fill-[#0D101D]" stroke="#7C6CF6" strokeWidth="1.8" />
+              <circle cx="85" cy="41" r="4.2" className="fill-[#182538] dark:fill-[#A78BFA]" />
+              <rect x="61.5" y="26.5" width="13" height="5" rx="2.5" fill="url(#dockPadAccent)" />
+              <circle cx="101.5" cy="26.5" r="3.4" fill="#F59E0B" />
+              <circle cx="109" cy="34" r="3.4" fill="#EF4444" />
+              <circle cx="101.5" cy="41.5" r="3.4" fill="#22C55E" />
+              <circle cx="94" cy="34" r="3.4" fill="#3B82F6" />
+            </svg>
           </div>
         </div>
       )}
@@ -315,15 +330,15 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           <div className="flex items-center justify-between px-3 py-2 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
             <span className="inline-flex items-center gap-2 text-[12px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="allApps" size={20} />
-              <span>{isEs ? 'Diseño: Cuadrícula · XMB' : 'Layout: Grid · XMB'}</span>
+              <span>{isEs ? 'Diseño: Modo Claro · 1 fila' : 'Layout: Light Mode · 1 Row'}</span>
             </span>
             <Check className="w-4 h-4 text-[#0EA5E9]" strokeWidth={2.5} />
           </div>
 
           <div className="flex items-center justify-between px-3 py-2 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
             <span className="inline-flex items-center gap-2 text-[12px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <Wifi className="w-3.5 h-3.5 text-[#0EA5E9]" strokeWidth={2.4} />
-              <span>{isEs ? 'Tema Porcelana / Obsidiana' : 'Porcelain / Obsidian Theme'}</span>
+              <KeyRound className="w-3.5 h-3.5 text-[#0EA5E9]" strokeWidth={2.4} />
+              <span>{isEs ? 'SteamGridDB cuenta' : 'SteamGridDB Account'}</span>
             </span>
             <span className="w-8 h-4.5 rounded-full cos-gradient-bg p-0.5 flex justify-end items-center">
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
