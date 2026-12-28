@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Activity,
   Gamepad2,
@@ -90,9 +91,9 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
       {/* Split Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-7 sm:mb-8">
         <CosReveal variant="left" delay={0} className="max-w-[540px]">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <CosStickerIcon id="overlay" size={24} />
-            <span className="text-[13px] font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+          <div className="inline-flex items-center gap-2.5 mb-2">
+            <CosStickerIcon id="overlay" size={28} />
+            <span className="text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8]">
               {ui.hubKicker}
             </span>
           </div>
@@ -238,53 +239,57 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
         </div>
       </CosReveal>
 
-      {/* Lightbox Modal */}
-      <div
-        role="dialog"
-        aria-modal={isModalOpen}
-        aria-hidden={!isModalOpen}
-        aria-label="COS HUB Overlay"
-        onClick={() => setIsModalOpen(false)}
-        className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${modalDuration} ${
-          isModalOpen
-            ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/65 pointer-events-auto'
-            : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
-        }`}
-      >
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={`w-full max-w-[1220px] rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.5)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${modalDuration} ${
-            isModalOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-4 pb-3 px-1">
-            <div>
-              <h3 className="text-[18px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
-                COS HUB Overlay
-              </h3>
-              <p className="text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1]">
-                {ui.hubCaptionLeft}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              aria-label={language === 'es' ? 'Cerrar vista ampliada' : 'Close expanded view'}
-              className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+      {/* Lightbox Modal (portaled to document.body above all sections) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal={isModalOpen}
+            aria-hidden={!isModalOpen}
+            aria-label="COS HUB Overlay"
+            onClick={() => setIsModalOpen(false)}
+            className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${modalDuration} ${
+              isModalOpen
+                ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/68 pointer-events-auto'
+                : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
+            }`}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.5)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${modalDuration} ${
+                isModalOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
+              }`}
             >
-              <X className="w-4 h-4" strokeWidth={2.4} />
-            </button>
-          </div>
-          <div className="aspect-[3120/1440] w-full overflow-hidden rounded-[10px] bg-[#080A10]">
-            <img
-              src={COS_HUB_SCREENSHOT}
-              alt={ui.hubScreenshotAlt}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center select-none"
-            />
-          </div>
-        </div>
-      </div>
+              <div className="flex items-center justify-between gap-4 pb-3 px-1">
+                <div>
+                  <h3 className="text-[18px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+                    COS HUB Overlay
+                  </h3>
+                  <p className="text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                    {ui.hubCaptionLeft}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  aria-label={language === 'es' ? 'Cerrar vista ampliada' : 'Close expanded view'}
+                  className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+                >
+                  <X className="w-4 h-4" strokeWidth={2.4} />
+                </button>
+              </div>
+              <div className="aspect-[3120/1440] w-full overflow-hidden rounded-[10px] bg-[#080A10]">
+                <img
+                  src={COS_HUB_SCREENSHOT}
+                  alt={ui.hubScreenshotAlt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center select-none"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

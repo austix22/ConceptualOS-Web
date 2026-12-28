@@ -68,7 +68,7 @@ export function CosDockModulesSection({
       {/* Section Header */}
       <div className="max-w-[680px] mx-auto text-center mb-7 sm:mb-9">
         <CosReveal variant="blur-up" delay={0}>
-          <p className="text-[13px] font-semibold text-[#0284C7] dark:text-[#38BDF8] mb-2">
+          <p className="text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
             {ui.sectionKicker}
           </p>
         </CosReveal>

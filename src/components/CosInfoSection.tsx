@@ -49,7 +49,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
             <CosReveal variant="left" delay={80} className="max-w-[580px]">
-              <p className="text-[13px] font-semibold text-[#0284C7] dark:text-[#38BDF8] mb-1.5">
+              <p className="text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-1.5">
                 {ui.closing.kicker}
               </p>
 
