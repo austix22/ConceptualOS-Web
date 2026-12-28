@@ -2,19 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  Info,
   Maximize2,
   Pause,
   Play,
 } from 'lucide-react';
 import { COPY, SHOWCASE_SLIDES, SOCIAL_LINKS, type Language } from '../data/content';
-import type { InfoModalTab } from '../data/info';
 import { CosScreenshotModal } from './CosScreenshotModal';
 import { CosStickerIcon } from './CosStickerIcon';
 
 interface CosHeroShowcaseProps {
   language: Language;
-  onOpenInfoModal: (tab: InfoModalTab) => void;
 }
 
 const AUTO_ROTATE_MS = 4800;
@@ -36,7 +33,6 @@ function PlayStoreIcon() {
 
 export function CosHeroShowcase({
   language,
-  onOpenInfoModal,
 }: CosHeroShowcaseProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
@@ -91,26 +87,12 @@ export function CosHeroShowcase({
     >
       {/* Asymmetric Split Hero: Editorial Left Column + Interactive Showcase Right Column */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* LEFT: Editorial Left-Aligned Title, Description, CTAs & Quick COS Highlights */}
+        {/* LEFT: Editorial Left-Aligned Title, Description, Primary CTA & Quick COS Highlights */}
         <div className="lg:col-span-5 text-left">
-          {/* Status Kicker Pill */}
-          <div
-            className="cos-hero-enter inline-flex items-center gap-2 h-8 px-3 rounded-full bg-[#FFFFFF]/88 dark:bg-[#1E2638]/88 border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs mb-4"
-            style={{ animationDelay: '30ms' }}
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0EA5E9] opacity-65" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0EA5E9]" />
-            </span>
-            <span className="text-[12px] font-bold tracking-normal text-[#0284C7] dark:text-[#38BDF8]">
-              {heroCopy.kicker}
-            </span>
-          </div>
-
           {/* Left-Framed Headline with Vertical Signature Gradient Accent Rule */}
           <div
             className="cos-hero-enter relative pl-4 sm:pl-5"
-            style={{ animationDelay: '100ms' }}
+            style={{ animationDelay: '60ms' }}
           >
             <span
               aria-hidden="true"
@@ -129,35 +111,26 @@ export function CosHeroShowcase({
             </p>
           </div>
 
-          {/* Primary Actions Above the Fold */}
+          {/* Primary Action Above the Fold */}
           <div
             className="cos-hero-enter mt-6 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: '180ms' }}
+            style={{ animationDelay: '140ms' }}
           >
             <a
               href={SOCIAL_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-10.5 px-5 rounded-[9px] bg-[#0284C7] dark:bg-[#0EA5E9] text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_24px_-6px_rgba(2,132,199,0.48)] transition-[background-color,transform,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98] hover:bg-[#0369A1] dark:hover:bg-[#38BDF8]"
+              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <PlayStoreIcon />
               <span>{heroCopy.downloadCta}</span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenInfoModal('about')}
-              className="cos-focus-ring inline-flex items-center justify-center gap-2 h-10.5 px-4 rounded-[9px] bg-[#FFFFFF]/90 dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] border border-[#E2E8F0] dark:border-white/[0.14] text-[13.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-[background-color,transform] duration-180 hover:-translate-y-0.5 active:scale-[0.98] hover:bg-[#E0F2FE] dark:hover:bg-[#31405C]"
-            >
-              <Info className="w-4 h-4" strokeWidth={2.3} />
-              <span>{heroCopy.infoCta}</span>
-            </button>
           </div>
 
           {/* Compact COS Highlights Strip with Official Stickers */}
           <div
             className="cos-hero-enter mt-6 pt-5 border-t border-[#E2E8F0]/80 dark:border-white/[0.12] flex flex-wrap items-center gap-x-5 gap-y-2.5"
-            style={{ animationDelay: '250ms' }}
+            style={{ animationDelay: '220ms' }}
           >
             <div className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="gamepad" size={22} />
@@ -169,7 +142,7 @@ export function CosHeroShowcase({
             </div>
             <div className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="scraper" size={22} />
-              <span>{isEs ? 'Scraping HD' : 'HD Scraping'}</span>
+              <span>Scraping</span>
             </div>
           </div>
         </div>

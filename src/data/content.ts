@@ -96,13 +96,11 @@ export const COPY = {
       languageAria: 'Cambiar idioma',
     },
     hero: {
-      kicker: `Android 9.0+ · v${APP_VERSION} · Gratis (4 consolas)`,
       headlineLead: 'Tu experiencia de consola en ',
       headlineAccent: 'Android',
       description:
         'Organiza tus juegos, consolas y emuladores en una interfaz limpia y rápida, lista para usar con mando o pantalla táctil.',
       downloadCta: 'Descargar en Google Play',
-      infoCta: 'Acerca de y FAQ',
     },
     showcase: {
       prevSlide: 'Captura anterior',
@@ -124,13 +122,11 @@ export const COPY = {
       languageAria: 'Switch language',
     },
     hero: {
-      kicker: `Android 9.0+ · v${APP_VERSION} · Free (4 consoles)`,
       headlineLead: 'Your console experience on ',
       headlineAccent: 'Android',
       description:
         'Organize your games, consoles, and emulators in a clean, responsive interface ready for both controller and touch.',
       downloadCta: 'Download on Google Play',
-      infoCta: 'About & FAQ',
     },
     showcase: {
       prevSlide: 'Previous screenshot',
