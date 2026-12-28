@@ -211,7 +211,7 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
 
             {activeFeature.id === 'quick-controls' && (
               <div className="flex flex-wrap items-center gap-1.5 shrink-0 text-[11.5px] font-bold">
-                {['Wi-Fi', 'Bluetooth', language === 'es' ? 'No Molestar' : 'DND', language === 'es' ? 'Rotación' : 'Rotate', 'RAM'].map((chip) => (
+                {['Wi-Fi', 'Bluetooth', language === 'es' ? 'No Molestar' : 'DND', language === 'es' ? 'Rotación' : 'Rotate'].map((chip) => (
                   <span
                     key={chip}
                     className="px-2.5 py-1 rounded-[7px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.12] text-[#0284C7] dark:text-[#38BDF8]"

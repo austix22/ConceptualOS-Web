@@ -82,8 +82,8 @@ export const HUB_FEATURES: HubFeatureItem[] = [
       en: 'Quick Controls',
     },
     description: {
-      es: 'Brillo, volumen, Wi-Fi, Bluetooth, No Molestar, Rotación y optimización de RAM al instante.',
-      en: 'Instant brightness, volume, Wi-Fi, Bluetooth, DND, Rotation, and one-tap RAM optimization.',
+      es: 'Brillo, volumen, Wi-Fi, Bluetooth, No Molestar y Rotación.',
+      en: 'Instant brightness, volume, Wi-Fi, Bluetooth, DND, and Rotation.',
     },
   },
   {
