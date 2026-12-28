@@ -126,8 +126,8 @@ export const HUB_FEATURES: HubFeatureItem[] = [
       en: 'Gamepads',
     },
     description: {
-      es: 'Comprueba tus controladores conectados y prueba botones o ejes en vivo.',
-      en: 'Inspect connected controllers and test buttons or analog axes on the fly.',
+      es: 'Comprueba tus controladores conectados.',
+      en: 'Check your connected controllers.',
     },
   },
   {

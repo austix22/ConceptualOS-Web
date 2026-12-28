@@ -196,7 +196,7 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
             className="cos-caption-morph mt-4 pt-4 border-t border-[#E2E8F0] dark:border-white/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-start sm:items-center gap-3">
-              <span className="w-10 h-10 rounded-[10px] cos-gradient-bg text-white inline-flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgba(14,165,233,0.4)]">
+              <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/70 dark:border-white/[0.12] inline-flex items-center justify-center shrink-0">
                 <HubFeatureIcon id={activeFeature.id} />
               </span>
               <div>
