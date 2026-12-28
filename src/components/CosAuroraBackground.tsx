@@ -6,9 +6,8 @@ interface CosAuroraBackgroundProps {
 }
 
 /**
- * CosAuroraBackground — Atmospheric COS Aurora Silk & Architectural Horizon background.
- * Replaces the simple dot grid with flowing translucent Aurora ribbons,
- * soft ambient gradient orbs, and a subtle radial-masked hairline grid.
+ * CosAuroraBackground — Atmospheric COS Dot Grid + Flowing Aurora Silk Waves.
+ * Renders a crisp COS dot-grid layer behind the moving Aurora wave lines and ambient blooms.
  */
 export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -185,19 +184,16 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
         }}
       />
 
-      {/* Subtle architectural hairline horizon grid (no dots), masked smoothly */}
+      {/* COS Dot Grid layer sitting behind the moving Aurora wave lines */}
       <div
-        className="absolute inset-0 opacity-[0.42] dark:opacity-[0.26]"
+        className="absolute inset-0"
         style={{
           backgroundImage:
             theme === 'dark'
-              ? 'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)'
-              : 'linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 85% 65% at 50% 24%, #000 35%, transparent 100%)',
-          maskImage:
-            'radial-gradient(ellipse 85% 65% at 50% 24%, #000 35%, transparent 100%)',
+              ? 'radial-gradient(circle, rgba(148, 163, 184, 0.18) 1.35px, transparent 1.75px)'
+              : 'radial-gradient(circle, rgba(148, 163, 184, 0.36) 1.35px, transparent 1.75px)',
+          backgroundSize: '28px 28px',
+          backgroundPosition: '14px 14px',
         }}
       />
 
