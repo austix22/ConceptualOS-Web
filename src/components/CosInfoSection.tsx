@@ -55,7 +55,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 </h2>
               </div>
 
-              <p className="text-[14px] sm:text-[14.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {ui.closing.subtitle}
               </p>
             </CosReveal>
@@ -70,23 +70,23 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
               <button
                 type="button"
                 onClick={() => onOpenInfoModal('about')}
-                className="cos-focus-ring group/item text-left rounded-[12px] bg-[#F2F4F8]/90 dark:bg-[#0D101D]/70 border border-[#E2E8F0] dark:border-white/[0.12] p-4 flex flex-col justify-between gap-3 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#151B2B] hover:shadow-[0_12px_26px_-10px_rgba(14,165,233,0.22)] active:scale-[0.985]"
+                className="cos-focus-ring group/item text-left rounded-[12px] bg-[#F2F4F8]/90 dark:bg-[#0D101D]/70 border border-[#E2E8F0] dark:border-white/[0.12] p-4.5 flex flex-col justify-between gap-3.5 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#151B2B] hover:shadow-[0_12px_26px_-10px_rgba(14,165,233,0.22)] active:scale-[0.985]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="w-9 h-9 rounded-[9px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
-                    <FileText className="w-4.5 h-4.5" strokeWidth={2.2} />
+                  <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
+                    <FileText className="w-5 h-5" strokeWidth={2.2} />
                   </span>
                   <ChevronRight
-                    className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-180 group-hover/item:translate-x-0.5 group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8]"
+                    className="w-4.5 h-4.5 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-180 group-hover/item:translate-x-0.5 group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8]"
                     strokeWidth={2.3}
                   />
                 </div>
 
                 <div>
-                  <h3 className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8] transition-colors">
+                  <h3 className="text-[17px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8] transition-colors">
                     {ui.tabs.about}
                   </h3>
-                  <p className="mt-1 text-[12.5px] leading-[1.5] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="mt-1.5 text-[14.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {ui.closing.aboutSummary}
                   </p>
                 </div>
@@ -96,23 +96,23 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
               <button
                 type="button"
                 onClick={() => onOpenInfoModal('faq')}
-                className="cos-focus-ring group/item text-left rounded-[12px] bg-[#F2F4F8]/90 dark:bg-[#0D101D]/70 border border-[#E2E8F0] dark:border-white/[0.12] p-4 flex flex-col justify-between gap-3 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#151B2B] hover:shadow-[0_12px_26px_-10px_rgba(16,185,129,0.22)] active:scale-[0.985]"
+                className="cos-focus-ring group/item text-left rounded-[12px] bg-[#F2F4F8]/90 dark:bg-[#0D101D]/70 border border-[#E2E8F0] dark:border-white/[0.12] p-4.5 flex flex-col justify-between gap-3.5 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#151B2B] hover:shadow-[0_12px_26px_-10px_rgba(16,185,129,0.22)] active:scale-[0.985]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="w-9 h-9 rounded-[9px] bg-[#D1FAE5] dark:bg-[#10B981]/20 text-[#059669] dark:text-[#34D399] inline-flex items-center justify-center shrink-0">
-                    <HelpCircle className="w-4.5 h-4.5" strokeWidth={2.2} />
+                  <span className="w-10 h-10 rounded-[10px] bg-[#D1FAE5] dark:bg-[#10B981]/20 text-[#059669] dark:text-[#34D399] inline-flex items-center justify-center shrink-0">
+                    <HelpCircle className="w-5 h-5" strokeWidth={2.2} />
                   </span>
                   <ChevronRight
-                    className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-180 group-hover/item:translate-x-0.5 group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399]"
+                    className="w-4.5 h-4.5 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-180 group-hover/item:translate-x-0.5 group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399]"
                     strokeWidth={2.3}
                   />
                 </div>
 
                 <div>
-                  <h3 className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399] transition-colors">
+                  <h3 className="text-[17px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399] transition-colors">
                     {ui.tabs.faq}
                   </h3>
-                  <p className="mt-1 text-[12.5px] leading-[1.5] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="mt-1.5 text-[14.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {ui.closing.faqSummary}
                   </p>
                 </div>

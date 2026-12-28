@@ -68,14 +68,14 @@ export function CosDockModulesSection({
       {/* Section Header */}
       <div className="max-w-[680px] mx-auto text-center mb-7 sm:mb-9">
         <CosReveal variant="blur-up" delay={0}>
-          <p className="text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
+          <p className="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
             {ui.sectionKicker}
           </p>
         </CosReveal>
         <CosReveal variant="blur-up" delay={80}>
           <h2
             id="cos-dock-modules-heading"
-            className="text-[clamp(1.7rem,3.1vw,2.4rem)] font-extrabold tracking-tight leading-[1.16] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
+            className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-tight leading-[1.16] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
             style={{ textWrap: 'balance' }}
           >
             {ui.sectionTitle}
@@ -83,7 +83,7 @@ export function CosDockModulesSection({
           </h2>
         </CosReveal>
         <CosReveal variant="up" delay={140}>
-          <p className="text-[14.5px] sm:text-[15.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+          <p className="text-[16px] sm:text-[17px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
             {ui.sectionSubtitle}
           </p>
         </CosReveal>
@@ -127,7 +127,7 @@ export function CosDockModulesSection({
                     <CosModuleIcon id={item.id} size={30} />
                   </span>
                   <span
-                    className={`text-[11.5px] leading-none whitespace-nowrap transition-colors duration-180 ${
+                    className={`text-[13.5px] leading-none whitespace-nowrap transition-colors duration-180 ${
                       isSelected
                         ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                         : 'font-semibold text-[#334155] dark:text-[#CBD5E1]'
@@ -146,7 +146,7 @@ export function CosDockModulesSection({
       <CosReveal variant="up" delay={180}>
         <div
           onMouseEnter={() => setIsPaused(true)}
-          className="relative max-w-[980px] mx-auto rounded-[16px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_20px_46px_-12px_rgba(0,0,0,0.56)] p-5 sm:p-7 overflow-hidden"
+          className="relative max-w-[1020px] mx-auto rounded-[16px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_20px_46px_-12px_rgba(0,0,0,0.56)] p-5 sm:p-7 overflow-hidden"
         >
           {/* Top Accent Line */}
           <div
@@ -162,32 +162,32 @@ export function CosDockModulesSection({
           >
             {/* Left Info */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <span className="w-12 h-12 rounded-[12px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.12] flex items-center justify-center shrink-0">
                   <CosModuleIcon id={activeModule.id} size={34} animated={false} />
                 </span>
                 <div>
-                  <p className="text-[12px] font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                  <p className="text-[14px] font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     {activeModule.kicker[language]}
                   </p>
-                  <h3 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC] leading-tight">
+                  <h3 className="text-[24px] sm:text-[28px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC] leading-tight">
                     {activeModule.name[language]}
                   </h3>
                 </div>
               </div>
 
-              <p className="text-[14.5px] sm:text-[15px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {activeModule.teaser[language]}
               </p>
 
-              <ul className="space-y-2 pt-1">
+              <ul className="space-y-2.5 pt-1">
                 {activeModule.bullets[language].map((point) => (
                   <li
                     key={point}
-                    className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#182538] dark:text-[#F8FAFC]"
+                    className="flex items-center gap-2.5 text-[15px] font-semibold text-[#182538] dark:text-[#F8FAFC]"
                   >
                     <span className="w-5 h-5 rounded-full bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3" strokeWidth={2.8} />
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.8} />
                     </span>
                     <span>{point}</span>
                   </li>

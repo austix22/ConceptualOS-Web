@@ -96,7 +96,7 @@ export function CosHeader({
           className="group/brand inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9]"
         >
           <CosLogoMark />
-          <span className="text-[15.5px] sm:text-[18px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
+          <span className="text-[17px] sm:text-[19px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
             COS Launcher
           </span>
         </a>
@@ -120,7 +120,7 @@ export function CosHeader({
               type="button"
               onClick={() => onChangeLanguage('es')}
               aria-pressed={language === 'es'}
-              className={`relative z-10 h-full px-3 text-[12px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
+              className={`relative z-10 h-full px-3.5 text-[13.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
                 language === 'es'
                   ? 'text-white'
                   : 'text-[#526075] dark:text-[#A3B1C6] hover:text-[#182538] dark:hover:text-[#F8FAFC]'
@@ -132,7 +132,7 @@ export function CosHeader({
               type="button"
               onClick={() => onChangeLanguage('en')}
               aria-pressed={language === 'en'}
-              className={`relative z-10 h-full px-3 text-[12px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
+              className={`relative z-10 h-full px-3.5 text-[13.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
                 language === 'en'
                   ? 'text-white'
                   : 'text-[#526075] dark:text-[#A3B1C6] hover:text-[#182538] dark:hover:text-[#F8FAFC]'
@@ -170,7 +170,7 @@ export function CosHeader({
             onClick={onOpenKofiModal}
             aria-label={t.kofiAria}
             title={t.kofiAria}
-            className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-[38px] w-[38px] min-[420px]:w-auto min-[420px]:px-3.5 rounded-full bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/90 dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(14,165,233,0.16)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] text-[12.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-[background-color,transform] duration-180 hover:bg-[#BAE6FD]/85 dark:hover:bg-[#31405C] active:scale-[0.96]"
+            className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-[38px] w-[38px] min-[420px]:w-auto min-[420px]:px-4 rounded-full bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/90 dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(14,165,233,0.16)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] text-[14px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-[background-color,transform] duration-180 hover:bg-[#BAE6FD]/85 dark:hover:bg-[#31405C] active:scale-[0.96]"
           >
             <KofiIcon />
             <span className="hidden min-[420px]:inline">{t.kofiLabel}</span>

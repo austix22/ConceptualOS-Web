@@ -117,14 +117,14 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
       {/* Compact Section Header */}
       <div className="max-w-[680px] mx-auto text-center mb-8 sm:mb-9">
         <CosReveal variant="blur-up" delay={0}>
-          <p className="text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
+          <p className="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-2">
             {ui.pillarsKicker}
           </p>
         </CosReveal>
         <CosReveal variant="blur-up" delay={80}>
           <h2
             id="cos-pillars-heading"
-            className="text-[clamp(1.7rem,3.1vw,2.4rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
+            className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
             style={{ textWrap: 'balance' }}
           >
             {ui.pillarsTitleLead}
@@ -132,7 +132,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
           </h2>
         </CosReveal>
         <CosReveal variant="up" delay={140}>
-          <p className="text-[14.5px] sm:text-[15.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+          <p className="text-[16px] sm:text-[17px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
             {ui.pillarsSubtitle}
           </p>
         </CosReveal>
@@ -148,10 +148,10 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
                 <CosStickerIcon id="gamepad" size={36} className="cos-dock-gamepad" />
               </div>
 
-              <h3 className="text-[18.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+              <h3 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                 {gamepadPillar.title[language]}
               </h3>
-              <p className="mt-2 text-[13.5px] leading-[1.58] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="mt-2 text-[15px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {gamepadPillar.description[language]}
               </p>
             </div>
@@ -165,19 +165,19 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
           <div className="cos-focus-ring group/card h-full rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_8px_24px_-8px_rgba(24,37,56,0.08)] dark:shadow-[0_14px_32px_-10px_rgba(0,0,0,0.48)] p-5 flex flex-col justify-between gap-5 transition-[transform,box-shadow] duration-240 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-12px_rgba(124,108,246,0.18)]">
             <div>
               <div className="mb-3">
-                <CosStickerIcon id="scraper" size={36} className="cos-dock-scale" />
+                <CosStickerIcon id="scraper" size={38} className="cos-dock-scale" />
               </div>
 
-              <h3 className="text-[18.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+              <h3 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                 {scrapingPillar.title[language]}
               </h3>
-              <p className="mt-2 text-[13.5px] leading-[1.58] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="mt-2 text-[15px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {scrapingPillar.description[language]}
               </p>
             </div>
 
-            <div className="rounded-[10px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.10] p-3 space-y-2.5 min-h-[104px] flex flex-col justify-center">
-              <div className="flex items-center justify-between text-[11.5px] font-extrabold">
+            <div className="rounded-[10px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.10] p-3.5 space-y-2.5 min-h-[104px] flex flex-col justify-center">
+              <div className="flex items-center justify-between text-[13px] font-extrabold">
                 {SCRAPER_SOURCES.map((source, idx) => (
                   <button
                     key={source}
@@ -193,7 +193,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-3 gap-2 text-center text-[11.5px] font-semibold">
+              <div className="grid grid-cols-3 gap-2 text-center text-[13px] font-semibold">
                 {scraperAssets.map((asset, idx) => {
                   const isActive = activeScraperIdx === idx;
                   return (
@@ -230,19 +230,19 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
           >
             <div>
               <div className="mb-3">
-                <CosStickerIcon id="achievements" size={36} className="cos-dock-scale" />
+                <CosStickerIcon id="achievements" size={38} className="cos-dock-scale" />
               </div>
 
-              <h3 className="text-[18.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+              <h3 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                 {rcheevosPillar.title[language]}
               </h3>
-              <p className="mt-2 text-[13.5px] leading-[1.58] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="mt-2 text-[15px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {rcheevosPillar.description[language]}
               </p>
             </div>
 
             <div className="rounded-[10px] bg-[#F2F4F8] dark:bg-[#0D101D]/80 border border-[#E2E8F0] dark:border-white/[0.10] p-4 min-h-[104px] flex flex-col justify-center">
-              <div className="flex items-center justify-between text-[13px] font-bold mb-2.5">
+              <div className="flex items-center justify-between text-[14.5px] font-bold mb-2.5">
                 <span className="text-[#182538] dark:text-[#F8FAFC]">
                   {language === 'es' ? 'Logros' : 'Achievements'}
                 </span>

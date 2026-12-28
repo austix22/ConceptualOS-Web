@@ -89,16 +89,16 @@ export function CosScreenshotModal({
       >
         <div className="flex items-center justify-between gap-4 pb-3 px-1">
           <div key={`modal-caption-${retainedIndex}`} className="min-w-0 cos-caption-morph">
-            <h2 className="text-[18px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+            <h2 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {slide.title[language]}
             </h2>
-            <p className="text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1] truncate">
+            <p className="text-[14.5px] font-medium text-[#334155] dark:text-[#CBD5E1] truncate">
               {slide.subtitle[language]}
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[13px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
+            <span className="text-[14.5px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
               {String(retainedIndex + 1).padStart(2, '0')} / {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
             </span>
             <button

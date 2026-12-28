@@ -39,13 +39,13 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                 referrerPolicy="no-referrer"
                 className="w-8 h-8 rounded-[9px] object-cover ring-1 ring-[#E2E8F0] dark:ring-white/[0.14]"
               />
-              <span className="text-[17px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
+              <span className="text-[18.5px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
                 COS Launcher
               </span>
             </div>
 
             <p
-              className="mt-3 text-[13.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1] max-w-[38ch]"
+              className="mt-3 text-[15px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1] max-w-[38ch]"
               style={{ textWrap: 'balance' }}
             >
               {f.tagline}
@@ -54,10 +54,10 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
 
           {/* Column 2: Project Info & FAQ */}
           <CosReveal variant="up" delay={90} className="md:col-span-3">
-            <h3 className="text-[13.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
+            <h3 className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
               {f.infoTitle}
             </h3>
-            <ul className="space-y-2 text-[13.5px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <ul className="space-y-2.5 text-[15px] font-medium text-[#334155] dark:text-[#CBD5E1]">
               <li>
                 <button
                   type="button"
@@ -81,7 +81,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
 
           {/* Column 3: Contact (Email + Ko-fi) */}
           <CosReveal variant="up" delay={180} className="md:col-span-4">
-            <h3 className="text-[13.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
+            <h3 className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
               {f.supportTitle}
             </h3>
 
@@ -89,7 +89,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
             <div className="flex items-center gap-2 mb-3.5">
               <a
                 href={`mailto:${SOCIAL_LINKS.supportEmail}`}
-                className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#182538] dark:text-[#F8FAFC] hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors truncate"
+                className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#182538] dark:text-[#F8FAFC] hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors truncate"
               >
                 <Mail className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" strokeWidth={2.2} />
                 <span className="truncate">{SOCIAL_LINKS.supportEmail}</span>
@@ -100,39 +100,39 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                 onClick={handleCopyEmail}
                 aria-label={copied ? f.copiedEmail : f.copyEmail}
                 title={copied ? f.copiedEmail : f.copyEmail}
-                className="cos-focus-ring inline-flex items-center justify-center h-7 w-7 rounded-[7px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+                className="cos-focus-ring inline-flex items-center justify-center h-8 w-8 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  <Check className="w-4 h-4" strokeWidth={2.5} />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  <Copy className="w-4 h-4" strokeWidth={2.2} />
                 )}
               </button>
             </div>
 
             {copied && (
-              <p className="text-[12px] font-semibold text-[#0284C7] dark:text-[#38BDF8] -mt-2 mb-2.5">
+              <p className="text-[13.5px] font-semibold text-[#0284C7] dark:text-[#38BDF8] -mt-2 mb-2.5">
                 {f.copiedEmail}
               </p>
             )}
 
             {/* Ko-fi link */}
-            <div className="flex items-center text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
+            <div className="flex items-center text-[15px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
               <a
                 href={SOCIAL_LINKS.kofi}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Ko-fi</span>
-                <ExternalLink className="w-3 h-3 opacity-70" strokeWidth={2.2} />
+                <ExternalLink className="w-3.5 h-3.5 opacity-70" strokeWidth={2.2} />
               </a>
             </div>
           </CosReveal>
         </div>
 
         {/* Quiet Bottom Copyright & Single Version Reference */}
-        <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-white/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12.5px] font-medium text-[#334155]/85 dark:text-[#CBD5E1]/80">
+        <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-white/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[14px] font-medium text-[#334155]/85 dark:text-[#CBD5E1]/80">
           <span>© 2026 {f.rights}</span>
           <span className="tabular-nums font-semibold">v{APP_VERSION}</span>
         </div>

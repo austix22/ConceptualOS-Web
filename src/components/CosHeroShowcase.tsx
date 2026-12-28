@@ -106,7 +106,7 @@ export function CosHeroShowcase({
               <span className="cos-gradient-text">{heroCopy.headlineAccent}</span>
             </h1>
 
-            <p className="mt-3.5 max-w-[44ch] text-[15px] sm:text-[16px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <p className="mt-4 max-w-[44ch] text-[16px] sm:text-[17.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
               {heroCopy.description}
             </p>
           </div>
@@ -120,7 +120,7 @@ export function CosHeroShowcase({
               href={SOCIAL_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
+              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-[10px] cos-gradient-bg text-white text-[15px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <PlayStoreIcon />
               <span>{heroCopy.downloadCta}</span>
@@ -132,16 +132,16 @@ export function CosHeroShowcase({
             className="cos-hero-enter mt-6 pt-5 border-t border-[#E2E8F0]/80 dark:border-white/[0.12] flex flex-wrap items-center gap-x-5 gap-y-2.5"
             style={{ animationDelay: '220ms' }}
           >
-            <div className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <CosStickerIcon id="gamepad" size={22} />
+            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+              <CosStickerIcon id="gamepad" size={24} />
               <span>{isEs ? 'Mando nativo' : 'Native gamepad'}</span>
             </div>
-            <div className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <CosStickerIcon id="achievements" size={22} />
+            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+              <CosStickerIcon id="achievements" size={24} />
               <span>RetroAchievements</span>
             </div>
-            <div className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <CosStickerIcon id="scraper" size={22} />
+            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+              <CosStickerIcon id="scraper" size={24} />
               <span>Scraping</span>
             </div>
           </div>
@@ -254,16 +254,16 @@ export function CosHeroShowcase({
                 key={`slide-${currentIndex}`}
                 className="min-w-0 cos-caption-morph"
               >
-                <h2 className="text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+                <h2 className="text-[16px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                   {activeSlide.title[language]}
                 </h2>
-                <p className="text-[12.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 truncate">
+                <p className="text-[14px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 truncate">
                   {activeSlide.subtitle[language]}
                 </p>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[12px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
+                <span className="text-[13.5px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
                   {String(currentIndex + 1).padStart(2, '0')}/
                   {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
                 </span>
@@ -273,12 +273,12 @@ export function CosHeroShowcase({
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? showcaseCopy.playAuto : showcaseCopy.pauseAuto}
                   title={isPaused ? showcaseCopy.playAuto : showcaseCopy.pauseAuto}
-                  className="cos-focus-ring inline-flex items-center justify-center h-8 w-8 rounded-[8px] bg-[#F2F4F8] dark:bg-[#28344B] text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] cursor-pointer transition-colors"
+                  className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#F2F4F8] dark:bg-[#28344B] text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] cursor-pointer transition-colors"
                 >
                   {isPaused ? (
-                    <Play className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={2.3} />
+                    <Play className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={2.3} />
                   ) : (
-                    <Pause className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={2.3} />
+                    <Pause className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={2.3} />
                   )}
                 </button>
 
@@ -286,7 +286,7 @@ export function CosHeroShowcase({
                   type="button"
                   onClick={() => setModalIndex(currentIndex)}
                   aria-label={showcaseCopy.expandView}
-                  className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] text-[12.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+                  className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] text-[13.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
                 >
                   <Maximize2 className="w-3.5 h-3.5" strokeWidth={2.3} />
                   <span>{showcaseCopy.expandView}</span>
@@ -305,7 +305,7 @@ export function CosHeroShowcase({
                     onClick={() => goToSlide(idx)}
                     data-focused={isSelected ? 'true' : 'false'}
                     aria-current={isSelected ? 'true' : undefined}
-                    className={`cos-focus-ring group/thumb text-left rounded-[9px] p-1 transition-[background-color,transform] duration-180 active:scale-[0.98] cursor-pointer ${
+                    className={`cos-focus-ring group/thumb text-left rounded-[9px] p-1.5 transition-[background-color,transform] duration-180 active:scale-[0.98] cursor-pointer ${
                       isSelected
                         ? 'bg-[#E0F2FE]/65 dark:bg-[#28344B]/85 -translate-y-0.5'
                         : 'bg-[#F2F4F8]/80 dark:bg-[#0D101D]/60 hover:bg-[#E0F2FE]/35 dark:hover:bg-[#28344B]/45 hover:-translate-y-0.5'
@@ -326,7 +326,7 @@ export function CosHeroShowcase({
                     </div>
                     <div className="mt-1.5 px-1 pb-0.5 flex items-center justify-between gap-1.5">
                       <span
-                        className={`text-[11.5px] truncate transition-colors duration-180 ${
+                        className={`text-[13px] truncate transition-colors duration-180 ${
                           isSelected
                             ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                             : 'font-semibold text-[#334155] dark:text-[#CBD5E1]'
@@ -335,7 +335,7 @@ export function CosHeroShowcase({
                         {slide.title[language]}
                       </span>
                       <span
-                        className={`text-[11px] tabular-nums shrink-0 ${
+                        className={`text-[12.5px] tabular-nums shrink-0 ${
                           isSelected
                             ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                             : 'font-semibold text-[#334155]/70 dark:text-[#CBD5E1]/70'
