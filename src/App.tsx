@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CosAnimatedDotGrid } from './components/CosAnimatedDotGrid';
+import { CosAuroraBackground } from './components/CosAuroraBackground';
 import { CosDockModulesSection } from './components/CosDockModulesSection';
 import { CosFooter } from './components/CosFooter';
 import { CosHeader } from './components/CosHeader';
@@ -93,8 +93,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#F2F4F8] dark:bg-[#0D101D] text-[#182538] dark:text-[#F8FAFC] transition-colors duration-260">
-      {/* Official COS Launcher Animated Aurora Wave Dot Grid */}
-      <CosAnimatedDotGrid theme={theme} />
+      {/* COS Aurora Silk Ribbons & Atmospheric Horizon Background */}
+      <CosAuroraBackground theme={theme} />
 
       {/* Edge-to-Edge Header */}
       <CosHeader
