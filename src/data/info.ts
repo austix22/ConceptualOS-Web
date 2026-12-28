@@ -24,13 +24,11 @@ export const INFO_MODAL_COPY = {
         '100 % sin anuncios',
         '4 consolas gratis',
       ],
-      downloadAction: 'Descargar en Google Play',
     },
     support: {
       title: 'Apoya el proyecto',
       body: 'Construir COS Launcher y cuidar cada animación y detalle lleva cientos de horas de código y pruebas. Si disfrutas la app en tus partidas y quieres apoyar su desarrollo continuo, invitar un café en Ko-fi ayuda muchísimo a seguir mejorándola.',
       kofiCta: 'Invitar un café en Ko-fi',
-      playCta: 'Ver en Google Play',
     },
     faq: {
       title: 'Preguntas Frecuentes',
@@ -95,13 +93,11 @@ export const INFO_MODAL_COPY = {
         '100% ad-free',
         '4 consoles free',
       ],
-      downloadAction: 'Download on Google Play',
     },
     support: {
       title: 'Support the project',
       body: 'Building COS Launcher and polishing every animation and detail takes countless hours of coding and testing. If the app upgrades your gaming sessions, buying a coffee on Ko-fi is a great way to support ongoing development.',
       kofiCta: 'Buy a coffee on Ko-fi',
-      playCta: 'View on Google Play',
     },
     faq: {
       title: 'Frequently Asked Questions',
