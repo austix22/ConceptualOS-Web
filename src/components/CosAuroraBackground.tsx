@@ -97,9 +97,9 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
       const spotRadius = Math.max(width, height) * 0.36;
       const spotGrad = ctx.createRadialGradient(spotX, spotY, 0, spotX, spotY, spotRadius);
       if (isDark) {
-        spotGrad.addColorStop(0, 'rgba(56, 189, 248, 0.09)');
+        spotGrad.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
         spotGrad.addColorStop(0.5, 'rgba(124, 108, 246, 0.04)');
-        spotGrad.addColorStop(1, 'rgba(13, 16, 29, 0)');
+        spotGrad.addColorStop(1, 'rgba(16, 18, 22, 0)');
       } else {
         spotGrad.addColorStop(0, 'rgba(14, 165, 233, 0.08)');
         spotGrad.addColorStop(0.5, 'rgba(124, 108, 246, 0.045)');

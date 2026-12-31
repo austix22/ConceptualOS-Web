@@ -54,7 +54,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
   return (
     <div
-      className="group/card relative w-full h-[225px] sm:h-[255px] rounded-[12px] overflow-hidden bg-[#F2F4F8] dark:bg-[#0D101D]/90 border border-[#E2E8F0] dark:border-white/[0.12] flex items-center justify-center select-none"
+      className="group/card relative w-full min-h-[235px] py-5 sm:py-0 sm:h-[260px] rounded-[10px] overflow-hidden bg-[#E7ECF3]/80 dark:bg-[#101216]/90 border border-[#E2E8F0] dark:border-white/[0.12] flex items-center justify-center select-none"
       style={{ perspective: '950px' }}
     >
       {/* Ambient module aura */}
@@ -79,24 +79,24 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'novedades' && (
         <div
-          className="relative w-[90%] max-w-[360px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-6deg)_translateY(-3px)]"
+          className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-6deg)_translateY(-3px)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
           {/* YouTube Gaming Channel Header Pill */}
-          <div className="flex items-center justify-between px-3.5 py-2 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm">
+          <div className="flex items-center justify-between px-3.5 py-2 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm">
             <div className="flex items-center gap-2.5">
               <CosStickerIcon id="news" size={24} />
-              <span className="text-[14px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+              <span className="text-[14.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                 {isEs ? 'Canales de YouTube' : 'YouTube Channels'}
               </span>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#D1FAE5] dark:bg-[#10C792]/20 text-[#059669] dark:text-[#34D399] text-[12.5px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-[8px] bg-[#D1FAE5] dark:bg-[#10C792]/20 text-[#059669] dark:text-[#34D399] text-[13px] font-bold">
               {isEs ? 'En vivo' : 'Feed'}
             </span>
           </div>
 
           {/* Video Feed Cards */}
-          <div className="rounded-[11px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] p-3.5 shadow-[0_12px_26px_-10px_rgba(24,37,56,0.16)]">
+          <div className="rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] p-3.5 shadow-[0_12px_26px_-10px_rgba(24,37,56,0.16)]">
             <div className="flex items-center gap-3">
               <div className="w-16 h-12 rounded-[8px] bg-gradient-to-br from-[#10C792] to-[#0EA5E9] flex items-center justify-center shrink-0 shadow-xs">
                 <CosStickerIcon id="play" size={22} />
@@ -108,7 +108,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
                 <div className="h-2 w-[66%] rounded-full bg-[#334155]/12 dark:bg-white/12" />
                 <div className="flex items-center gap-1.5 pt-0.5">
                   <span className="w-2 h-2 rounded-full bg-[#10C792]" />
-                  <span className="text-[12.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                  <span className="text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
                     ConceptualOS · Gaming
                   </span>
                 </div>
@@ -120,20 +120,20 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'logros' && (
         <div
-          className="relative w-[90%] max-w-[360px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(6deg)_rotateY(6deg)_translateY(-3px)]"
+          className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(6deg)_rotateY(6deg)_translateY(-3px)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <div className="rounded-[12px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] p-4 shadow-[0_12px_28px_-10px_rgba(24,37,56,0.16)]">
+          <div className="rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] p-4 shadow-[0_12px_28px_-10px_rgba(24,37,56,0.16)]">
             <div className="flex items-center gap-3">
               <div className="cos-float-gentle shrink-0">
                 <CosStickerIcon id="achievements" size={38} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[14.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+                  <span className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
                     RetroAchievements
                   </span>
-                  <span className="text-[14px] font-extrabold tabular-nums text-[#D97706] dark:text-[#FBBF24]">
+                  <span className="text-[14.5px] font-extrabold tabular-nums text-[#D97706] dark:text-[#FBBF24]">
                     84%
                   </span>
                 </div>
@@ -142,7 +142,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
                     <div className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent cos-shimmer-bar" />
                   </div>
                 </div>
-                <div className="mt-1.5 flex items-center justify-between text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1] tabular-nums">
+                <div className="mt-1.5 flex items-center justify-between text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1] tabular-nums">
                   <span>42 / 50 {isEs ? 'trofeos' : 'trophies'}</span>
                   <span>1,240 pts</span>
                 </div>
@@ -157,7 +157,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
             ].map((stat) => (
               <div
                 key={stat.title}
-                className="rounded-[9px] bg-[#FFFFFF]/90 dark:bg-[#1E2638]/90 border border-[#E2E8F0] dark:border-white/[0.12] px-3.5 py-2 flex items-center justify-between text-[13px]"
+                className="rounded-[9px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 border border-[#E2E8F0] dark:border-white/[0.12] px-3.5 py-2 flex items-center justify-between text-[13.5px]"
               >
                 <span className="font-semibold text-[#334155] dark:text-[#CBD5E1]">{stat.title}</span>
                 <span className="font-extrabold text-[#D97706] dark:text-[#FBBF24] tabular-nums">
@@ -171,20 +171,20 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'tienda' && (
         <div
-          className="relative w-[90%] max-w-[360px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-5deg)]"
+          className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-5deg)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
           {/* Tienda / iiDB bar */}
-          <div className="flex items-center px-3.5 py-2 rounded-[9px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+          <div className="flex items-center px-3.5 py-2 rounded-[9px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
             <div className="flex items-center gap-2">
               <CosStickerIcon id="store" size={22} />
-              <span className="text-[13.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+              <span className="text-[14px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                 {isEs ? 'Tienda · iiDB' : 'Store · iiDB'}
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
             {[
               { label: isEs ? 'Íconos' : 'Icons', from: '#0EA5E9', to: '#7C6CF6', lift: '-translate-y-0.5 group-hover/card:-translate-y-2' },
               { label: isEs ? 'Carátulas' : 'Covers', from: '#FB923C', to: '#EA580C', lift: '-translate-y-1.5 group-hover/card:-translate-y-3' },
@@ -192,7 +192,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
             ].map((tile) => (
               <div
                 key={tile.label}
-                className={`rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] p-2.5 shadow-[0_10px_22px_-8px_rgba(24,37,56,0.16)] transition-transform duration-300 ${tile.lift}`}
+                className={`rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] p-2 sm:p-2.5 shadow-[0_10px_22px_-8px_rgba(24,37,56,0.16)] transition-transform duration-300 ${tile.lift}`}
               >
                 <div
                   className="w-full h-12 rounded-[7px] flex items-center justify-center"
@@ -202,7 +202,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
                 >
                   <CosStickerIcon id="scraper" size={22} />
                 </div>
-                <p className="mt-2 text-center text-[13px] font-bold text-[#182538] dark:text-[#F8FAFC] truncate">
+                <p className="mt-2 text-center text-[13px] sm:text-[13.5px] font-bold text-[#182538] dark:text-[#F8FAFC] truncate">
                   {tile.label}
                 </p>
               </div>
@@ -213,10 +213,10 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'album' && (
         <div
-          className="relative w-[88%] max-w-[330px] h-[132px] flex items-center justify-center"
+          className="relative w-[92%] max-w-[330px] h-[132px] flex items-center justify-center"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <div className="absolute w-[156px] aspect-[3120/1440] rounded-[9px] overflow-hidden border border-[#E2E8F0] dark:border-white/20 shadow-md -translate-x-12 -rotate-6 scale-90 opacity-85 transition-transform duration-300 group-hover/card:-translate-x-16 group-hover/card:-rotate-10">
+          <div className="absolute w-[134px] sm:w-[156px] aspect-[3120/1440] rounded-[9px] overflow-hidden border border-[#E2E8F0] dark:border-white/20 shadow-md -translate-x-10 sm:-translate-x-12 -rotate-6 scale-90 opacity-85 transition-transform duration-300 group-hover/card:-translate-x-14 sm:group-hover/card:-translate-x-16 group-hover/card:-rotate-10">
             <img
               src={SHOWCASE_SLIDES[1].src}
               alt=""
@@ -225,7 +225,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="absolute w-[156px] aspect-[3120/1440] rounded-[9px] overflow-hidden border border-[#E2E8F0] dark:border-white/20 shadow-md translate-x-12 rotate-6 scale-90 opacity-85 transition-transform duration-300 group-hover/card:translate-x-16 group-hover/card:rotate-10">
+          <div className="absolute w-[134px] sm:w-[156px] aspect-[3120/1440] rounded-[9px] overflow-hidden border border-[#E2E8F0] dark:border-white/20 shadow-md translate-x-10 sm:translate-x-12 rotate-6 scale-90 opacity-85 transition-transform duration-300 group-hover/card:translate-x-14 sm:group-hover/card:translate-x-16 group-hover/card:rotate-10">
             <img
               src={SHOWCASE_SLIDES[3].src}
               alt=""
@@ -234,7 +234,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="relative z-10 w-[184px] aspect-[3120/1440] rounded-[10px] overflow-hidden ring-2 ring-[#0EA5E9] shadow-[0_14px_28px_-6px_rgba(14,165,233,0.38)] transition-transform duration-300 group-hover/card:scale-105 group-hover/card:-translate-y-1">
+          <div className="relative z-10 w-[162px] sm:w-[184px] aspect-[3120/1440] rounded-[10px] overflow-hidden ring-2 ring-[#0EA5E9] shadow-[0_14px_28px_-6px_rgba(14,165,233,0.38)] transition-transform duration-300 group-hover/card:scale-105 group-hover/card:-translate-y-1">
             <img
               src={SHOWCASE_SLIDES[0].src}
               alt=""
@@ -242,7 +242,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <span className="absolute bottom-1.5 right-1.5 rounded-[6px] bg-white/90 dark:bg-[#1E2638]/90 p-0.5 shadow-xs">
+            <span className="absolute bottom-1.5 right-1.5 rounded-[6px] bg-white/90 dark:bg-[#181B21]/90 p-0.5 shadow-xs">
               <CosStickerIcon id="album" size={18} />
             </span>
           </div>
@@ -251,17 +251,17 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'mandos' && (
         <div
-          className="relative w-[90%] max-w-[360px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(6deg)_rotateY(-5deg)]"
+          className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(6deg)_rotateY(-5deg)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-[12px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_10px_24px_-8px_rgba(22,163,74,0.2)]">
+          <div className="flex items-center justify-between px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.12)]">
             <div className="flex items-center gap-3">
               <CosStickerIcon id="gamepad" size={32} className="cos-dock-gamepad" />
               <div>
-                <p className="text-[14.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+                <p className="text-[15px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                   {isEs ? 'Mando' : 'Controller'}
                 </p>
-                <div className="mt-0.5 flex items-center gap-1.5 text-[12.5px] font-semibold text-[#16A34A] dark:text-[#4ADE80]">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[13.5px] font-semibold text-[#16A34A] dark:text-[#4ADE80]">
                   <Bluetooth className="w-3.5 h-3.5 text-[#0EA5E9]" strokeWidth={2.4} />
                   <span>{isEs ? 'Conectado · 85%' : 'Connected · 85%'}</span>
                 </div>
@@ -273,7 +273,7 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           </div>
 
           {/* Clean COS Controller Visual */}
-          <div className="rounded-[12px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.12] py-2 px-4 flex items-center justify-center shadow-xs">
+          <div className="rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.12] py-2 px-4 flex items-center justify-center shadow-xs">
             <CosGamepadArt
               width={132}
               height={78}
@@ -285,33 +285,33 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
 
       {id === 'ajustes' && (
         <div
-          className="relative w-[90%] max-w-[350px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(5deg)_rotateY(6deg)_translateY(-2px)]"
+          className="relative w-[94%] max-w-[355px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(5deg)_rotateY(6deg)_translateY(-2px)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 text-[13.5px] sm:text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="allApps" size={20} />
               <span>{isEs ? 'Diseño: Modo Claro · 1 fila' : 'Layout: Light Mode · 1 Row'}</span>
             </span>
-            <Check className="w-4 h-4 text-[#0EA5E9]" strokeWidth={2.5} />
+            <Check className="w-4 h-4 text-[#0EA5E9] shrink-0" strokeWidth={2.5} />
           </div>
 
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <KeyRound className="w-4 h-4 text-[#0EA5E9]" strokeWidth={2.4} />
+          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 text-[13.5px] sm:text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+              <KeyRound className="w-4 h-4 text-[#0EA5E9] shrink-0" strokeWidth={2.4} />
               <span>{isEs ? 'SteamGridDB cuenta' : 'SteamGridDB Account'}</span>
             </span>
-            <span className="w-8 h-4.5 rounded-full cos-gradient-bg p-0.5 flex justify-end items-center">
+            <span className="w-8 h-4.5 rounded-full cos-gradient-bg p-0.5 flex justify-end items-center shrink-0">
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
             </span>
           </div>
 
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
-              <Volume2 className="w-4 h-4 text-[#7C6CF6]" strokeWidth={2.4} />
+          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 text-[13.5px] sm:text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+              <Volume2 className="w-4 h-4 text-[#7C6CF6] shrink-0" strokeWidth={2.4} />
               <span>{isEs ? 'Música de fondo (BGM)' : 'Background Music (BGM)'}</span>
             </span>
-            <span className="w-8 h-4.5 rounded-full bg-[#E2E8F0] dark:bg-[#28344B] p-0.5 flex items-center transition-colors duration-300 group-hover/card:bg-[#7C6CF6]">
+            <span className="w-8 h-4.5 rounded-full bg-[#E2E8F0] dark:bg-[#262B36] p-0.5 flex items-center transition-colors duration-300 group-hover/card:bg-[#7C6CF6] shrink-0">
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-x-3.5" />
             </span>
           </div>

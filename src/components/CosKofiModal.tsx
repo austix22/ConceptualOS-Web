@@ -92,23 +92,29 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
       onClick={onClose}
       className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/65 pointer-events-auto'
-          : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
+          ? 'opacity-100 backdrop-blur-md bg-[#101216]/70 pointer-events-auto'
+          : 'opacity-0 backdrop-blur-none bg-[#101216]/0 pointer-events-none'
       }`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-[560px] rounded-[18px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        className={`relative w-full max-w-[540px] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
           isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
         }`}
       >
+        {/* Top COS Aurora Accent Line */}
+        <div
+          aria-hidden="true"
+          className="h-[3px] w-full cos-gradient-flow"
+        />
+
         {/* Window Title Bar */}
-        <div className="h-16 px-6 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-[#151B2B]">
+        <div className="h-15 px-5 sm:px-6 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-[#14171D]">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-full bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-[10px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
               <KofiCupBadgeIcon />
             </span>
-            <h2 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+            <h2 className="text-[19px] sm:text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {t.windowTitle}
             </h2>
           </div>
@@ -117,58 +123,58 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
             type="button"
             onClick={onClose}
             aria-label={t.closeAria}
-            className="cos-focus-ring inline-flex items-center justify-center h-10 w-10 rounded-full bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C] shrink-0"
+            className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#2B3447] shrink-0"
           >
-            <X className="w-5 h-5" strokeWidth={2.4} />
+            <X className="w-4.5 h-4.5" strokeWidth={2.4} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 sm:p-8 space-y-5">
+        <div className="p-5 sm:p-7 space-y-5">
           <div>
-            <h3 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+            <h3 className="text-[19.5px] sm:text-[21px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
               {t.headline}
             </h3>
-            <p className="mt-2.5 text-[15.5px] leading-[1.68] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <p className="mt-2 text-[15.5px] sm:text-[16px] leading-[1.66] font-medium text-[#334155] dark:text-[#CBD5E1]">
               {t.body}
             </p>
           </div>
 
-          <div className="rounded-[12px] bg-[#F2F4F8] dark:bg-[#0D101D]/70 border border-[#E2E8F0] dark:border-white/[0.12] px-4 py-3.5 flex items-center gap-3.5">
-            <span className="w-11 h-11 rounded-full bg-[#EDE9FE] dark:bg-[#7C6CF6]/20 text-[#7C6CF6] dark:text-[#A78BFA] inline-flex items-center justify-center shrink-0">
+          <div className="rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] px-4 py-3.5 flex items-center gap-3.5">
+            <span className="w-10 h-10 rounded-[10px] bg-[#EDE9FE] dark:bg-[#7C6CF6]/20 text-[#7C6CF6] dark:text-[#A78BFA] inline-flex items-center justify-center shrink-0">
               <Heart className="w-5 h-5 fill-current" strokeWidth={2} />
             </span>
             <div className="min-w-0">
-              <p className="text-[15.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+              <p className="text-[15.5px] sm:text-[16px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
                 {t.noteTitle}
               </p>
-              <p className="text-[13.5px] font-medium text-[#334155] dark:text-[#CBD5E1] leading-snug mt-0.5">
+              <p className="text-[14px] sm:text-[14.5px] font-medium text-[#334155] dark:text-[#CBD5E1] leading-snug mt-0.5">
                 {t.noteSubtitle}
               </p>
             </div>
           </div>
+        </div>
 
-          {/* Bottom Action Row */}
-          <div className="pt-2 flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="cos-focus-ring inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] text-[14.5px] font-bold whitespace-nowrap cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
-            >
-              {t.closeBtn}
-            </button>
+        {/* Official COS Edge-to-Edge Dialog Action Bar */}
+        <div className="grid grid-cols-2 h-12 sm:h-[52px] border-t border-[#E2E8F0] dark:border-white/[0.14] divide-x divide-[#E2E8F0] dark:divide-white/[0.14]">
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex items-center justify-center bg-[#FFFFFF] dark:bg-[#181B21] text-[#182538] dark:text-[#F8FAFC] text-[14.5px] sm:text-[15px] font-semibold cursor-pointer transition-colors duration-180 hover:bg-[#E0F2FE]/65 dark:hover:bg-[#222938] hover:text-[#0284C7] dark:hover:text-[#38BDF8]"
+          >
+            {t.closeBtn}
+          </button>
 
-            <a
-              href={SOCIAL_LINKS.kofi}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={onClose}
-              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[14.5px] font-bold whitespace-nowrap shadow-[0_8px_20px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <span>{t.donateBtn}</span>
-              <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.3} />
-            </a>
-          </div>
+          <a
+            href={SOCIAL_LINKS.kofi}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="cos-btn-sheen flex items-center justify-center gap-2 cos-gradient-bg text-white text-[14.5px] sm:text-[15px] font-bold transition-[filter] duration-180 hover:brightness-105"
+          >
+            <span>{t.donateBtn}</span>
+            <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.3} />
+          </a>
         </div>
       </div>
     </div>,

@@ -99,14 +99,14 @@ export function CosHeroShowcase({
               className="absolute left-0 top-1 bottom-1 w-[3.5px] rounded-full bg-gradient-to-b from-[#0EA5E9] via-[#7C6CF6] to-[#38BDF8]"
             />
             <h1
-              className="text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold tracking-tight leading-[1.08] text-[#182538] dark:text-[#F8FAFC]"
+              className="text-[clamp(2.1rem,3.8vw,3.25rem)] font-extrabold tracking-tight leading-[1.08] text-[#182538] dark:text-[#F8FAFC]"
               style={{ textWrap: 'balance' }}
             >
               {heroCopy.headlineLead}
               <span className="cos-gradient-text">{heroCopy.headlineAccent}</span>
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-[16px] sm:text-[17.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <p className="mt-4 max-w-[44ch] text-[16.5px] sm:text-[18px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
               {heroCopy.description}
             </p>
           </div>
@@ -120,7 +120,7 @@ export function CosHeroShowcase({
               href={SOCIAL_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-[10px] cos-gradient-bg text-white text-[15px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
+              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-[10px] cos-gradient-bg text-white text-[15.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <PlayStoreIcon />
               <span>{heroCopy.downloadCta}</span>
@@ -132,15 +132,15 @@ export function CosHeroShowcase({
             className="cos-hero-enter mt-6 pt-5 border-t border-[#E2E8F0]/80 dark:border-white/[0.12] flex flex-wrap items-center gap-x-5 gap-y-2.5"
             style={{ animationDelay: '220ms' }}
           >
-            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+            <div className="inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="gamepad" size={24} />
               <span>{isEs ? 'Mando nativo' : 'Native gamepad'}</span>
             </div>
-            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+            <div className="inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="achievements" size={24} />
               <span>RetroAchievements</span>
             </div>
-            <div className="inline-flex items-center gap-2 text-[14px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+            <div className="inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="scraper" size={24} />
               <span>Scraping</span>
             </div>
@@ -159,11 +159,11 @@ export function CosHeroShowcase({
           />
 
           <div
-            className="w-full rounded-[15px] bg-[#FFFFFF]/95 dark:bg-[#1E2638]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_16px_42px_-12px_rgba(24,37,56,0.14),0_4px_14px_-4px_rgba(24,37,56,0.06)] dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.65)] p-2.5 sm:p-3.5 transition-[colors,transform] duration-260 backdrop-blur-sm"
+            className="w-full rounded-[15px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_16px_42px_-12px_rgba(24,37,56,0.14),0_4px_14px_-4px_rgba(24,37,56,0.06)] dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.65)] p-2.5 sm:p-3.5 transition-[colors,transform] duration-260 backdrop-blur-sm"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="relative aspect-[3120/1440] w-full rounded-[10px] overflow-hidden bg-[#0D101D] group">
+            <div className="relative aspect-[3120/1440] w-full rounded-[10px] overflow-hidden bg-[#101216] group">
               <button
                 type="button"
                 onClick={() => setModalIndex(currentIndex)}
@@ -215,7 +215,7 @@ export function CosHeroShowcase({
                 type="button"
                 onClick={handlePrev}
                 aria-label={showcaseCopy.prevSlide}
-                className="cos-focus-ring absolute left-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#1E2638]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-180 cursor-pointer"
+                className="cos-focus-ring absolute left-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-180 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={2.2} />
               </button>
@@ -224,7 +224,7 @@ export function CosHeroShowcase({
                 type="button"
                 onClick={handleNext}
                 aria-label={showcaseCopy.nextSlide}
-                className="cos-focus-ring absolute right-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#1E2638]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-180 cursor-pointer"
+                className="cos-focus-ring absolute right-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-sm backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-180 cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" strokeWidth={2.2} />
               </button>
@@ -254,16 +254,16 @@ export function CosHeroShowcase({
                 key={`slide-${currentIndex}`}
                 className="min-w-0 cos-caption-morph"
               >
-                <h2 className="text-[16px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+                <h2 className="text-[17px] sm:text-[18px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                   {activeSlide.title[language]}
                 </h2>
-                <p className="text-[14px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 truncate">
+                <p className="text-[14.5px] sm:text-[15px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 truncate">
                   {activeSlide.subtitle[language]}
                 </p>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[13.5px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
+                <span className="text-[14px] sm:text-[14.5px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
                   {String(currentIndex + 1).padStart(2, '0')}/
                   {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
                 </span>
@@ -273,7 +273,7 @@ export function CosHeroShowcase({
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? showcaseCopy.playAuto : showcaseCopy.pauseAuto}
                   title={isPaused ? showcaseCopy.playAuto : showcaseCopy.pauseAuto}
-                  className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#F2F4F8] dark:bg-[#28344B] text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] cursor-pointer transition-colors"
+                  className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E7ECF3] dark:bg-[#222938] text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] cursor-pointer transition-colors"
                 >
                   {isPaused ? (
                     <Play className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={2.3} />
@@ -286,7 +286,7 @@ export function CosHeroShowcase({
                   type="button"
                   onClick={() => setModalIndex(currentIndex)}
                   aria-label={showcaseCopy.expandView}
-                  className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] text-[13.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+                  className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] text-[14px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#2B3447]"
                 >
                   <Maximize2 className="w-3.5 h-3.5" strokeWidth={2.3} />
                   <span>{showcaseCopy.expandView}</span>
@@ -295,7 +295,7 @@ export function CosHeroShowcase({
             </div>
 
             {/* 4-Screenshot Selector Strip */}
-            <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-white/[0.14] grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-white/[0.14] grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {SHOWCASE_SLIDES.map((slide, idx) => {
                 const isSelected = idx === currentIndex;
                 return (
@@ -305,13 +305,13 @@ export function CosHeroShowcase({
                     onClick={() => goToSlide(idx)}
                     data-focused={isSelected ? 'true' : 'false'}
                     aria-current={isSelected ? 'true' : undefined}
-                    className={`cos-focus-ring group/thumb text-left rounded-[9px] p-1.5 transition-[background-color,transform] duration-180 active:scale-[0.98] cursor-pointer ${
+                    className={`cos-focus-ring group/thumb text-left rounded-[10px] p-1.5 transition-[background-color,transform] duration-180 active:scale-[0.98] cursor-pointer ${
                       isSelected
-                        ? 'bg-[#E0F2FE]/65 dark:bg-[#28344B]/85 -translate-y-0.5'
-                        : 'bg-[#F2F4F8]/80 dark:bg-[#0D101D]/60 hover:bg-[#E0F2FE]/35 dark:hover:bg-[#28344B]/45 hover:-translate-y-0.5'
+                        ? 'bg-[#E0F2FE]/70 dark:bg-[#222938] -translate-y-0.5'
+                        : 'bg-[#E7ECF3]/75 dark:bg-[#101216]/75 hover:bg-[#E0F2FE]/40 dark:hover:bg-[#222938]/55 hover:-translate-y-0.5'
                     }`}
                   >
-                    <div className="relative aspect-[3120/1440] w-full overflow-hidden rounded-[6px] bg-[#0D101D]">
+                    <div className="relative aspect-[3120/1440] w-full overflow-hidden rounded-[7px] bg-[#101216]">
                       <img
                         src={slide.src}
                         alt={slide.alt[language]}
@@ -326,7 +326,7 @@ export function CosHeroShowcase({
                     </div>
                     <div className="mt-1.5 px-1 pb-0.5 flex items-center justify-between gap-1.5">
                       <span
-                        className={`text-[13px] truncate transition-colors duration-180 ${
+                        className={`text-[13.5px] sm:text-[14px] truncate transition-colors duration-180 ${
                           isSelected
                             ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                             : 'font-semibold text-[#334155] dark:text-[#CBD5E1]'
@@ -335,7 +335,7 @@ export function CosHeroShowcase({
                         {slide.title[language]}
                       </span>
                       <span
-                        className={`text-[12.5px] tabular-nums shrink-0 ${
+                        className={`text-[13px] sm:text-[13.5px] tabular-nums shrink-0 ${
                           isSelected
                             ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                             : 'font-semibold text-[#334155]/70 dark:text-[#CBD5E1]/70'

@@ -76,43 +76,43 @@ export function CosScreenshotModal({
       aria-label={slide.title[language]}
       className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#0D101D]/68 pointer-events-auto'
-          : 'opacity-0 backdrop-blur-none bg-[#0D101D]/0 pointer-events-none'
+          ? 'opacity-100 backdrop-blur-md bg-[#101216]/72 pointer-events-auto'
+          : 'opacity-0 backdrop-blur-none bg-[#101216]/0 pointer-events-none'
       }`}
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[14px] bg-[#FFFFFF] dark:bg-[#1E2638] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
           isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 pb-3 px-1">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 pb-3 px-1">
           <div key={`modal-caption-${retainedIndex}`} className="min-w-0 cos-caption-morph">
-            <h2 className="text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+            <h2 className="text-[17px] sm:text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {slide.title[language]}
             </h2>
-            <p className="text-[14.5px] font-medium text-[#334155] dark:text-[#CBD5E1] truncate">
+            <p className="text-[13.5px] sm:text-[15px] font-medium text-[#334155] dark:text-[#CBD5E1] truncate">
               {slide.subtitle[language]}
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[14.5px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
+            <span className="text-[14px] sm:text-[15px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
               {String(retainedIndex + 1).padStart(2, '0')} / {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
             </span>
             <button
               type="button"
               onClick={onClose}
               aria-label={t.closeModal}
-              className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E0F2FE] dark:bg-[#28344B] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#31405C]"
+              className="cos-focus-ring inline-flex items-center justify-center h-9 w-9 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#2B3447]"
             >
               <X className="w-4 h-4" strokeWidth={2.4} />
             </button>
           </div>
         </div>
 
-        <div className="relative aspect-[3120/1440] w-full overflow-hidden rounded-[10px] bg-[#0D101D]">
+        <div className="relative aspect-[3120/1440] w-full overflow-hidden rounded-[10px] bg-[#101216]">
           <img
             key={`modal-slide-${slide.id}`}
             src={slide.src}
@@ -129,7 +129,7 @@ export function CosScreenshotModal({
               onSelectIndex((retainedIndex - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length)
             }
             aria-label={t.prevSlide}
-            className="cos-focus-ring absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-10 w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#1E2638]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
+            className="cos-focus-ring absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
           >
             <ChevronLeft className="w-5 h-5" strokeWidth={2.3} />
           </button>
@@ -138,13 +138,13 @@ export function CosScreenshotModal({
             type="button"
             onClick={() => onSelectIndex((retainedIndex + 1) % SHOWCASE_SLIDES.length)}
             aria-label={t.nextSlide}
-            className="cos-focus-ring absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-10 w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#1E2638]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
+            className="cos-focus-ring absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
           >
             <ChevronRight className="w-5 h-5" strokeWidth={2.3} />
           </button>
 
           {/* Bottom slide indicator dots */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0D101D]/65 backdrop-blur-sm border border-white/15">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#101216]/65 backdrop-blur-sm border border-white/15">
             {SHOWCASE_SLIDES.map((item, idx) => (
               <button
                 key={item.id}
