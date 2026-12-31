@@ -25,11 +25,10 @@ const TAB_ORDER: Record<InfoModalTab, number> = {
 };
 
 /**
- * CosInfoModal — Unified COS Launcher Floating Window (§5 mandatory choreography):
- * - Permanently mounted; retains last active tab content during 260ms exit fade.
- * - Fullscreen scrim fades smoothly via opacity + visibility (no backdrop-filter transition flicker on mobile).
- * - Scale morph (0.96 -> 1.0 open / 1.0 -> 0.96 close) applies strictly to the modal card.
- * - Uses official COS SettingsSidebarItem pattern (Acerca de & Preguntas Frecuentes only).
+ * CosInfoModal — Unified COS Launcher Floating Window:
+ * - Mounts on demand and unmounts after the 240ms close fade (no idle GPU layers).
+ * - Scrim uses solid translucent tint (no backdrop-filter over animated canvas to avoid GPU black-tile glitches).
+ * - Synchronous tab direction tracking so switching Acerca de <-> Preguntas Frecuentes morphs smoothly on frame 1.
  */
 export function CosInfoModal({
   activeTab,
@@ -38,27 +37,52 @@ export function CosInfoModal({
   onClose,
 }: CosInfoModalProps) {
   const isOpen = activeTab !== null;
-  const [retainedTab, setRetainedTab] = useState<InfoModalTab>('about');
-  const [tabDir, setTabDir] = useState<'next' | 'prev' | null>(null);
-  const wasOpenRef = useRef(false);
-  const prevTabRef = useRef<InfoModalTab>('about');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isEntered, setIsEntered] = useState(false);
 
-  const displayedTab: InfoModalTab = activeTab ?? retainedTab;
+  const [prevActiveTab, setPrevActiveTab] = useState<InfoModalTab | null>(activeTab);
+  const [retainedTab, setRetainedTab] = useState<InfoModalTab>(activeTab ?? 'about');
+  const [tabDir, setTabDir] = useState<'next' | 'prev' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const contentPaneRef = useRef<HTMLDivElement>(null);
+
+  if (activeTab !== prevActiveTab) {
+    if (activeTab !== null && prevActiveTab !== null) {
+      setTabDir(TAB_ORDER[activeTab] >= TAB_ORDER[prevActiveTab] ? 'next' : 'prev');
+    } else {
+      setTabDir(null);
+    }
+    if (activeTab !== null) {
+      setRetainedTab(activeTab);
+    }
+    setPrevActiveTab(activeTab);
+  }
 
   useEffect(() => {
-    if (activeTab !== null) {
-      if (wasOpenRef.current && activeTab !== prevTabRef.current) {
-        setTabDir(TAB_ORDER[activeTab] >= TAB_ORDER[prevTabRef.current] ? 'next' : 'prev');
-      } else {
-        setTabDir(null);
-      }
-      prevTabRef.current = activeTab;
-      wasOpenRef.current = true;
-      setRetainedTab(activeTab);
+    if (isOpen) {
+      setShouldRender(true);
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setIsEntered(true);
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
     } else {
-      wasOpenRef.current = false;
-      setTabDir(null);
+      setIsEntered(false);
+      const timer = window.setTimeout(() => {
+        setShouldRender(false);
+      }, 240);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (activeTab !== null && contentPaneRef.current) {
+      contentPaneRef.current.scrollTop = 0;
     }
   }, [activeTab]);
 
@@ -83,8 +107,11 @@ export function CosInfoModal({
     };
   }, [isOpen, onClose]);
 
+  if (typeof document === 'undefined' || !shouldRender) return null;
+
+  const displayedTab: InfoModalTab = activeTab ?? retainedTab;
   const ui = INFO_MODAL_COPY[language];
-  const durationClass = isOpen ? 'duration-[320ms]' : 'duration-[260ms]';
+  const durationClass = isEntered ? 'duration-[280ms]' : 'duration-[240ms]';
 
   const navItems: Array<{ id: InfoModalTab; label: string; icon: typeof FileText }> = [
     { id: 'about', label: ui.tabs.about, icon: FileText },
@@ -95,29 +122,24 @@ export function CosInfoModal({
   const tabMorphClass =
     tabDir === 'next' ? 'cos-morph-next' : tabDir === 'prev' ? 'cos-morph-prev' : '';
 
-  if (typeof document === 'undefined') return null;
-
   return createPortal(
     <div
       role="dialog"
-      aria-modal={isOpen}
-      aria-hidden={!isOpen}
+      aria-modal="true"
       aria-label={ui.modalTitle}
       onClick={onClose}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/70 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-        isOpen
-          ? 'opacity-100 visible pointer-events-auto'
-          : 'opacity-0 invisible pointer-events-none'
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overscroll-contain bg-[#0B0F17]/74 transition-opacity ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        isEntered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
-      {/* Modal Card — Scale Morph ONLY on Card */}
+      {/* Modal Card — Steady Height & Clean Transform */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-[1060px] min-h-[380px] sm:min-h-[520px] max-h-[90dvh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'scale-100' : 'scale-[0.96]'
+        className={`w-full max-w-[1060px] h-[min(600px,86dvh)] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isEntered ? 'translate-y-0 scale-100' : 'translate-y-2 scale-[0.97]'
         }`}
       >
-        <div aria-hidden="true" className="shrink-0 h-[3px] w-full cos-gradient-flow" />
+        <div aria-hidden="true" className="shrink-0 h-[3px] w-full cos-gradient-bg" />
 
         {/* Window Title Bar */}
         <div className="shrink-0 h-15 px-5 sm:px-7 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-4 bg-[#F8FAFC] dark:bg-[#14171D]">
@@ -151,7 +173,7 @@ export function CosInfoModal({
 
         {/* Window Body: COS Settings Sidebar + Scrollable Content Pane */}
         <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-          {/* Left Sidebar (SettingsSidebarItem pattern: 44px height, 8px radius, 14px gap so rings never collide) */}
+          {/* Left Sidebar */}
           <aside className="shrink-0 md:w-[270px] border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-white/[0.14] bg-[#E7ECF3]/65 dark:bg-[#101216]/60 p-3.5 sm:p-5">
             <nav className="flex flex-wrap md:flex-col gap-3 md:gap-3.5 p-1">
               {navItems.map((tab) => {
@@ -185,7 +207,10 @@ export function CosInfoModal({
           </aside>
 
           {/* Right Content Pane */}
-          <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 md:p-9">
+          <div
+            ref={contentPaneRef}
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-5 sm:p-8 md:p-9"
+          >
             {displayedTab === 'about' && (
               <div
                 key="tab-about"

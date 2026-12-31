@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { COPY, SHOWCASE_SLIDES, type Language } from '../data/content';
@@ -17,27 +17,54 @@ export function CosScreenshotModal({
   onSelectIndex,
 }: CosScreenshotModalProps) {
   const isOpen = activeIndex !== null;
-  const [retainedIndex, setRetainedIndex] = useState<number>(0);
-  const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next');
-  const prevIndexRef = useRef<number>(0);
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isEntered, setIsEntered] = useState(false);
 
-  useEffect(() => {
+  const [prevActiveIndex, setPrevActiveIndex] = useState<number | null>(activeIndex);
+  const [retainedIndex, setRetainedIndex] = useState<number>(activeIndex ?? 0);
+  const [slideDir, setSlideDir] = useState<'next' | 'prev' | null>(null);
+
+  if (activeIndex !== prevActiveIndex) {
+    if (activeIndex !== null && prevActiveIndex !== null) {
+      const isWrapNext =
+        prevActiveIndex === SHOWCASE_SLIDES.length - 1 && activeIndex === 0;
+      const isWrapPrev =
+        prevActiveIndex === 0 && activeIndex === SHOWCASE_SLIDES.length - 1;
+      setSlideDir(
+        isWrapNext || (!isWrapPrev && activeIndex > prevActiveIndex)
+          ? 'next'
+          : 'prev'
+      );
+    } else {
+      setSlideDir(null);
+    }
     if (activeIndex !== null) {
-      if (activeIndex !== prevIndexRef.current) {
-        const isWrapNext =
-          prevIndexRef.current === SHOWCASE_SLIDES.length - 1 && activeIndex === 0;
-        const isWrapPrev =
-          prevIndexRef.current === 0 && activeIndex === SHOWCASE_SLIDES.length - 1;
-        setSlideDir(
-          isWrapNext || (!isWrapPrev && activeIndex > prevIndexRef.current)
-            ? 'next'
-            : 'prev'
-        );
-        prevIndexRef.current = activeIndex;
-      }
       setRetainedIndex(activeIndex);
     }
-  }, [activeIndex]);
+    setPrevActiveIndex(activeIndex);
+  }
+
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setIsEntered(true);
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
+    } else {
+      setIsEntered(false);
+      const timer = window.setTimeout(() => {
+        setShouldRender(false);
+      }, 240);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isOpen]);
 
   const displayedIndex = activeIndex ?? retainedIndex;
 
@@ -71,28 +98,27 @@ export function CosScreenshotModal({
     };
   }, [isOpen, onClose, onSelectIndex, displayedIndex]);
 
+  if (typeof document === 'undefined' || !shouldRender) return null;
+
   const slide = SHOWCASE_SLIDES[displayedIndex] ?? SHOWCASE_SLIDES[0];
   const t = COPY[language].showcase;
-  const durationClass = isOpen ? 'duration-[320ms]' : 'duration-[260ms]';
-
-  if (typeof document === 'undefined') return null;
+  const durationClass = isEntered ? 'duration-[280ms]' : 'duration-[240ms]';
+  const slideAnimClass =
+    slideDir === 'next' ? 'cos-slide-next' : slideDir === 'prev' ? 'cos-slide-prev' : '';
 
   return createPortal(
     <div
       role="dialog"
-      aria-modal={isOpen}
-      aria-hidden={!isOpen}
+      aria-modal="true"
       aria-label={slide.title[language]}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/72 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-        isOpen
-          ? 'opacity-100 visible pointer-events-auto'
-          : 'opacity-0 invisible pointer-events-none'
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/78 transition-opacity ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        isEntered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'scale-100' : 'scale-[0.96]'
+        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isEntered ? 'translate-y-0 scale-100' : 'translate-y-2 scale-[0.97]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -127,9 +153,7 @@ export function CosScreenshotModal({
             src={slide.src}
             alt={slide.alt[language]}
             referrerPolicy="no-referrer"
-            className={`w-full h-full object-cover select-none ${
-              slideDir === 'next' ? 'cos-slide-next' : 'cos-slide-prev'
-            }`}
+            className={`w-full h-full object-cover select-none ${slideAnimClass}`}
           />
 
           <button
@@ -153,7 +177,7 @@ export function CosScreenshotModal({
           </button>
 
           {/* Bottom slide indicator dots */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#101216]/65 backdrop-blur-sm border border-white/15">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#101216]/75 border border-white/15">
             {SHOWCASE_SLIDES.map((item, idx) => (
               <button
                 key={item.id}

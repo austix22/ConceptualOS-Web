@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Heart, X } from 'lucide-react';
 import { SOCIAL_LINKS, type Language } from '../data/content';
@@ -64,6 +64,31 @@ const KOFI_COPY = {
 } as const;
 
 export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isEntered, setIsEntered] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setIsEntered(true);
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
+    } else {
+      setIsEntered(false);
+      const timer = window.setTimeout(() => {
+        setShouldRender(false);
+      }, 240);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isOpen]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -85,34 +110,31 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
     };
   }, [isOpen, onClose]);
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === 'undefined' || !shouldRender) return null;
 
   const t = KOFI_COPY[language];
-  const durationClass = isOpen ? 'duration-[320ms]' : 'duration-[260ms]';
+  const durationClass = isEntered ? 'duration-[280ms]' : 'duration-[240ms]';
 
   return createPortal(
     <div
       role="dialog"
-      aria-modal={isOpen}
-      aria-hidden={!isOpen}
+      aria-modal="true"
       aria-label={t.windowTitle}
       onClick={onClose}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/70 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-        isOpen
-          ? 'opacity-100 visible pointer-events-auto'
-          : 'opacity-0 invisible pointer-events-none'
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/74 transition-opacity ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+        isEntered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-[540px] max-h-[90dvh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'scale-100' : 'scale-[0.96]'
+        className={`relative w-full max-w-[540px] max-h-[90dvh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isEntered ? 'translate-y-0 scale-100' : 'translate-y-2 scale-[0.97]'
         }`}
       >
         {/* Top COS Aurora Accent Line */}
         <div
           aria-hidden="true"
-          className="shrink-0 h-[3px] w-full cos-gradient-flow"
+          className="shrink-0 h-[3px] w-full cos-gradient-bg"
         />
 
         {/* Window Title Bar */}

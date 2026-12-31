@@ -96,7 +96,10 @@ export default function App() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#F2F4F8] dark:bg-[#101216] text-[#182538] dark:text-[#F8FAFC] transition-colors duration-260">
       {/* COS Aurora Silk Ribbons & Atmospheric Horizon Background */}
-      <CosAuroraBackground theme={theme} />
+      <CosAuroraBackground
+        theme={theme}
+        paused={infoModalTab !== null || isKofiModalOpen}
+      />
 
       {/* Edge-to-Edge Header */}
       <CosHeader

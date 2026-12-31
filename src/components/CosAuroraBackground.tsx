@@ -3,13 +3,14 @@ import type { ThemeMode } from '../data/content';
 
 interface CosAuroraBackgroundProps {
   theme: ThemeMode;
+  paused?: boolean;
 }
 
 /**
  * CosAuroraBackground — Atmospheric COS Dot Grid + Flowing Aurora Silk Waves.
  * Renders a crisp COS dot-grid layer behind the moving Aurora wave lines and ambient blooms.
  */
-export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
+export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -146,13 +147,15 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
         ctx.fill();
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && !paused) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
 
     resize();
-    rafId = window.requestAnimationFrame(drawFrame);
+    if (!reducedMotion && !paused) {
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
@@ -161,30 +164,30 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
     };
-  }, [theme]);
+  }, [theme, paused]);
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden transform-gpu">
-      {/* Soft top-left Cyan atmospheric bloom */}
+    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+      {/* Soft top-left Cyan atmospheric bloom (pure radial gradient, no expensive GPU blur pass) */}
       <div
-        className="cos-aurora-drift absolute -top-36 -left-32 w-[620px] h-[520px] rounded-full blur-[110px]"
+        className="cos-aurora-drift absolute -top-36 -left-32 w-[680px] h-[560px] rounded-full"
         style={{
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle, rgba(14,165,233,0.22) 0%, rgba(14,165,233,0) 70%)'
-              : 'radial-gradient(circle, rgba(14,165,233,0.20) 0%, rgba(14,165,233,0) 70%)',
+              ? 'radial-gradient(circle, rgba(14,165,233,0.16) 0%, rgba(14,165,233,0.06) 42%, rgba(14,165,233,0) 72%)'
+              : 'radial-gradient(circle, rgba(14,165,233,0.14) 0%, rgba(14,165,233,0.05) 42%, rgba(14,165,233,0) 72%)',
         }}
       />
 
-      {/* Soft top-right Lilac atmospheric bloom */}
+      {/* Soft top-right Lilac atmospheric bloom (pure radial gradient, no expensive GPU blur pass) */}
       <div
-        className="cos-aurora-drift absolute -top-20 -right-28 w-[580px] h-[500px] rounded-full blur-[120px]"
+        className="cos-aurora-drift absolute -top-20 -right-28 w-[640px] h-[540px] rounded-full"
         style={{
           animationDelay: '-3.5s',
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle, rgba(124,108,246,0.22) 0%, rgba(124,108,246,0) 70%)'
-              : 'radial-gradient(circle, rgba(124,108,246,0.16) 0%, rgba(124,108,246,0) 70%)',
+              ? 'radial-gradient(circle, rgba(124,108,246,0.16) 0%, rgba(124,108,246,0.06) 42%, rgba(124,108,246,0) 72%)'
+              : 'radial-gradient(circle, rgba(124,108,246,0.12) 0%, rgba(124,108,246,0.04) 42%, rgba(124,108,246,0) 72%)',
         }}
       />
 

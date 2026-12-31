@@ -145,42 +145,68 @@
   }
 
   .cos-focus-ring[data-focused="true"]::after,
-  .cos-focus-ring:hover::after,
   .cos-focus-ring:focus-visible::after {
     opacity: 1;
     animation: cosRingSweep 6s linear infinite;
   }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cos-focus-ring:hover::after {
+      opacity: 1;
+      animation: cosRingSweep 6s linear infinite;
+    }
+  }
+
+  /* Inside dialogs, avoid mask-composite + @property conic-gradient to prevent GPU black-tile artifacts */
+  [role="dialog"] .cos-focus-ring {
+    transition: box-shadow 180ms cubic-bezier(0.4, 0, 0.2, 1), background-color 180ms, color 180ms;
+  }
+
+  [role="dialog"] .cos-focus-ring::after {
+    display: none;
+  }
+
+  [role="dialog"] .cos-focus-ring[data-focused="true"],
+  [role="dialog"] .cos-focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--cos-surface), 0 0 0 4px #0EA5E9;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [role="dialog"] .cos-focus-ring:hover {
+      box-shadow: 0 0 0 2px var(--cos-surface), 0 0 0 4px #38BDF8;
+    }
+  }
 }
 
-/* Directional morph keyframes matching COS Launcher (320ms FastOutSlowInEasing) */
+/* Directional morph keyframes matching COS Launcher (FastOutSlowInEasing) */
 @keyframes cosMorphInNext {
   0% {
     opacity: 0;
-    transform: translate3d(8%, 0, 0) scale(0.96);
+    transform: translate3d(20px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes cosMorphInPrev {
   0% {
     opacity: 0;
-    transform: translate3d(-8%, 0, 0) scale(0.96);
+    transform: translate3d(-20px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .cos-morph-next {
-  animation: cosMorphInNext 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: cosMorphInNext 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cos-morph-prev {
-  animation: cosMorphInPrev 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: cosMorphInPrev 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes cosProgressFill {
@@ -408,8 +434,10 @@
   pointer-events: none;
 }
 
-.cos-btn-sheen:hover::before {
-  transform: translateX(340%) skewX(-20deg);
+@media (hover: hover) and (pointer: fine) {
+  .cos-btn-sheen:hover::before {
+    transform: translateX(340%) skewX(-20deg);
+  }
 }
 
 /* Inner sheen track for buttons that also render an outer .cos-focus-ring */
@@ -431,8 +459,10 @@
   transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cos-focus-ring:hover .cos-btn-sheen-track::before {
-  transform: translateX(340%) skewX(-20deg);
+@media (hover: hover) and (pointer: fine) {
+  .cos-focus-ring:hover .cos-btn-sheen-track::before {
+    transform: translateX(340%) skewX(-20deg);
+  }
 }
 
 /* Soft Ambient Breathing Glow */
