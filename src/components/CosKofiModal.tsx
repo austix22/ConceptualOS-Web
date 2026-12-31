@@ -114,7 +114,7 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
             <span className="w-9 h-9 rounded-[10px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
               <KofiCupBadgeIcon />
             </span>
-            <h2 className="text-[19px] sm:text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+            <h2 className="text-[20px] sm:text-[21px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {t.windowTitle}
             </h2>
           </div>
@@ -132,10 +132,10 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
         {/* Body */}
         <div className="p-5 sm:p-7 space-y-5">
           <div>
-            <h3 className="text-[19.5px] sm:text-[21px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+            <h3 className="text-[21px] sm:text-[22px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
               {t.headline}
             </h3>
-            <p className="mt-2 text-[15.5px] sm:text-[16px] leading-[1.66] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <p className="mt-2 text-[16.5px] sm:text-[17px] leading-[1.66] font-medium text-[#334155] dark:text-[#CBD5E1]">
               {t.body}
             </p>
           </div>
@@ -145,10 +145,10 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
               <Heart className="w-5 h-5 fill-current" strokeWidth={2} />
             </span>
             <div className="min-w-0">
-              <p className="text-[15.5px] sm:text-[16px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+              <p className="text-[16.5px] sm:text-[17px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
                 {t.noteTitle}
               </p>
-              <p className="text-[14px] sm:text-[14.5px] font-medium text-[#334155] dark:text-[#CBD5E1] leading-snug mt-0.5">
+              <p className="text-[14.5px] sm:text-[15px] font-medium text-[#334155] dark:text-[#CBD5E1] leading-snug mt-0.5">
                 {t.noteSubtitle}
               </p>
             </div>
@@ -156,11 +156,11 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
         </div>
 
         {/* Official COS Edge-to-Edge Dialog Action Bar */}
-        <div className="grid grid-cols-2 h-12 sm:h-[52px] border-t border-[#E2E8F0] dark:border-white/[0.14] divide-x divide-[#E2E8F0] dark:divide-white/[0.14]">
+        <div className="grid grid-cols-2 h-[52px] sm:h-[54px] border-t border-[#E2E8F0] dark:border-white/[0.14] divide-x divide-[#E2E8F0] dark:divide-white/[0.14]">
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center justify-center bg-[#FFFFFF] dark:bg-[#181B21] text-[#182538] dark:text-[#F8FAFC] text-[14.5px] sm:text-[15px] font-semibold cursor-pointer transition-colors duration-180 hover:bg-[#E0F2FE]/65 dark:hover:bg-[#222938] hover:text-[#0284C7] dark:hover:text-[#38BDF8]"
+            className="flex items-center justify-center bg-[#FFFFFF] dark:bg-[#181B21] text-[#182538] dark:text-[#F8FAFC] text-[15.5px] sm:text-[16px] font-semibold cursor-pointer transition-colors duration-180 hover:bg-[#E0F2FE]/65 dark:hover:bg-[#222938] hover:text-[#0284C7] dark:hover:text-[#38BDF8]"
           >
             {t.closeBtn}
           </button>
@@ -170,7 +170,7 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="cos-btn-sheen flex items-center justify-center gap-2 cos-gradient-bg text-white text-[14.5px] sm:text-[15px] font-bold transition-[filter] duration-180 hover:brightness-105"
+            className="cos-btn-sheen flex items-center justify-center gap-2 cos-gradient-bg text-white text-[15.5px] sm:text-[16px] font-bold transition-[filter] duration-180 hover:brightness-105"
           >
             <span>{t.donateBtn}</span>
             <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.3} />

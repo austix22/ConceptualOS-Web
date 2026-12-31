@@ -12,7 +12,7 @@ interface CosDockModulesSectionProps {
 }
 
 const MODULE_PASTEL_BG: Record<ModuleId, string> = {
-  novedades: 'bg-[#D1FAE5] dark:bg-[#10C792]/20',
+  novedades: 'bg-[#FFE4E6] dark:bg-[#E11D48]/22',
   logros: 'bg-[#FEF3C7] dark:bg-[#F59E0B]/20',
   tienda: 'bg-[#FFEDD5] dark:bg-[#F97316]/20',
   album: 'bg-[#E0F2FE] dark:bg-[#0EA5E9]/22',
@@ -22,8 +22,8 @@ const MODULE_PASTEL_BG: Record<ModuleId, string> = {
 
 /**
  * Interactive 1:1 COS Launcher Floating Dock + Smooth Morphing Preview Stage.
- * Slim circular-icon capsule matching COS Launcher's dock with individual pastel tints
- * and aligned section labels beneath.
+ * Symmetric capsule padding (top, bottom, left, right) matching COS Launcher's dock
+ * with individual pastel tints and aligned section labels beneath.
  */
 export function CosDockModulesSection({
   language,
@@ -75,16 +75,16 @@ export function CosDockModulesSection({
       </CosReveal>
 
       {/* Section Header */}
-      <div className="max-w-[680px] mx-auto text-center mb-7 sm:mb-9">
+      <div className="max-w-[700px] mx-auto text-center mb-7 sm:mb-9">
         <CosReveal variant="blur-up" delay={0}>
-          <p className="inline-flex items-center px-3.5 py-1 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] border border-[#BAE6FD]/80 dark:border-white/[0.12] text-[14px] sm:text-[14.5px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-3">
+          <p className="inline-flex items-center px-3.5 py-1 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] border border-[#BAE6FD]/80 dark:border-white/[0.12] text-[15px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-3">
             {ui.sectionKicker}
           </p>
         </CosReveal>
         <CosReveal variant="blur-up" delay={80}>
           <h2
             id="cos-dock-modules-heading"
-            className="text-[clamp(1.85rem,3.3vw,2.6rem)] font-extrabold tracking-tight leading-[1.16] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
+            className="text-[clamp(2rem,3.5vw,2.75rem)] font-extrabold tracking-tight leading-[1.16] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
             style={{ textWrap: 'balance' }}
           >
             {ui.sectionTitle}
@@ -92,7 +92,7 @@ export function CosDockModulesSection({
           </h2>
         </CosReveal>
         <CosReveal variant="up" delay={140}>
-          <p className="text-[16.5px] sm:text-[17.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+          <p className="text-[17.5px] sm:text-[18.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
             {ui.sectionSubtitle}
           </p>
         </CosReveal>
@@ -108,7 +108,7 @@ export function CosDockModulesSection({
           <div
             role="tablist"
             aria-label={ui.allSectionsLabel}
-            className="grid sm:hidden grid-cols-3 gap-2.5 w-full max-w-[360px] p-3 rounded-[20px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
+            className="grid sm:hidden grid-cols-3 gap-3 w-full max-w-[360px] p-3 rounded-[20px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
           >
             {COS_MODULES.map((item) => {
               const isSelected = item.id === activeModule.id;
@@ -119,13 +119,13 @@ export function CosDockModulesSection({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(item.id)}
-                  className={`group/card flex flex-col items-center gap-1.5 py-2 px-1 rounded-[12px] transition-transform duration-180 cursor-pointer focus-visible:outline-none ${
+                  className={`group/card flex flex-col items-center gap-2 py-2 px-1 rounded-[12px] transition-transform duration-180 cursor-pointer focus-visible:outline-none ${
                     isSelected ? 'scale-[1.03]' : ''
                   }`}
                 >
                   <span
                     data-focused={isSelected ? 'true' : 'false'}
-                    className={`cos-focus-ring relative w-11 h-11 rounded-full border flex items-center justify-center transition-colors duration-180 ${
+                    className={`cos-focus-ring relative w-12 h-12 rounded-full border flex items-center justify-center transition-colors duration-180 ${
                       MODULE_PASTEL_BG[item.id]
                     } ${
                       isSelected
@@ -133,10 +133,10 @@ export function CosDockModulesSection({
                         : 'border-[#E2E8F0]/80 dark:border-white/[0.12]'
                     }`}
                   >
-                    <CosModuleIcon id={item.id} size={28} />
+                    <CosModuleIcon id={item.id} size={29} />
                   </span>
                   <span
-                    className={`text-[13.5px] leading-tight whitespace-nowrap ${
+                    className={`text-[14.5px] leading-tight whitespace-nowrap ${
                       isSelected
                         ? 'font-extrabold cos-gradient-text'
                         : 'font-semibold text-[#334155] dark:text-[#CBD5E1]'
@@ -149,41 +149,41 @@ export function CosDockModulesSection({
             })}
           </div>
 
-          {/* Tablet / Desktop (>= 640px): Slim icon-only pill capsule + aligned 14px labels beneath */}
+          {/* Tablet / Desktop (>= 640px): Symmetric 12px padding all around (top = bottom = left = right = 12px) */}
           <div className="hidden sm:flex flex-col items-center">
             <div
               role="tablist"
               aria-label={ui.allSectionsLabel}
-              className="inline-grid grid-cols-6 justify-items-center items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
+              className="inline-flex items-center gap-[24px] p-[12px] rounded-full bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
             >
               {COS_MODULES.map((item) => {
                 const isSelected = item.id === activeModule.id;
                 return (
-                  <div key={item.id} className="w-[74px] flex justify-center">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      aria-label={item.name[language]}
-                      onClick={() => handleSelect(item.id)}
-                      onMouseEnter={() => handleSelect(item.id)}
-                      data-focused={isSelected ? 'true' : 'false'}
-                      className={`cos-focus-ring group/card relative w-12 h-12 rounded-full border flex items-center justify-center transition-[transform,background-color,border-color] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none ${
-                        MODULE_PASTEL_BG[item.id]
-                      } ${
-                        isSelected
-                          ? 'border-transparent -translate-y-0.5 scale-[1.08] shadow-sm'
-                          : 'border-[#E2E8F0]/80 dark:border-white/[0.12] hover:-translate-y-0.5 hover:scale-[1.04]'
-                      }`}
-                    >
-                      <CosModuleIcon id={item.id} size={28} />
-                    </button>
-                  </div>
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={item.name[language]}
+                    onClick={() => handleSelect(item.id)}
+                    onMouseEnter={() => handleSelect(item.id)}
+                    data-focused={isSelected ? 'true' : 'false'}
+                    className={`cos-focus-ring group/card relative w-[52px] h-[52px] rounded-full border flex items-center justify-center shrink-0 transition-[transform,background-color,border-color] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none ${
+                      MODULE_PASTEL_BG[item.id]
+                    } ${
+                      isSelected
+                        ? 'border-transparent -translate-y-0.5 scale-[1.08] shadow-sm'
+                        : 'border-[#E2E8F0]/80 dark:border-white/[0.12] hover:-translate-y-0.5 hover:scale-[1.04]'
+                    }`}
+                  >
+                    <CosModuleIcon id={item.id} size={30} />
+                  </button>
                 );
               })}
             </div>
 
-            <div className="mt-2.5 px-4 grid grid-cols-6 gap-2.5">
+            {/* Aligned 76px columns = 12px padding*2 + 52px button + 24px gap -> exact center alignment under every circle */}
+            <div className="mt-3 w-[456px] grid grid-cols-6 justify-items-center">
               {COS_MODULES.map((item) => {
                 const isSelected = item.id === activeModule.id;
                 return (
@@ -191,7 +191,7 @@ export function CosDockModulesSection({
                     key={`label-${item.id}`}
                     type="button"
                     onClick={() => handleSelect(item.id)}
-                    className={`w-[74px] flex justify-center text-[14px] leading-none whitespace-nowrap cursor-pointer transition-colors duration-180 ${
+                    className={`flex justify-center text-[15.5px] leading-none whitespace-nowrap cursor-pointer transition-colors duration-180 ${
                       isSelected
                         ? 'font-extrabold cos-gradient-text'
                         : 'font-semibold text-[#526075] dark:text-[#A3B1C6] hover:text-[#182538] dark:hover:text-[#F8FAFC]'
@@ -235,16 +235,16 @@ export function CosDockModulesSection({
                   <CosModuleIcon id={activeModule.id} size={34} animated={false} />
                 </span>
                 <div>
-                  <p className="text-[14.5px] sm:text-[15px] font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                  <p className="text-[15.5px] sm:text-[16px] font-bold text-[#0284C7] dark:text-[#38BDF8]">
                     {activeModule.kicker[language]}
                   </p>
-                  <h3 className="text-[25px] sm:text-[28px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC] leading-tight">
+                  <h3 className="text-[26px] sm:text-[30px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC] leading-tight">
                     {activeModule.name[language]}
                   </h3>
                 </div>
               </div>
 
-              <p className="text-[16px] sm:text-[17px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-[17px] sm:text-[18px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {activeModule.teaser[language]}
               </p>
 
@@ -252,7 +252,7 @@ export function CosDockModulesSection({
                 {activeModule.bullets[language].map((point) => (
                   <li
                     key={point}
-                    className="flex items-center gap-2.5 text-[15.5px] sm:text-[16px] font-semibold text-[#182538] dark:text-[#F8FAFC]"
+                    className="flex items-center gap-2.5 text-[16.5px] sm:text-[17px] font-semibold text-[#182538] dark:text-[#F8FAFC]"
                   >
                     <span className="w-5 h-5 rounded-[6px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
                       <Check className="w-3.5 h-3.5" strokeWidth={2.8} />

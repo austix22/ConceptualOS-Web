@@ -28,7 +28,7 @@ interface PaletteStop {
 
 const STICKER_COLORS: Record<CosStickerIconId, PaletteStop> = {
   // Exact COS IconSystem signature colors
-  news: { top: '#34D9A6', bottom: '#0CB383' }, // Mint green #10C792
+  news: { top: '#FB7185', bottom: '#E11D48' }, // Crimson / Rose red (#E11D48 / #FB7185)
   achievements: { top: '#FBBF24', bottom: '#D97706' }, // Amber gold
   store: { top: '#FB923C', bottom: '#EA580C' }, // Vibrant orange
   album: { top: '#38BDF8', bottom: '#0284C7' }, // Sky blue

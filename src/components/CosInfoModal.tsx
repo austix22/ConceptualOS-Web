@@ -116,10 +116,10 @@ export function CosInfoModal({
               referrerPolicy="no-referrer"
               className="w-8 h-8 rounded-[8px] object-cover shrink-0 ring-1 ring-[#E2E8F0] dark:ring-white/15"
             />
-            <h2 className="text-[18.5px] sm:text-[20px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
+            <h2 className="text-[19.5px] sm:text-[21px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {ui.modalTitle}
             </h2>
-            <span className="hidden sm:inline text-[14.5px] font-semibold tabular-nums text-[#334155] dark:text-[#CBD5E1]">
+            <span className="hidden sm:inline text-[15.5px] font-semibold tabular-nums text-[#334155] dark:text-[#CBD5E1]">
               · v{APP_VERSION}
             </span>
           </div>
@@ -136,9 +136,9 @@ export function CosInfoModal({
 
         {/* Window Body: COS Settings Sidebar + Scrollable Content Pane */}
         <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-          {/* Left Sidebar (SettingsSidebarItem pattern: 38-42px height, 8px radius, 8px gap, Accent Bolder Text) */}
-          <aside className="shrink-0 md:w-[260px] border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-white/[0.14] bg-[#E7ECF3]/65 dark:bg-[#101216]/60 p-3.5 sm:p-5">
-            <nav className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible">
+          {/* Left Sidebar (SettingsSidebarItem pattern: 44px height, 8px radius, 14px gap so rings never collide) */}
+          <aside className="shrink-0 md:w-[270px] border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-white/[0.14] bg-[#E7ECF3]/65 dark:bg-[#101216]/60 p-4 sm:p-5">
+            <nav className="flex md:flex-col gap-3.5 overflow-x-auto md:overflow-visible p-1">
               {navItems.map((tab) => {
                 const Icon = tab.icon;
                 const isSelected = retainedTab === tab.id;
@@ -149,10 +149,10 @@ export function CosInfoModal({
                     onClick={() => onChangeTab(tab.id)}
                     data-focused={isSelected ? 'true' : 'false'}
                     aria-current={isSelected ? 'page' : undefined}
-                    className={`cos-focus-ring relative h-[42px] px-3.5 rounded-[8px] inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 md:w-full text-left cursor-pointer transition-colors duration-180 ${
+                    className={`cos-focus-ring relative h-[44px] px-4 rounded-[8px] inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 md:w-full text-left cursor-pointer transition-colors duration-180 ${
                       isSelected
-                        ? 'bg-[#FFFFFF] dark:bg-[#181B21] text-[#0284C7] dark:text-[#38BDF8] text-[15px] font-extrabold shadow-xs'
-                        : 'bg-transparent text-[#334155] dark:text-[#CBD5E1] text-[14.5px] font-semibold hover:bg-[#FFFFFF]/70 dark:hover:bg-[#181B21]/70'
+                        ? 'bg-[#FFFFFF] dark:bg-[#181B21] text-[#0284C7] dark:text-[#38BDF8] text-[16px] font-extrabold shadow-xs'
+                        : 'bg-transparent text-[#334155] dark:text-[#CBD5E1] text-[15.5px] font-semibold hover:bg-[#FFFFFF]/70 dark:hover:bg-[#181B21]/70'
                     }`}
                   >
                     <span
@@ -161,7 +161,7 @@ export function CosInfoModal({
                         isSelected ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'
                       }`}
                     />
-                    <Icon className="w-[17px] h-[17px] shrink-0 md:ml-1" strokeWidth={2.2} />
+                    <Icon className="w-[18px] h-[18px] shrink-0 md:ml-1" strokeWidth={2.2} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -177,10 +177,10 @@ export function CosInfoModal({
                 className={`space-y-6 ${tabDir === 'next' ? 'cos-morph-next' : 'cos-morph-prev'}`}
               >
                 <div>
-                  <h3 className="text-[24px] sm:text-[26px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+                  <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                     {ui.about.title}
                   </h3>
-                  <p className="mt-3.5 text-[16px] sm:text-[16.5px] leading-[1.7] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="mt-3.5 text-[17px] sm:text-[17.5px] leading-[1.7] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {ui.about.body}
                   </p>
                 </div>
@@ -197,7 +197,7 @@ export function CosInfoModal({
                         <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
                           <Icon className="w-5 h-5" strokeWidth={2.2} />
                         </span>
-                        <span className="text-[15px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+                        <span className="text-[15.5px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                           {pillar}
                         </span>
                       </div>
@@ -206,7 +206,7 @@ export function CosInfoModal({
                 </div>
 
                 <div className="pt-2">
-                  <span className="inline-flex items-center h-9 px-3.5 rounded-[8px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] text-[14.5px] font-bold tabular-nums text-[#334155] dark:text-[#CBD5E1]">
+                  <span className="inline-flex items-center h-9 px-3.5 rounded-[8px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] text-[15.5px] font-bold tabular-nums text-[#334155] dark:text-[#CBD5E1]">
                     COS Launcher v{APP_VERSION}
                   </span>
                 </div>
@@ -223,10 +223,10 @@ export function CosInfoModal({
                     <Coffee className="w-6 h-6" strokeWidth={2.2} />
                   </span>
                   <div>
-                    <h3 className="text-[24px] sm:text-[26px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+                    <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                       {ui.support.title}
                     </h3>
-                    <p className="mt-3 text-[16px] sm:text-[16.5px] leading-[1.7] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                    <p className="mt-3 text-[17px] sm:text-[17.5px] leading-[1.7] font-medium text-[#334155] dark:text-[#CBD5E1]">
                       {ui.support.body}
                     </p>
                   </div>
@@ -234,10 +234,10 @@ export function CosInfoModal({
 
                 <div className="rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-[16.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
+                    <p className="text-[17.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
                       ko-fi.com/austix
                     </p>
-                    <p className="text-[14.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-1">
+                    <p className="text-[15.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-1">
                       {language === 'es'
                         ? 'Apoyo voluntario directo al desarrollador independiente.'
                         : 'Direct voluntary support for the independent developer.'}
@@ -248,7 +248,7 @@ export function CosInfoModal({
                     href={SOCIAL_LINKS.kofi}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cos-focus-ring cos-btn-sheen inline-flex items-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[15px] font-bold whitespace-nowrap transition-[transform,filter] duration-180 hover:-translate-y-0.5"
+                    className="cos-focus-ring cos-btn-sheen inline-flex items-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[16px] font-bold whitespace-nowrap transition-[transform,filter] duration-180 hover:-translate-y-0.5"
                   >
                     <Coffee className="w-4.5 h-4.5" strokeWidth={2.2} />
                     <span>{ui.support.kofiCta}</span>
@@ -262,7 +262,7 @@ export function CosInfoModal({
                 key="tab-faq"
                 className={`space-y-3.5 ${tabDir === 'next' ? 'cos-morph-next' : 'cos-morph-prev'}`}
               >
-                <h3 className="text-[24px] sm:text-[26px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-5">
+                <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-5">
                   {ui.faq.title}
                 </h3>
 
@@ -280,7 +280,7 @@ export function CosInfoModal({
                         className="w-full px-5 py-4 text-left flex items-center justify-between gap-3.5 cursor-pointer"
                       >
                         <span
-                          className={`text-[16px] sm:text-[16.5px] leading-snug transition-colors ${
+                          className={`text-[17px] sm:text-[17.5px] leading-snug transition-colors ${
                             isExpanded
                               ? 'font-extrabold text-[#0284C7] dark:text-[#38BDF8]'
                               : 'font-bold text-[#182538] dark:text-[#F8FAFC]'
@@ -302,7 +302,7 @@ export function CosInfoModal({
                         aria-hidden={!isExpanded}
                       >
                         <div>
-                          <div className="px-5 pb-5 pt-0.5 text-[15px] sm:text-[15.5px] leading-[1.68] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                          <div className="px-5 pb-5 pt-0.5 text-[16px] sm:text-[16.5px] leading-[1.68] font-medium text-[#334155] dark:text-[#CBD5E1]">
                             {item.answer}
                           </div>
                         </div>

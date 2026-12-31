@@ -47,7 +47,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 />
                 <h2
                   id="cos-closing-cta-heading"
-                  className="text-[clamp(1.55rem,2.5vw,2rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC]"
+                  className="text-[clamp(1.65rem,2.6vw,2.15rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC]"
                   style={{ textWrap: 'balance' }}
                 >
                   {ui.closing.titleLead}
@@ -55,7 +55,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 </h2>
               </div>
 
-              <p className="text-[16px] sm:text-[17px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-[17px] sm:text-[18px] leading-[1.62] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 {ui.closing.subtitle}
               </p>
             </CosReveal>
@@ -64,7 +64,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
             <CosReveal
               variant="right"
               delay={120}
-              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               {/* Card 1: Acerca de */}
               <button
@@ -83,10 +83,10 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 </div>
 
                 <div>
-                  <h3 className="text-[18px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8] transition-colors">
+                  <h3 className="text-[19px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#0284C7] dark:group-hover/item:text-[#38BDF8] transition-colors">
                     {ui.tabs.about}
                   </h3>
-                  <p className="mt-1.5 text-[15px] sm:text-[15.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="mt-1.5 text-[16px] sm:text-[16.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {ui.closing.aboutSummary}
                   </p>
                 </div>
@@ -109,10 +109,10 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 </div>
 
                 <div>
-                  <h3 className="text-[18px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399] transition-colors">
+                  <h3 className="text-[19px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#059669] dark:group-hover/item:text-[#34D399] transition-colors">
                     {ui.tabs.faq}
                   </h3>
-                  <p className="mt-1.5 text-[15px] sm:text-[15.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                  <p className="mt-1.5 text-[16px] sm:text-[16.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {ui.closing.faqSummary}
                   </p>
                 </div>
