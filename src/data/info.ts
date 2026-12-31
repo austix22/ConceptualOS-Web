@@ -1,6 +1,6 @@
 import type { Language } from './content';
 
-export type InfoModalTab = 'about' | 'support' | 'faq';
+export type InfoModalTab = 'about' | 'faq';
 
 export interface FaqEntry {
   question: string;
@@ -13,7 +13,6 @@ export const INFO_MODAL_COPY = {
     closeAria: 'Cerrar ventana',
     tabs: {
       about: 'Acerca de',
-      support: 'Apoya el proyecto',
       faq: 'Preguntas Frecuentes',
     },
     about: {
@@ -25,19 +24,9 @@ export const INFO_MODAL_COPY = {
         '4 consolas gratis',
       ],
     },
-    support: {
-      title: 'Apoya el proyecto',
-      body: 'Construir COS Launcher y cuidar cada animación y detalle lleva cientos de horas de código y pruebas. Si disfrutas la app en tus partidas y quieres apoyar su desarrollo continuo, invitar un café en Ko-fi ayuda muchísimo a seguir mejorándola.',
-      kofiCta: 'Invitar un café en Ko-fi',
-    },
     faq: {
       title: 'Preguntas Frecuentes',
       items: [
-        {
-          question: '¿Qué dispositivos y versiones de Android son compatibles?',
-          answer:
-            'Funciona en Android 9.0 o superior, optimizado para consolas portátiles (Odin, Retroid, Anbernic, G Cloud), teléfonos, tablets y Android TV.',
-        },
         {
           question: '¿Es gratuito?',
           answer:
@@ -82,7 +71,6 @@ export const INFO_MODAL_COPY = {
     closeAria: 'Close window',
     tabs: {
       about: 'About',
-      support: 'Support the project',
       faq: 'FAQ',
     },
     about: {
@@ -94,19 +82,9 @@ export const INFO_MODAL_COPY = {
         '4 consoles free',
       ],
     },
-    support: {
-      title: 'Support the project',
-      body: 'Building COS Launcher and polishing every animation and detail takes countless hours of coding and testing. If the app upgrades your gaming sessions, buying a coffee on Ko-fi is a great way to support ongoing development.',
-      kofiCta: 'Buy a coffee on Ko-fi',
-    },
     faq: {
       title: 'Frequently Asked Questions',
       items: [
-        {
-          question: 'Which Android devices and versions are supported?',
-          answer:
-            'Works on Android 9.0+ and is tuned for handhelds (Odin, Retroid, Anbernic, G Cloud), phones, tablets, and Android TV.',
-        },
         {
           question: 'Is COS Launcher free?',
           answer:

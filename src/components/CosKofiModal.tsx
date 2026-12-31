@@ -69,11 +69,18 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousPaddingRight = root.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      root.style.paddingRight = `${scrollbarWidth}px`;
+    }
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPaddingRight;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -90,26 +97,26 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
       aria-hidden={!isOpen}
       aria-label={t.windowTitle}
       onClick={onClose}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/70 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#101216]/70 pointer-events-auto'
-          : 'opacity-0 backdrop-blur-none bg-[#101216]/0 pointer-events-none'
+          ? 'opacity-100 visible pointer-events-auto'
+          : 'opacity-0 invisible pointer-events-none'
       }`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-[540px] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
+        className={`relative w-full max-w-[540px] max-h-[90dvh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isOpen ? 'scale-100' : 'scale-[0.96]'
         }`}
       >
         {/* Top COS Aurora Accent Line */}
         <div
           aria-hidden="true"
-          className="h-[3px] w-full cos-gradient-flow"
+          className="shrink-0 h-[3px] w-full cos-gradient-flow"
         />
 
         {/* Window Title Bar */}
-        <div className="h-15 px-5 sm:px-6 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-[#14171D]">
+        <div className="shrink-0 h-15 px-5 sm:px-6 border-b border-[#E2E8F0] dark:border-white/[0.14] flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-[#14171D]">
           <div className="flex items-center gap-3 min-w-0">
             <span className="w-9 h-9 rounded-[10px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
               <KofiCupBadgeIcon />
@@ -130,7 +137,7 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
         </div>
 
         {/* Body */}
-        <div className="p-5 sm:p-7 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-7 space-y-5">
           <div>
             <h3 className="text-[21px] sm:text-[22px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
               {t.headline}
@@ -156,7 +163,7 @@ export function CosKofiModal({ isOpen, language, onClose }: CosKofiModalProps) {
         </div>
 
         {/* Official COS Edge-to-Edge Dialog Action Bar */}
-        <div className="grid grid-cols-2 h-[52px] sm:h-[54px] border-t border-[#E2E8F0] dark:border-white/[0.14] divide-x divide-[#E2E8F0] dark:divide-white/[0.14]">
+        <div className="shrink-0 grid grid-cols-2 h-[52px] sm:h-[54px] border-t border-[#E2E8F0] dark:border-white/[0.14] divide-x divide-[#E2E8F0] dark:divide-white/[0.14]">
           <button
             type="button"
             onClick={onClose}

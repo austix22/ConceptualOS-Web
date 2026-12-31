@@ -39,14 +39,18 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
     };
 
     const resize = () => {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      if (nextWidth === width && nextHeight === height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame(performance.now());
     };
 
     const ribbons = [
@@ -160,7 +164,7 @@ export function CosAuroraBackground({ theme }: CosAuroraBackgroundProps) {
   }, [theme]);
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden transform-gpu">
       {/* Soft top-left Cyan atmospheric bloom */}
       <div
         className="cos-aurora-drift absolute -top-36 -left-32 w-[620px] h-[520px] rounded-full blur-[110px]"

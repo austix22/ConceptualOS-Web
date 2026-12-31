@@ -3,14 +3,13 @@ import { createPortal } from 'react-dom';
 import {
   ChevronDown,
   Code2,
-  Coffee,
   FileText,
   Gamepad2,
   HelpCircle,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { APP_VERSION, SOCIAL_LINKS, type Language } from '../data/content';
+import { APP_VERSION, type Language } from '../data/content';
 import { INFO_MODAL_COPY, type InfoModalTab } from '../data/info';
 
 interface CosInfoModalProps {
@@ -20,12 +19,17 @@ interface CosInfoModalProps {
   onClose: () => void;
 }
 
+const TAB_ORDER: Record<InfoModalTab, number> = {
+  about: 0,
+  faq: 1,
+};
+
 /**
  * CosInfoModal — Unified COS Launcher Floating Window (§5 mandatory choreography):
  * - Permanently mounted; retains last active tab content during 260ms exit fade.
- * - Fullscreen scrim + backdrop blur fades over 320ms open / 260ms close (no scale on scrim).
+ * - Fullscreen scrim fades smoothly via opacity + visibility (no backdrop-filter transition flicker on mobile).
  * - Scale morph (0.96 -> 1.0 open / 1.0 -> 0.96 close) applies strictly to the modal card.
- * - Uses official COS SettingsSidebarItem pattern (38px height, 8px radius, 8px spacing, Accent Bolder Text).
+ * - Uses official COS SettingsSidebarItem pattern (Acerca de & Preguntas Frecuentes only).
  */
 export function CosInfoModal({
   activeTab,
@@ -35,23 +39,26 @@ export function CosInfoModal({
 }: CosInfoModalProps) {
   const isOpen = activeTab !== null;
   const [retainedTab, setRetainedTab] = useState<InfoModalTab>('about');
-  const [tabDir, setTabDir] = useState<'next' | 'prev'>('next');
+  const [tabDir, setTabDir] = useState<'next' | 'prev' | null>(null);
+  const wasOpenRef = useRef(false);
   const prevTabRef = useRef<InfoModalTab>('about');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const TAB_ORDER: Record<InfoModalTab, number> = {
-    about: 0,
-    support: 1,
-    faq: 2,
-  };
+  const displayedTab: InfoModalTab = activeTab ?? retainedTab;
 
   useEffect(() => {
     if (activeTab !== null) {
-      if (activeTab !== prevTabRef.current) {
+      if (wasOpenRef.current && activeTab !== prevTabRef.current) {
         setTabDir(TAB_ORDER[activeTab] >= TAB_ORDER[prevTabRef.current] ? 'next' : 'prev');
-        prevTabRef.current = activeTab;
+      } else {
+        setTabDir(null);
       }
+      prevTabRef.current = activeTab;
+      wasOpenRef.current = true;
       setRetainedTab(activeTab);
+    } else {
+      wasOpenRef.current = false;
+      setTabDir(null);
     }
   }, [activeTab]);
 
@@ -60,11 +67,18 @@ export function CosInfoModal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousPaddingRight = root.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      root.style.paddingRight = `${scrollbarWidth}px`;
+    }
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPaddingRight;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -74,11 +88,12 @@ export function CosInfoModal({
 
   const navItems: Array<{ id: InfoModalTab; label: string; icon: typeof FileText }> = [
     { id: 'about', label: ui.tabs.about, icon: FileText },
-    { id: 'support', label: ui.tabs.support, icon: Coffee },
     { id: 'faq', label: ui.tabs.faq, icon: HelpCircle },
   ];
 
   const pillarIcons = [Code2, ShieldCheck, Gamepad2];
+  const tabMorphClass =
+    tabDir === 'next' ? 'cos-morph-next' : tabDir === 'prev' ? 'cos-morph-prev' : '';
 
   if (typeof document === 'undefined') return null;
 
@@ -89,17 +104,17 @@ export function CosInfoModal({
       aria-hidden={!isOpen}
       aria-label={ui.modalTitle}
       onClick={onClose}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/70 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#101216]/70 pointer-events-auto'
-          : 'opacity-0 backdrop-blur-none bg-[#101216]/0 pointer-events-none'
+          ? 'opacity-100 visible pointer-events-auto'
+          : 'opacity-0 invisible pointer-events-none'
       }`}
     >
       {/* Modal Card — Scale Morph ONLY on Card */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-[1060px] min-h-[400px] sm:min-h-[540px] max-h-[90vh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
+        className={`w-full max-w-[1060px] min-h-[380px] sm:min-h-[520px] max-h-[90dvh] flex flex-col rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.48)] overflow-hidden transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isOpen ? 'scale-100' : 'scale-[0.96]'
         }`}
       >
         <div aria-hidden="true" className="shrink-0 h-[3px] w-full cos-gradient-flow" />
@@ -137,11 +152,11 @@ export function CosInfoModal({
         {/* Window Body: COS Settings Sidebar + Scrollable Content Pane */}
         <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
           {/* Left Sidebar (SettingsSidebarItem pattern: 44px height, 8px radius, 14px gap so rings never collide) */}
-          <aside className="shrink-0 md:w-[270px] border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-white/[0.14] bg-[#E7ECF3]/65 dark:bg-[#101216]/60 p-4 sm:p-5">
-            <nav className="flex md:flex-col gap-3.5 overflow-x-auto md:overflow-visible p-1">
+          <aside className="shrink-0 md:w-[270px] border-b md:border-b-0 md:border-r border-[#E2E8F0] dark:border-white/[0.14] bg-[#E7ECF3]/65 dark:bg-[#101216]/60 p-3.5 sm:p-5">
+            <nav className="flex flex-wrap md:flex-col gap-3 md:gap-3.5 p-1">
               {navItems.map((tab) => {
                 const Icon = tab.icon;
-                const isSelected = retainedTab === tab.id;
+                const isSelected = displayedTab === tab.id;
                 return (
                   <button
                     key={tab.id}
@@ -170,11 +185,11 @@ export function CosInfoModal({
           </aside>
 
           {/* Right Content Pane */}
-          <div className="flex-1 overflow-y-auto p-5 sm:p-8 md:p-9">
-            {retainedTab === 'about' && (
+          <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 md:p-9">
+            {displayedTab === 'about' && (
               <div
                 key="tab-about"
-                className={`space-y-6 ${tabDir === 'next' ? 'cos-morph-next' : 'cos-morph-prev'}`}
+                className={`space-y-6 ${tabMorphClass}`}
               >
                 <div>
                   <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
@@ -213,55 +228,10 @@ export function CosInfoModal({
               </div>
             )}
 
-            {retainedTab === 'support' && (
-              <div
-                key="tab-support"
-                className={`space-y-6 ${tabDir === 'next' ? 'cos-morph-next' : 'cos-morph-prev'}`}
-              >
-                <div className="flex items-start gap-4">
-                  <span className="w-12 h-12 rounded-[10px] bg-[#EDE9FE] dark:bg-[#7C6CF6]/20 text-[#7C6CF6] inline-flex items-center justify-center shrink-0">
-                    <Coffee className="w-6 h-6" strokeWidth={2.2} />
-                  </span>
-                  <div>
-                    <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
-                      {ui.support.title}
-                    </h3>
-                    <p className="mt-3 text-[17px] sm:text-[17.5px] leading-[1.7] font-medium text-[#334155] dark:text-[#CBD5E1]">
-                      {ui.support.body}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[17.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC]">
-                      ko-fi.com/austix
-                    </p>
-                    <p className="text-[15.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-1">
-                      {language === 'es'
-                        ? 'Apoyo voluntario directo al desarrollador independiente.'
-                        : 'Direct voluntary support for the independent developer.'}
-                    </p>
-                  </div>
-
-                  <a
-                    href={SOCIAL_LINKS.kofi}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cos-focus-ring inline-flex items-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[16px] font-bold whitespace-nowrap transition-[transform,filter] duration-180 hover:-translate-y-0.5"
-                  >
-                    <span aria-hidden="true" className="cos-btn-sheen-track" />
-                    <Coffee className="w-4.5 h-4.5" strokeWidth={2.2} />
-                    <span>{ui.support.kofiCta}</span>
-                  </a>
-                </div>
-              </div>
-            )}
-
-            {retainedTab === 'faq' && (
+            {displayedTab === 'faq' && (
               <div
                 key="tab-faq"
-                className={`space-y-3.5 ${tabDir === 'next' ? 'cos-morph-next' : 'cos-morph-prev'}`}
+                className={`space-y-3.5 ${tabMorphClass}`}
               >
                 <h3 className="text-[25px] sm:text-[28px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-5">
                   {ui.faq.title}

@@ -39,6 +39,8 @@ export function CosScreenshotModal({
     }
   }, [activeIndex]);
 
+  const displayedIndex = activeIndex ?? retainedIndex;
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -46,23 +48,30 @@ export function CosScreenshotModal({
       if (event.key === 'Escape') {
         onClose();
       } else if (event.key === 'ArrowRight') {
-        onSelectIndex((retainedIndex + 1) % SHOWCASE_SLIDES.length);
+        onSelectIndex((displayedIndex + 1) % SHOWCASE_SLIDES.length);
       } else if (event.key === 'ArrowLeft') {
-        onSelectIndex((retainedIndex - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
+        onSelectIndex((displayedIndex - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousPaddingRight = root.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      root.style.paddingRight = `${scrollbarWidth}px`;
+    }
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPaddingRight;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose, onSelectIndex, retainedIndex]);
+  }, [isOpen, onClose, onSelectIndex, displayedIndex]);
 
-  const slide = SHOWCASE_SLIDES[retainedIndex] ?? SHOWCASE_SLIDES[0];
+  const slide = SHOWCASE_SLIDES[displayedIndex] ?? SHOWCASE_SLIDES[0];
   const t = COPY[language].showcase;
   const durationClass = isOpen ? 'duration-[320ms]' : 'duration-[260ms]';
 
@@ -74,21 +83,21 @@ export function CosScreenshotModal({
       aria-modal={isOpen}
       aria-hidden={!isOpen}
       aria-label={slide.title[language]}
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-[opacity,backdrop-filter] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overscroll-contain bg-[#0B0F17]/78 sm:bg-[#101216]/72 sm:backdrop-blur-md transition-[opacity,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
         isOpen
-          ? 'opacity-100 backdrop-blur-md bg-[#101216]/72 pointer-events-auto'
-          : 'opacity-0 backdrop-blur-none bg-[#101216]/0 pointer-events-none'
+          ? 'opacity-100 visible pointer-events-auto'
+          : 'opacity-0 invisible pointer-events-none'
       }`}
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transition-[transform,opacity] ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
-          isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.96]'
+        className={`w-full max-w-[min(1180px,calc((90vh-96px)*2.1667))] rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.45)] p-3 sm:p-4 transform-gpu transition-transform ease-[cubic-bezier(0.4,0,0.2,1)] ${durationClass} ${
+          isOpen ? 'scale-100' : 'scale-[0.96]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 sm:gap-4 pb-3 px-1">
-          <div key={`modal-caption-${retainedIndex}`} className="min-w-0 cos-caption-morph">
+          <div key={`modal-caption-${displayedIndex}`} className="min-w-0 cos-caption-morph">
             <h2 className="text-[18px] sm:text-[21px] font-extrabold text-[#182538] dark:text-[#F8FAFC] truncate">
               {slide.title[language]}
             </h2>
@@ -99,7 +108,7 @@ export function CosScreenshotModal({
 
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-[15px] sm:text-[16px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-1">
-              {String(retainedIndex + 1).padStart(2, '0')} / {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
+              {String(displayedIndex + 1).padStart(2, '0')} / {String(SHOWCASE_SLIDES.length).padStart(2, '0')}
             </span>
             <button
               type="button"
@@ -126,7 +135,7 @@ export function CosScreenshotModal({
           <button
             type="button"
             onClick={() =>
-              onSelectIndex((retainedIndex - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length)
+              onSelectIndex((displayedIndex - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length)
             }
             aria-label={t.prevSlide}
             className="cos-focus-ring absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
@@ -136,7 +145,7 @@ export function CosScreenshotModal({
 
           <button
             type="button"
-            onClick={() => onSelectIndex((retainedIndex + 1) % SHOWCASE_SLIDES.length)}
+            onClick={() => onSelectIndex((displayedIndex + 1) % SHOWCASE_SLIDES.length)}
             aria-label={t.nextSlide}
             className="cos-focus-ring absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-[8px] bg-[#FFFFFF]/90 dark:bg-[#181B21]/90 text-[#182538] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/[0.14] shadow-md cursor-pointer transition-colors"
           >
@@ -152,7 +161,7 @@ export function CosScreenshotModal({
                 onClick={() => onSelectIndex(idx)}
                 aria-label={item.title[language]}
                 className={`h-1.5 rounded-full transition-all duration-260 cursor-pointer ${
-                  idx === retainedIndex
+                  idx === displayedIndex
                     ? 'w-6 cos-gradient-bg'
                     : 'w-2 bg-white/45 hover:bg-white/75'
                 }`}
