@@ -96,37 +96,60 @@
   }
 }
 
-.cos-focus-ring {
-  position: relative;
-}
+@layer components {
+  .cos-focus-ring {
+    position: relative;
+    --cos-ring-radius: 14px;
+  }
 
-.cos-focus-ring::after {
-  content: "";
-  position: absolute;
-  inset: -3.5px;
-  border-radius: inherit;
-  padding: 1.8px;
-  background: conic-gradient(
-    from var(--cos-ring-angle),
-    #0284C7 0%,
-    #0EA5E9 22%,
-    #A78BFA 50%,
-    #38BDF8 76%,
-    #0284C7 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
-}
+  .cos-focus-ring.rounded-\[8px\] {
+    --cos-ring-radius: 12px;
+  }
 
-.cos-focus-ring[data-focused="true"]::after,
-.cos-focus-ring:hover::after,
-.cos-focus-ring:focus-visible::after {
-  opacity: 1;
-  animation: cosRingSweep 6s linear infinite;
+  .cos-focus-ring.rounded-\[9px\] {
+    --cos-ring-radius: 13px;
+  }
+
+  .cos-focus-ring.rounded-\[10px\] {
+    --cos-ring-radius: 14px;
+  }
+
+  .cos-focus-ring.rounded-\[15px\] {
+    --cos-ring-radius: 19px;
+  }
+
+  .cos-focus-ring.rounded-full {
+    --cos-ring-radius: 9999px;
+  }
+
+  .cos-focus-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--cos-ring-radius);
+    padding: 2px;
+    background: conic-gradient(
+      from var(--cos-ring-angle),
+      #0284C7 0%,
+      #0EA5E9 22%,
+      #A78BFA 50%,
+      #38BDF8 76%,
+      #0284C7 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cos-focus-ring[data-focused="true"]::after,
+  .cos-focus-ring:hover::after,
+  .cos-focus-ring:focus-visible::after {
+    opacity: 1;
+    animation: cosRingSweep 6s linear infinite;
+  }
 }
 
 /* Directional morph keyframes matching COS Launcher (320ms FastOutSlowInEasing) */
@@ -386,6 +409,29 @@
 }
 
 .cos-btn-sheen:hover::before {
+  transform: translateX(340%) skewX(-20deg);
+}
+
+/* Inner sheen track for buttons that also render an outer .cos-focus-ring */
+.cos-btn-sheen-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cos-btn-sheen-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cos-focus-ring:hover .cos-btn-sheen-track::before {
   transform: translateX(340%) skewX(-20deg);
 }
 

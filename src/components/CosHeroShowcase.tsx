@@ -120,8 +120,9 @@ export function CosHeroShowcase({
               href={SOCIAL_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="cos-focus-ring cos-btn-sheen inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-[10px] cos-gradient-bg text-white text-[16.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
+              className="cos-focus-ring inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-[10px] cos-gradient-bg text-white text-[16.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
             >
+              <span aria-hidden="true" className="cos-btn-sheen-track" />
               <PlayStoreIcon />
               <span>{heroCopy.downloadCta}</span>
             </a>
@@ -262,7 +263,7 @@ export function CosHeroShowcase({
                 </p>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <span className="text-[14.5px] sm:text-[15px] font-extrabold tabular-nums text-[#334155] dark:text-[#CBD5E1] mr-0.5">
                   {String(currentIndex + 1).padStart(2, '0')}/
                   {String(SHOWCASE_SLIDES.length).padStart(2, '0')}

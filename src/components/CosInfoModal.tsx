@@ -248,8 +248,9 @@ export function CosInfoModal({
                     href={SOCIAL_LINKS.kofi}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cos-focus-ring cos-btn-sheen inline-flex items-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[16px] font-bold whitespace-nowrap transition-[transform,filter] duration-180 hover:-translate-y-0.5"
+                    className="cos-focus-ring inline-flex items-center gap-2.5 h-11 px-5 rounded-[10px] cos-gradient-bg text-white text-[16px] font-bold whitespace-nowrap transition-[transform,filter] duration-180 hover:-translate-y-0.5"
                   >
+                    <span aria-hidden="true" className="cos-btn-sheen-track" />
                     <Coffee className="w-4.5 h-4.5" strokeWidth={2.2} />
                     <span>{ui.support.kofiCta}</span>
                   </a>
