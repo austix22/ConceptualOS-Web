@@ -56,6 +56,22 @@ export function CosHeroShowcase({
   const [isHovered, setIsHovered] = useState(false);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [canExpand, setCanExpand] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 640px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const update = () => {
+      setCanExpand(mq.matches);
+      if (!mq.matches) {
+        setModalIndex(null);
+      }
+    };
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const heroCopy = COPY[language].hero;
   const showcaseCopy = COPY[language].showcase;
@@ -187,9 +203,14 @@ export function CosHeroShowcase({
             <div className="relative aspect-[3120/1440] w-full rounded-[10px] overflow-hidden bg-[#101216] group">
               <button
                 type="button"
-                onClick={() => setModalIndex(currentIndex)}
-                aria-label={`${showcaseCopy.expandView}: ${activeSlide.title[language]}`}
-                className="relative block w-full h-full cursor-zoom-in focus-visible:outline-none"
+                disabled={!canExpand}
+                onClick={() => {
+                  if (canExpand) setModalIndex(currentIndex);
+                }}
+                aria-label={canExpand ? `${showcaseCopy.expandView}: ${activeSlide.title[language]}` : undefined}
+                className={`relative block w-full h-full focus-visible:outline-none ${
+                  canExpand ? 'cursor-zoom-in' : 'cursor-default pointer-events-none'
+                }`}
               >
                 {SHOWCASE_SLIDES.map((slide, idx) => {
                   const isActive = idx === currentIndex;
@@ -305,9 +326,11 @@ export function CosHeroShowcase({
 
                 <button
                   type="button"
-                  onClick={() => setModalIndex(currentIndex)}
+                  onClick={() => {
+                    if (canExpand) setModalIndex(currentIndex);
+                  }}
                   aria-label={showcaseCopy.expandView}
-                  className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] text-[14.5px] sm:text-[15px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#2B3447]"
+                  className="cos-focus-ring hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] text-[14.5px] sm:text-[15px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#BAE6FD] dark:hover:bg-[#2B3447]"
                 >
                   <Maximize2 className="w-3.5 h-3.5" strokeWidth={2.3} />
                   <span>{showcaseCopy.expandView}</span>
@@ -375,7 +398,7 @@ export function CosHeroShowcase({
 
       {/* Unified Modal Lightbox for Fullscreen Screenshot Preview */}
       <CosScreenshotModal
-        activeIndex={modalIndex}
+        activeIndex={canExpand ? modalIndex : null}
         language={language}
         onClose={() => setModalIndex(null)}
         onSelectIndex={(idx) => {
