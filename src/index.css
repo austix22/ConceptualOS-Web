@@ -11,9 +11,9 @@
     --cos-text-primary: #182538;
     --cos-text-secondary: #334155;
     --cos-divider: #E2E8F0;
-    --cos-accent-start: #0EA5E9;
-    --cos-accent-mid: #7C6CF6;
-    --cos-accent-end: #38BDF8;
+    --cos-accent-start: #38BDF8;
+    --cos-accent-mid: #0EA5E9;
+    --cos-accent-end: #7C6CF6;
     --cos-ease: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -71,13 +71,13 @@
   stroke: #111622;
 }
 
-/* Signature COS Launcher horizontal gradient (#0EA5E9 -> #7C6CF6 -> #38BDF8) */
+/* Signature COS Launcher horizontal gradient (#38BDF8 -> #0EA5E9 -> #7C6CF6) */
 .cos-gradient-bg {
-  background-image: linear-gradient(90deg, #0EA5E9 0%, #7C6CF6 50%, #38BDF8 100%);
+  background-image: linear-gradient(90deg, #38BDF8 0%, #0EA5E9 42%, #7C6CF6 100%);
 }
 
 .cos-gradient-text {
-  background-image: linear-gradient(90deg, #0EA5E9 0%, #7C6CF6 52%, #38BDF8 100%);
+  background-image: linear-gradient(90deg, #38BDF8 0%, #0EA5E9 45%, #7C6CF6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -130,11 +130,10 @@
     padding: 2px;
     background: conic-gradient(
       from var(--cos-ring-angle),
-      #0284C7 0%,
-      #0EA5E9 22%,
-      #A78BFA 50%,
-      #38BDF8 76%,
-      #0284C7 100%
+      #38BDF8 0%,
+      #0EA5E9 38%,
+      #7C6CF6 72%,
+      #38BDF8 100%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -412,8 +411,8 @@
 }
 
 .cos-gradient-flow {
-  background-image: linear-gradient(90deg, #0EA5E9 0%, #7C6CF6 35%, #38BDF8 70%, #0EA5E9 100%);
-  background-size: 220% 100%;
+  background-image: linear-gradient(90deg, #38BDF8 0%, #0EA5E9 42%, #7C6CF6 82%, #6366F1 100%);
+  background-size: 165% 100%;
   animation: cosGradientFlow 7.5s ease-in-out infinite;
 }
 

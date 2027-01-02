@@ -117,14 +117,14 @@ export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgrou
       for (const r of ribbons) {
         const baseY = height * r.yRatio + (mouseY - 0.5) * 26;
         const grad = ctx.createLinearGradient(0, baseY - r.amp, width, baseY + r.amp);
-        grad.addColorStop(0, `rgba(14, 165, 233, ${r.strokeAlpha})`);
-        grad.addColorStop(0.5, `rgba(124, 108, 246, ${r.strokeAlpha * 1.05})`);
-        grad.addColorStop(1, `rgba(56, 189, 248, ${r.strokeAlpha * 0.85})`);
+        grad.addColorStop(0, `rgba(56, 189, 248, ${r.strokeAlpha})`);
+        grad.addColorStop(0.45, `rgba(14, 165, 233, ${r.strokeAlpha * 1.02})`);
+        grad.addColorStop(1, `rgba(124, 108, 246, ${r.strokeAlpha * 0.95})`);
 
         const fillGrad = ctx.createLinearGradient(0, baseY - r.amp, 0, height);
-        fillGrad.addColorStop(0, `rgba(14, 165, 233, ${r.fillAlpha})`);
-        fillGrad.addColorStop(0.35, `rgba(124, 108, 246, ${r.fillAlpha * 0.55})`);
-        fillGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        fillGrad.addColorStop(0, `rgba(56, 189, 248, ${r.fillAlpha})`);
+        fillGrad.addColorStop(0.4, `rgba(124, 108, 246, ${r.fillAlpha * 0.55})`);
+        fillGrad.addColorStop(1, 'rgba(124, 108, 246, 0)');
 
         ctx.beginPath();
         for (let x = 0; x <= width + step; x += step) {

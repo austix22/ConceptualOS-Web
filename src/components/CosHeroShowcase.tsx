@@ -111,7 +111,7 @@ export function CosHeroShowcase({
           >
             <span
               aria-hidden="true"
-              className="absolute left-0 top-1 bottom-1 w-[3.5px] rounded-full bg-gradient-to-b from-[#0EA5E9] via-[#7C6CF6] to-[#38BDF8]"
+              className="absolute left-0 top-1 bottom-1 w-[3.5px] rounded-full bg-gradient-to-b from-[#38BDF8] via-[#0EA5E9] to-[#7C6CF6]"
             />
             <h1
               className="text-[clamp(2.25rem,3.9vw,3.55rem)] font-extrabold tracking-tight leading-[1.08] text-[#182538] dark:text-[#F8FAFC]"
@@ -213,7 +213,7 @@ export function CosHeroShowcase({
                       }`}
                     >
                       {failedImages[slide.id] ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0EA5E9]/20 via-[#7C6CF6]/20 to-[#38BDF8]/20 text-white p-6">
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-r from-[#38BDF8]/20 via-[#0EA5E9]/20 to-[#7C6CF6]/20 text-white p-6">
                           <span className="text-[19px] font-extrabold">
                             {slide.title[language]}
                           </span>
