@@ -41,32 +41,32 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'home-dark-xmb',
     src: './assets/aistudio/Screenshot_20261222_201246_COS_Launcher_d786ae8c.jpg',
     title: {
-      es: 'Diseño de 3 filas · Modo Oscuro',
-      en: '3-Row Layout · Dark Mode',
+      es: 'Diseño 3x',
+      en: '3x Layout',
     },
     subtitle: {
-      es: 'Vista de 3 filas en lienzo Obsidiana con cuadrícula Aurora animada.',
-      en: '3-row layout on Obsidian canvas with animated Aurora dot grid.',
+      es: 'Diseño 3x en lienzo Obsidiana con cuadrícula Aurora animada.',
+      en: '3x layout on Obsidian canvas with animated Aurora dot grid.',
     },
     alt: {
-      es: 'Captura de pantalla de COS Launcher en modo oscuro con diseño de 3 filas',
-      en: 'COS Launcher screenshot in dark mode with 3-row layout',
+      es: 'Captura de pantalla de COS Launcher en modo oscuro con Diseño 3x',
+      en: 'COS Launcher screenshot in dark mode with 3x Layout',
     },
   },
   {
     id: 'all-software',
     src: './assets/aistudio/Screenshot_20261222_201258_COS_Launcher_e93d2c34.jpg',
     title: {
-      es: 'Todos los programas',
-      en: 'All Software',
+      es: 'Todos los juegos',
+      en: 'All Games',
     },
     subtitle: {
       es: 'Filtra por plataforma y ordena toda tu biblioteca en segundos.',
       en: 'Filter by platform and sort your entire library in seconds.',
     },
     alt: {
-      es: 'Captura de pantalla de la vista Todos los programas en COS Launcher',
-      en: 'COS Launcher screenshot of the All Software view',
+      es: 'Captura de pantalla de la vista Todos los juegos en COS Launcher',
+      en: 'COS Launcher screenshot of the All Games view',
     },
   },
   {
