@@ -197,8 +197,8 @@ export const COS_MODULES: CosModuleItem[] = [
       en: 'Appearance · Audio · Accounts',
     },
     teaser: {
-      es: 'Configura tema Claro u Oscuro, diseño del inicio, música de fondo, copias de seguridad y cuentas.',
-      en: 'Customize Light or Dark mode, home layout, background music, backups, and linked accounts.',
+      es: 'Configura tema Claro u Oscuro, diseño del inicio, música de fondo y cuentas.',
+      en: 'Customize Light or Dark mode, home layout, background music, and linked accounts.',
     },
     bullets: {
       es: [
