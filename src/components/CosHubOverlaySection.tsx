@@ -93,13 +93,6 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
                 />
               )}
             </div>
-
-            <div className="mt-3 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[15.5px] sm:text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1]">
-              <span className="font-bold text-[#182538] dark:text-[#F8FAFC]">
-                {ui.hubCaptionLeft}
-              </span>
-              <span>{ui.hubCaptionRight}</span>
-            </div>
           </div>
         </CosReveal>
 
