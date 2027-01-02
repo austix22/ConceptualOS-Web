@@ -98,10 +98,10 @@ export function CosHeroShowcase({
   return (
     <section
       id="top"
-      className="relative z-10 w-full max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-11 pb-12 sm:pb-16"
+      className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 pt-7 sm:pt-10 pb-12 sm:pb-16"
     >
       {/* Asymmetric Split Hero: Editorial Left Column + Interactive Showcase Right Column */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* LEFT: Editorial Left-Aligned Title, Description, Primary CTA & Quick COS Highlights */}
         <div className="lg:col-span-5 text-left">
           {/* Left-Framed Headline with Vertical Signature Gradient Accent Rule */}
@@ -114,14 +114,14 @@ export function CosHeroShowcase({
               className="absolute left-0 top-1 bottom-1 w-[3.5px] rounded-full bg-gradient-to-b from-[#0EA5E9] via-[#7C6CF6] to-[#38BDF8]"
             />
             <h1
-              className="text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-[#182538] dark:text-[#F8FAFC]"
+              className="text-[clamp(2.25rem,3.9vw,3.55rem)] font-extrabold tracking-tight leading-[1.08] text-[#182538] dark:text-[#F8FAFC]"
               style={{ textWrap: 'balance' }}
             >
               {heroCopy.headlineLead}
               <span className="cos-gradient-text">{heroCopy.headlineAccent}</span>
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-[17.5px] sm:text-[19px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+            <p className="mt-4 max-w-[46ch] text-[17.5px] sm:text-[19px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
               {heroCopy.description}
             </p>
           </div>
@@ -156,7 +156,7 @@ export function CosHeroShowcase({
 
           {/* Compact COS Highlights Strip with Official Stickers */}
           <div
-            className="cos-hero-enter mt-6 pt-5 border-t border-[#E2E8F0]/80 dark:border-white/[0.12] flex flex-wrap items-center gap-x-5 gap-y-2.5"
+            className="cos-hero-enter mt-6 pt-5 border-t border-[#E2E8F0]/80 dark:border-white/[0.12] flex flex-wrap items-center gap-x-6 gap-y-3"
             style={{ animationDelay: '220ms' }}
           >
             <div className="inline-flex items-center gap-2 text-[15.5px] sm:text-[16px] font-bold text-[#182538] dark:text-[#F8FAFC]">

@@ -52,38 +52,41 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
     <section
       id="pilares"
       aria-labelledby="cos-pillars-heading"
-      className="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12 sm:pb-14"
+      className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 pb-12 sm:pb-16"
     >
       <CosReveal variant="divider" duration={760}>
         <div className="w-full h-px bg-[#E2E8F0] dark:bg-white/[0.14] mb-10 sm:mb-12" />
       </CosReveal>
 
-      {/* Compact Section Header */}
-      <div className="max-w-[700px] mx-auto text-center mb-8 sm:mb-9">
-        <CosReveal variant="blur-up" delay={0}>
-          <p className="inline-flex items-center px-3.5 py-1 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] border border-[#BAE6FD]/80 dark:border-white/[0.12] text-[15px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-3">
-            {ui.pillarsKicker}
-          </p>
-        </CosReveal>
-        <CosReveal variant="blur-up" delay={80}>
-          <h2
-            id="cos-pillars-heading"
-            className="text-[clamp(2rem,3.5vw,2.75rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC] mb-2.5"
-            style={{ textWrap: 'balance' }}
-          >
-            {ui.pillarsTitleLead}
-            <span className="cos-gradient-text">{ui.pillarsTitleAccent}</span>
-          </h2>
-        </CosReveal>
-        <CosReveal variant="up" delay={140}>
-          <p className="text-[17.5px] sm:text-[18.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1]">
+      {/* Editorial Split Section Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-8 sm:mb-9">
+        <div className="max-w-[580px] text-left">
+          <CosReveal variant="blur-up" delay={0}>
+            <p className="inline-flex items-center px-3.5 py-1 rounded-[8px] bg-[#E0F2FE] dark:bg-[#222938] border border-[#BAE6FD]/80 dark:border-white/[0.12] text-[15px] sm:text-[15.5px] font-extrabold tracking-tight text-[#0284C7] dark:text-[#38BDF8] mb-3">
+              {ui.pillarsKicker}
+            </p>
+          </CosReveal>
+          <CosReveal variant="blur-up" delay={80}>
+            <h2
+              id="cos-pillars-heading"
+              className="text-[clamp(2rem,3.4vw,2.75rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC]"
+              style={{ textWrap: 'balance' }}
+            >
+              {ui.pillarsTitleLead}
+              <span className="cos-gradient-text">{ui.pillarsTitleAccent}</span>
+            </h2>
+          </CosReveal>
+        </div>
+
+        <CosReveal variant="right" delay={140} className="lg:max-w-[460px]">
+          <p className="text-[17.5px] sm:text-[18.5px] leading-[1.6] font-medium text-[#334155] dark:text-[#CBD5E1] lg:text-right">
             {ui.pillarsSubtitle}
           </p>
         </CosReveal>
       </div>
 
-      {/* 3 Focused Core Pillars — Zero overlap with COS HUB */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+      {/* 3 Focused Core Pillars — Wide Full-Width Spread */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
         {/* Pillar 1: Native Input + Large Controller */}
         <CosReveal variant="up" delay={40} className="h-full">
           <div className="cos-focus-ring group/card h-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_8px_24px_-8px_rgba(24,37,56,0.08)] dark:shadow-[0_14px_32px_-10px_rgba(0,0,0,0.48)] p-5 sm:p-6 flex flex-col justify-between gap-5 transition-[transform,box-shadow] duration-240 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-10px_rgba(15,23,42,0.14)] dark:hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.58)]">

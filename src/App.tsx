@@ -114,13 +114,13 @@ export default function App() {
       {/* Clean Single-Page Interactive Landing Flow */}
       <main className="relative z-10 flex-1">
         <CosHeroShowcase language={language} />
-        <CosKeyPillarsSection language={language} />
         <CosDockModulesSection
           language={language}
           selectedId={selectedDockModule}
           onSelectModule={setSelectedDockModule}
         />
         <CosHubOverlaySection language={language} />
+        <CosKeyPillarsSection language={language} />
         <CosInfoSection
           language={language}
           onOpenInfoModal={setInfoModalTab}

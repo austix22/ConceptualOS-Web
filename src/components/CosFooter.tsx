@@ -26,7 +26,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
 
   return (
     <footer className="relative z-10 w-full border-t border-[#E2E8F0] dark:border-white/[0.14] bg-[#FFFFFF]/88 dark:bg-[#181B21]/86 backdrop-blur-md">
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
           {/* Column 1: Brand & Clean Tagline */}
           <CosReveal variant="up" delay={0} className="md:col-span-5">

@@ -64,10 +64,10 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
     <section
       id="info"
       aria-labelledby="cos-closing-cta-heading"
-      className="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12 sm:pb-14"
+      className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 pb-12 sm:pb-16"
     >
       <CosReveal variant="scale" duration={700}>
-        <div className="relative overflow-hidden rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_18px_46px_-12px_rgba(0,0,0,0.58)] p-6 sm:p-8 lg:p-9">
+        <div className="relative overflow-hidden rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_18px_46px_-12px_rgba(0,0,0,0.58)] p-6 sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
             className="absolute top-0 inset-x-0 h-[3px] cos-gradient-flow"
@@ -78,9 +78,9 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
             className="pointer-events-none absolute -right-24 -top-24 w-[320px] h-[320px] rounded-full blur-3xl cos-gradient-bg cos-aurora-drift"
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left: COS App Icon + Section Title & Subtitle */}
-            <CosReveal variant="left" delay={60} className="lg:col-span-5">
+            <CosReveal variant="left" delay={60} className="lg:col-span-4">
               <div className="flex items-center gap-3 mb-3">
                 <img
                   src="./assets/aistudio/cos_app_icon_b6d6363e.png"
@@ -93,7 +93,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 />
                 <h2
                   id="cos-closing-cta-heading"
-                  className="text-[clamp(1.65rem,2.6vw,2.15rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC]"
+                  className="text-[clamp(1.65rem,2.5vw,2.15rem)] font-extrabold tracking-tight leading-[1.15] text-[#182538] dark:text-[#F8FAFC]"
                   style={{ textWrap: 'balance' }}
                 >
                   {ui.closing.titleLead}
@@ -106,11 +106,11 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
               </p>
             </CosReveal>
 
-            {/* Right: Two Interactive COS Settings-Style Action Cards (Acerca de & Preguntas Frecuentes) */}
+            {/* Right: Interactive 2x2 Action Grid (About, FAQ, Discord, Ko-fi) */}
             <CosReveal
               variant="right"
               delay={120}
-              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5"
             >
               {/* Card 1: Acerca de */}
               <button

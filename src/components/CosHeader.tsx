@@ -83,7 +83,7 @@ export function CosHeader({
           : 'shadow-none'
       }`}
     >
-      <div className="w-full h-16 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full max-w-[1520px] mx-auto h-16 px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: COS Launcher icon + name */}
         <a
           href="#/"
