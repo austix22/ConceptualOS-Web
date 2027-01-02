@@ -69,7 +69,7 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
       </CosReveal>
 
       {/* Opposite Split Layout: Screenshot Frame Left (7 cols) + Controls & Details Right (5 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
         {/* LEFT: Real COS HUB Screenshot Showcase Frame */}
         <CosReveal variant="left" delay={60} duration={700} className="lg:col-span-7 relative">
           <div
@@ -154,7 +154,7 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
             {/* Active Feature Detail Strip */}
             <div
               key={activeFeature.id}
-              className="cos-caption-morph mt-4 pt-4 border-t border-[#E2E8F0] dark:border-white/[0.12] flex items-start gap-3.5"
+              className="cos-caption-morph mt-4 pt-4 border-t border-[#E2E8F0] dark:border-white/[0.12] flex items-start gap-3.5 min-h-[104px] sm:min-h-[94px]"
             >
               <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/70 dark:border-white/[0.12] inline-flex items-center justify-center shrink-0 mt-0.5">
                 <HubFeatureIcon id={activeFeature.id} />
