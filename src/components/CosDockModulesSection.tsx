@@ -100,16 +100,16 @@ export function CosDockModulesSection({
         </div>
 
         {/* Authentic Slim Floating COS Dock Capsule + Responsive Mobile 3x2 Dock */}
-        <CosReveal variant="scale" delay={120} className="xl:shrink-0">
+        <CosReveal variant="scale" delay={120} className="w-full xl:w-auto xl:shrink-0">
           <div
-            className="flex flex-col items-start sm:items-start xl:items-end"
+            className="flex flex-col items-center sm:items-start xl:items-end"
             onMouseEnter={() => setIsPaused(true)}
           >
             {/* Mobile (< 640px): Clean 3x2 frosted dock so labels stay large & readable with zero overlap */}
             <div
               role="tablist"
               aria-label={ui.allSectionsLabel}
-              className="grid sm:hidden grid-cols-3 gap-3 w-full max-w-[360px] p-3 rounded-[20px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
+              className="grid sm:hidden grid-cols-3 gap-2.5 w-full max-w-[400px] p-3 rounded-[20px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
             >
               {COS_MODULES.map((item) => {
                 const isSelected = item.id === activeModule.id;
@@ -212,7 +212,7 @@ export function CosDockModulesSection({
       <CosReveal variant="up" delay={180}>
         <div
           onMouseEnter={() => setIsPaused(true)}
-          className="relative w-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_20px_46px_-12px_rgba(0,0,0,0.56)] p-6 sm:p-8 lg:p-10 overflow-hidden"
+          className="relative w-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_20px_46px_-12px_rgba(0,0,0,0.56)] p-4.5 sm:p-8 lg:p-10 overflow-hidden"
         >
           {/* Top Accent Line */}
           <div

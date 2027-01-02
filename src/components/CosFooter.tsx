@@ -53,17 +53,17 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
           </CosReveal>
 
           {/* Right Link Columns Distributed Across Full Width */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-14 xl:gap-20">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 sm:gap-10 lg:gap-14 xl:gap-20">
             {/* Column 2: Quick Section Navigation */}
             <CosReveal variant="up" delay={60}>
               <h3 className="text-[16.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
                 {f.exploreTitle}
               </h3>
-              <ul className="space-y-2.5 text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <ul className="space-y-2.5 text-[15.5px] sm:text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 <li>
                   <a
                     href="#dock"
-                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap"
+                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
                   >
                     {f.exploreDock}
                   </a>
@@ -71,7 +71,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                 <li>
                   <a
                     href="#cos-hub"
-                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap"
+                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
                   >
                     {f.exploreHub}
                   </a>
@@ -79,7 +79,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                 <li>
                   <a
                     href="#pilares"
-                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap"
+                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
                   >
                     {f.explorePillars}
                   </a>
@@ -92,12 +92,12 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
               <h3 className="text-[16.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
                 {f.infoTitle}
               </h3>
-              <ul className="space-y-2.5 text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+              <ul className="space-y-2.5 text-[15.5px] sm:text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                 <li>
                   <button
                     type="button"
                     onClick={() => onOpenInfoModal('about')}
-                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+                    className="text-left hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
                   >
                     {ui.tabs.about}
                   </button>
@@ -106,7 +106,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                   <button
                     type="button"
                     onClick={() => onOpenInfoModal('faq')}
-                    className="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+                    className="text-left hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
                   >
                     {ui.tabs.faq}
                   </button>
@@ -116,7 +116,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
                     href={SOCIAL_LINKS.playStore}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
                   >
                     <span>{f.playStore}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-70" strokeWidth={2.2} />
@@ -126,7 +126,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
             </CosReveal>
 
             {/* Column 4: Contact (Email + Discord + Ko-fi) */}
-            <CosReveal variant="up" delay={180}>
+            <CosReveal variant="up" delay={180} className="col-span-2 sm:col-span-1">
               <h3 className="text-[16.5px] font-extrabold text-[#182538] dark:text-[#F8FAFC] mb-3">
                 {f.supportTitle}
               </h3>

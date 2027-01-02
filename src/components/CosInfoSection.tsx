@@ -52,7 +52,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
       className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 pb-12 sm:pb-16"
     >
       <CosReveal variant="scale" duration={700}>
-        <div className="relative overflow-hidden rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_18px_46px_-12px_rgba(0,0,0,0.58)] p-6 sm:p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-12px_rgba(24,37,56,0.12)] dark:shadow-[0_18px_46px_-12px_rgba(0,0,0,0.58)] p-4.5 sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
             className="absolute top-0 inset-x-0 h-[3px] cos-gradient-flow"

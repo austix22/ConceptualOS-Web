@@ -112,7 +112,7 @@ export default function App() {
       />
 
       {/* Clean Single-Page Interactive Landing Flow */}
-      <main className="relative z-10 flex-1">
+      <main className="relative z-10 flex-1 overflow-x-clip">
         <CosHeroShowcase language={language} />
         <CosDockModulesSection
           language={language}

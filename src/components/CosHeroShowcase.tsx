@@ -128,14 +128,14 @@ export function CosHeroShowcase({
 
           {/* Primary Actions Above the Fold */}
           <div
-            className="cos-hero-enter mt-6 flex flex-wrap items-center gap-3"
+            className="cos-hero-enter mt-6 flex flex-col min-[460px]:flex-row min-[460px]:flex-wrap items-stretch min-[460px]:items-center gap-3"
             style={{ animationDelay: '140ms' }}
           >
             <a
               href={SOCIAL_LINKS.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="cos-focus-ring inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-[10px] cos-gradient-bg text-white text-[16.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
+              className="cos-focus-ring inline-flex items-center justify-center gap-2.5 h-[50px] sm:h-[52px] w-full min-[460px]:w-auto px-6 sm:px-7 rounded-[10px] cos-gradient-bg text-white text-[16px] sm:text-[16.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_10px_26px_-6px_rgba(14,165,233,0.48)] transition-[transform,filter,box-shadow] duration-180 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <span aria-hidden="true" className="cos-btn-sheen-track" />
               <PlayStoreIcon />
@@ -147,7 +147,7 @@ export function CosHeroShowcase({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={heroCopy.discordAria}
-              className="cos-focus-ring inline-flex items-center justify-center gap-2.5 h-[52px] px-6 rounded-[10px] bg-[#EEF2FF] dark:bg-[#222642] text-[#4F46E5] dark:text-[#A5B4FC] border border-[#C7D2FE]/90 dark:border-[#6366F1]/35 shadow-[0_8px_20px_-8px_rgba(99,102,241,0.28)] dark:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] text-[16px] font-bold whitespace-nowrap shrink-0 transition-[background-color,transform,box-shadow] duration-180 hover:-translate-y-0.5 hover:bg-[#E0E7FF] dark:hover:bg-[#2A2F52] active:scale-[0.98]"
+              className="cos-focus-ring inline-flex items-center justify-center gap-2.5 h-[50px] sm:h-[52px] w-full min-[460px]:w-auto px-6 rounded-[10px] bg-[#EEF2FF] dark:bg-[#222642] text-[#4F46E5] dark:text-[#A5B4FC] border border-[#C7D2FE]/90 dark:border-[#6366F1]/35 shadow-[0_8px_20px_-8px_rgba(99,102,241,0.28)] dark:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] text-[15.5px] sm:text-[16px] font-bold whitespace-nowrap shrink-0 transition-[background-color,transform,box-shadow] duration-180 hover:-translate-y-0.5 hover:bg-[#E0E7FF] dark:hover:bg-[#2A2F52] active:scale-[0.98]"
             >
               <DiscordIcon />
               <span>{heroCopy.discordCta}</span>
@@ -281,10 +281,10 @@ export function CosHeroShowcase({
                 key={`slide-${currentIndex}`}
                 className="min-w-0 cos-caption-morph"
               >
-                <h2 className="text-[18px] sm:text-[19px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
+                <h2 className="text-[17.5px] sm:text-[19px] font-bold text-[#182538] dark:text-[#F8FAFC] leading-snug">
                   {activeSlide.title[language]}
                 </h2>
-                <p className="text-[15.5px] sm:text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 truncate">
+                <p className="text-[15px] sm:text-[16px] font-medium text-[#334155] dark:text-[#CBD5E1] mt-0.5 sm:truncate">
                   {activeSlide.subtitle[language]}
                 </p>
               </div>

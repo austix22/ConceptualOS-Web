@@ -83,7 +83,7 @@ export function CosHeader({
           : 'shadow-none'
       }`}
     >
-      <div className="w-full max-w-[1520px] mx-auto h-16 px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full max-w-[1520px] mx-auto h-16 px-3 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: COS Launcher icon + name */}
         <a
           href="#/"
@@ -93,21 +93,21 @@ export function CosHeader({
               onNavigateHome();
             }
           }}
-          className="group/brand inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9]"
+          className="group/brand inline-flex items-center gap-1.5 min-[390px]:gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9]"
         >
           <CosLogoMark />
-          <span className="text-[17.5px] min-[400px]:text-[19px] sm:text-[21px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
+          <span className="text-[16px] min-[390px]:text-[18.5px] sm:text-[21px] font-extrabold tracking-tight text-[#182538] dark:text-[#F8FAFC]">
             COS Launcher
           </span>
         </a>
 
         {/* Right: Official COS Floating Capsules (Language Capsule, Theme Circle, Ko-fi Capsule) */}
-        <div className="flex items-center gap-2 min-[400px]:gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 min-[390px]:gap-2.5 sm:gap-3 shrink-0">
           {/* Language Switcher — CosSegmentedTabCapsule (CircleShape pill, 38px height, 4px pad, sky-cyan pill) */}
           <div
             role="group"
             aria-label={t.languageAria}
-            className="relative inline-grid grid-cols-2 items-center h-[38px] p-1 rounded-full bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(24,37,56,0.08)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)]"
+            className="relative inline-grid grid-cols-2 items-center h-[36px] min-[390px]:h-[38px] p-1 rounded-full bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(24,37,56,0.08)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)]"
           >
             <span
               aria-hidden="true"
@@ -120,7 +120,7 @@ export function CosHeader({
               type="button"
               onClick={() => onChangeLanguage('es')}
               aria-pressed={language === 'es'}
-              className={`relative z-10 h-full px-2.5 min-[400px]:px-3.5 text-[14px] min-[400px]:text-[14.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
+              className={`relative z-10 h-full px-2 min-[390px]:px-3.5 text-[13.5px] min-[390px]:text-[14.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
                 language === 'es'
                   ? 'text-white'
                   : 'text-[#526075] dark:text-[#A3B1C6] hover:text-[#182538] dark:hover:text-[#F8FAFC]'
@@ -132,7 +132,7 @@ export function CosHeader({
               type="button"
               onClick={() => onChangeLanguage('en')}
               aria-pressed={language === 'en'}
-              className={`relative z-10 h-full px-2.5 min-[400px]:px-3.5 text-[14px] min-[400px]:text-[14.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
+              className={`relative z-10 h-full px-2 min-[390px]:px-3.5 text-[13.5px] min-[390px]:text-[14.5px] font-extrabold tracking-wide whitespace-nowrap shrink-0 rounded-full transition-colors duration-180 cursor-pointer ${
                 language === 'en'
                   ? 'text-white'
                   : 'text-[#526075] dark:text-[#A3B1C6] hover:text-[#182538] dark:hover:text-[#F8FAFC]'
@@ -148,7 +148,7 @@ export function CosHeader({
             onClick={onToggleTheme}
             aria-label={isDark ? t.themeToLight : t.themeToDark}
             title={isDark ? t.themeToLight : t.themeToDark}
-            className="cos-focus-ring relative inline-flex items-center justify-center h-[38px] w-[38px] rounded-full bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(24,37,56,0.08)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] transition-[background-color,border-color,transform] duration-180 hover:bg-[#E0F2FE]/65 dark:hover:bg-[#22262F] active:scale-[0.95] cursor-pointer shrink-0"
+            className="cos-focus-ring relative inline-flex items-center justify-center h-[36px] w-[36px] min-[390px]:h-[38px] min-[390px]:w-[38px] rounded-full bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(24,37,56,0.08)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] transition-[background-color,border-color,transform] duration-180 hover:bg-[#E0F2FE]/65 dark:hover:bg-[#22262F] active:scale-[0.95] cursor-pointer shrink-0"
           >
             <span className="relative inline-flex items-center justify-center w-full h-full rounded-full overflow-hidden">
               <Sun
@@ -172,10 +172,10 @@ export function CosHeader({
             onClick={onOpenKofiModal}
             aria-label={t.kofiAria}
             title={t.kofiAria}
-            className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-[38px] w-[38px] min-[420px]:w-auto min-[420px]:px-4 rounded-full bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/90 dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(14,165,233,0.16)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] text-[15px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-[background-color,transform] duration-180 hover:bg-[#BAE6FD]/85 dark:hover:bg-[#2B3447] active:scale-[0.96]"
+            className="cos-focus-ring inline-flex items-center justify-center gap-1.5 h-[36px] w-[36px] min-[390px]:h-[38px] min-[390px]:w-[38px] min-[430px]:w-auto min-[430px]:px-4 rounded-full bg-[#E0F2FE] dark:bg-[#222938] text-[#0284C7] dark:text-[#38BDF8] border border-[#BAE6FD]/90 dark:border-white/[0.14] shadow-[0_3px_12px_-2px_rgba(14,165,233,0.16)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.42)] text-[15px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-[background-color,transform] duration-180 hover:bg-[#BAE6FD]/85 dark:hover:bg-[#2B3447] active:scale-[0.96]"
           >
             <KofiIcon />
-            <span className="hidden min-[420px]:inline">{t.kofiLabel}</span>
+            <span className="hidden min-[430px]:inline">{t.kofiLabel}</span>
           </button>
         </div>
       </div>

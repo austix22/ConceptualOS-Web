@@ -288,28 +288,28 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 group-hover/card:[transform:rotateX(5deg)_rotateY(6deg)_translateY(-2px)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 min-w-0 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <CosStickerIcon id="allApps" size={20} />
-              <span>{isEs ? 'Diseño: Modo Claro · 1 fila' : 'Layout: Light Mode · 1 Row'}</span>
+              <span className="truncate">{isEs ? 'Diseño: Modo Claro · 1 fila' : 'Layout: Light Mode · 1 Row'}</span>
             </span>
             <Check className="w-4 h-4 text-[#0EA5E9] shrink-0" strokeWidth={2.5} />
           </div>
 
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 min-w-0 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <KeyRound className="w-4 h-4 text-[#0EA5E9] shrink-0" strokeWidth={2.4} />
-              <span>{isEs ? 'SteamGridDB cuenta' : 'SteamGridDB Account'}</span>
+              <span className="truncate">{isEs ? 'SteamGridDB cuenta' : 'SteamGridDB Account'}</span>
             </span>
             <span className="w-8 h-4.5 rounded-full cos-gradient-bg p-0.5 flex justify-end items-center shrink-0">
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
             </span>
           </div>
 
-          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
-            <span className="inline-flex items-center gap-2 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-xs">
+            <span className="inline-flex items-center gap-2 min-w-0 text-[14px] sm:text-[14.5px] font-bold text-[#182538] dark:text-[#F8FAFC]">
               <Volume2 className="w-4 h-4 text-[#7C6CF6] shrink-0" strokeWidth={2.4} />
-              <span>{isEs ? 'Música de fondo (BGM)' : 'Background Music (BGM)'}</span>
+              <span className="truncate">{isEs ? 'Música de fondo (BGM)' : 'Background Music (BGM)'}</span>
             </span>
             <span className="w-8 h-4.5 rounded-full bg-[#E2E8F0] dark:bg-[#262B36] p-0.5 flex items-center transition-colors duration-300 group-hover/card:bg-[#7C6CF6] shrink-0">
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-x-3.5" />
