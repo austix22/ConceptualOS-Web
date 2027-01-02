@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { APP_VERSION, type Language } from '../data/content';
+import type { Language } from '../data/content';
 import { INFO_MODAL_COPY, type InfoModalTab } from '../data/info';
 
 interface CosInfoModalProps {
@@ -162,12 +162,6 @@ export function CosInfoModal({
                     </div>
                   );
                 })}
-              </div>
-
-              <div className="pt-1">
-                <span className="inline-flex items-center h-9 px-3.5 rounded-[8px] bg-[#E7ECF3]/80 dark:bg-[#101216]/80 border border-[#E2E8F0] dark:border-white/[0.12] text-[15.5px] font-bold tabular-nums text-[#334155] dark:text-[#CBD5E1]">
-                  COS Launcher v{APP_VERSION}
-                </span>
               </div>
             </div>
           )}
