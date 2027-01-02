@@ -255,8 +255,8 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
           {/* Clean COS Controller Visual */}
           <div className="rounded-[10px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.12] py-2 px-4 flex items-center justify-center shadow-xs">
             <CosGamepadArt
-              width={132}
-              height={78}
+              width={116}
+              height={80}
               className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:-translate-y-1 group-hover/card:scale-[1.03]"
             />
           </div>

@@ -12,10 +12,10 @@ const SCRAPER_SOURCES = ['ScreenScraper', 'SteamGridDB', 'IGDB'] as const;
 
 function CosLargeGamepadVisual() {
   return (
-    <div className="relative overflow-hidden rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/85 border border-[#E2E8F0] dark:border-white/[0.10] py-3 px-4 flex items-center justify-center min-h-[108px]">
+    <div className="relative overflow-hidden rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/85 border border-[#E2E8F0] dark:border-white/[0.10] py-2.5 px-4 flex items-center justify-center min-h-[108px]">
       <CosGamepadArt
-        width={154}
-        height={92}
+        width={136}
+        height={94}
         className="relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:-translate-y-1 group-hover/card:scale-[1.03]"
       />
     </div>

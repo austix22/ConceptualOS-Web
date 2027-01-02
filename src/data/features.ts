@@ -34,12 +34,12 @@ export const KEY_PILLARS: KeyPillarItem[] = [
       en: 'Native Input',
     },
     title: {
-      es: 'Mando y táctil sin fricción',
-      en: 'Seamless Controller & Touch',
+      es: 'Mando y táctil',
+      en: 'Controller & Touch',
     },
     description: {
-      es: 'Responde a D-Pad, joysticks y atajos LB/RB con enfoque progresivo y cambio automático al modo táctil.',
-      en: 'Built for D-Pad, analog sticks, and LB/RB shortcuts with progressive focus rings and instant touch handoff.',
+      es: 'Soporte completo para mandos y modo táctil para una navegación más completa e inmersiva.',
+      en: 'Full support for controllers and touch mode for a more complete and immersive navigation experience.',
     },
   },
   {
@@ -49,12 +49,12 @@ export const KEY_PILLARS: KeyPillarItem[] = [
       en: 'HD Scraping',
     },
     title: {
-      es: 'Arte y metadatos completos',
-      en: 'Complete Artwork & Metadata',
+      es: 'Recursos y metadatos',
+      en: 'Resources & Metadata',
     },
     description: {
-      es: 'Conecta con ScreenScraper, SteamGridDB e IGDB para obtener carátulas, hero banners y sinopsis.',
-      en: 'Connects with ScreenScraper, SteamGridDB, and IGDB to fetch box art, hero banners, and game details.',
+      es: 'Conecta con ScreenScraper, SteamGridDB e IGDB para obtener recursos y metadatos completos de tus juegos.',
+      en: 'Connect with ScreenScraper, SteamGridDB, and IGDB to fetch complete resources and metadata for your games.',
     },
   },
   {
@@ -68,8 +68,8 @@ export const KEY_PILLARS: KeyPillarItem[] = [
       en: 'Built-in rcheevos Engine',
     },
     description: {
-      es: 'Sincroniza tu cuenta para seguir trofeos, puntos y porcentaje completado en cada título compatible.',
-      en: 'Link your account to track trophies, points, and completion percentage across compatible titles.',
+      es: 'Sincroniza tu cuenta para seguir logros, puntos y porcentaje de cada juego.',
+      en: 'Sync your account to track achievements, points, and completion percentage for each game.',
     },
   },
 ];
