@@ -173,8 +173,8 @@ export function CosDockModulesSection({
                         MODULE_PASTEL_BG[item.id]
                       } ${
                         isSelected
-                          ? 'border-transparent -translate-y-0.5 scale-[1.08] shadow-sm'
-                          : 'border-[#E2E8F0]/80 dark:border-white/[0.12] hover:-translate-y-0.5 hover:scale-[1.04]'
+                          ? 'border-transparent scale-[1.06] shadow-sm'
+                          : 'border-[#E2E8F0]/80 dark:border-white/[0.12] hover:scale-[1.04]'
                       }`}
                     >
                       <CosModuleIcon id={item.id} size={30} />
