@@ -109,7 +109,7 @@ export function CosDockModulesSection({
             <div
               role="tablist"
               aria-label={ui.allSectionsLabel}
-              className="grid sm:hidden grid-cols-3 gap-2.5 w-full max-w-[400px] p-3 rounded-[20px] bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
+              className="grid sm:hidden grid-cols-3 gap-2.5 w-full max-w-[400px] p-3 rounded-[20px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)]"
             >
               {COS_MODULES.map((item) => {
                 const isSelected = item.id === activeModule.id;
@@ -155,7 +155,7 @@ export function CosDockModulesSection({
               <div
                 role="tablist"
                 aria-label={ui.allSectionsLabel}
-                className="inline-flex items-center gap-[24px] p-[12px] rounded-full bg-[#FFFFFF]/95 dark:bg-[#181B21]/95 border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)] backdrop-blur-md"
+                className="inline-flex items-center gap-[24px] p-[12px] rounded-full bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_34px_-10px_rgba(24,37,56,0.14)] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.58)]"
               >
                 {COS_MODULES.map((item) => {
                   const isSelected = item.id === activeModule.id;

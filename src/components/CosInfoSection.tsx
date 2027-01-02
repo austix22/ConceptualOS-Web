@@ -60,7 +60,11 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 w-[320px] h-[320px] rounded-full blur-3xl cos-gradient-bg cos-aurora-drift"
+            className="pointer-events-none absolute -right-28 -top-28 w-[380px] h-[380px] rounded-full cos-aurora-drift"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(56,189,248,0.78), rgba(124,108,246,0.58) 46%, transparent 72%)',
+            }}
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">

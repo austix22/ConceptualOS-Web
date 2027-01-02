@@ -36,7 +36,7 @@
   body {
     background-color: var(--cos-canvas);
     color: var(--cos-text-primary);
-    transition: background-color 260ms var(--cos-ease), color 260ms var(--cos-ease);
+    transition: background-color 140ms var(--cos-ease), color 140ms var(--cos-ease);
     overflow-x: hidden;
   }
 }
@@ -330,11 +330,14 @@
 
 /* Scroll-triggered reveal choreography (compositor-only: opacity, transform, filter) */
 .cos-reveal {
-  will-change: transform, opacity;
   transition-property: opacity, transform, filter;
   transition-duration: var(--cos-reveal-duration, 620ms);
   transition-delay: var(--cos-reveal-delay, 0ms);
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cos-reveal[data-visible="false"] {
+  will-change: transform, opacity;
 }
 
 .cos-reveal[data-cos-reveal="up"][data-visible="false"] {

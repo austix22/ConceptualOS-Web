@@ -12,6 +12,9 @@ interface CosAuroraBackgroundProps {
  */
 export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<ThemeMode>(theme);
+  const redrawRef = useRef<(() => void) | null>(null);
+  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -21,7 +24,6 @@ export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgrou
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDark = theme === 'dark';
 
     let width = 0;
     let height = 0;
@@ -39,62 +41,17 @@ export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgrou
       targetMouseY = e.clientY / height;
     };
 
-    const resize = () => {
-      const nextWidth = window.innerWidth;
-      const nextHeight = window.innerHeight;
-      if (nextWidth === width && nextHeight === height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = nextWidth;
-      height = nextHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawFrame(performance.now());
-    };
+    const drawFrame = (now: number, scheduleNext = true) => {
+      if (width === 0 || height === 0) return;
+      const isDark = themeRef.current === 'dark';
 
-    const ribbons = [
-      {
-        yRatio: 0.24,
-        amp: 34,
-        freq: 0.0022,
-        speed: 0.00055,
-        phase: 0.0,
-        strokeWidth: 1.6,
-        fillAlpha: isDark ? 0.065 : 0.055,
-        strokeAlpha: isDark ? 0.24 : 0.18,
-      },
-      {
-        yRatio: 0.46,
-        amp: 46,
-        freq: 0.0017,
-        speed: -0.00042,
-        phase: 2.1,
-        strokeWidth: 1.4,
-        fillAlpha: isDark ? 0.05 : 0.045,
-        strokeAlpha: isDark ? 0.2 : 0.15,
-      },
-      {
-        yRatio: 0.72,
-        amp: 28,
-        freq: 0.0026,
-        speed: 0.00038,
-        phase: 4.3,
-        strokeWidth: 1.2,
-        fillAlpha: isDark ? 0.045 : 0.04,
-        strokeAlpha: isDark ? 0.16 : 0.12,
-      },
-    ];
-
-    const drawFrame = (now: number) => {
       ctx.clearRect(0, 0, width, height);
 
       mouseX += (targetMouseX - mouseX) * 0.05;
       mouseY += (targetMouseY - mouseY) * 0.05;
 
       const t = reducedMotion ? 1800 : now - startTime;
-      const step = Math.max(18, Math.round(width / 44));
+      const step = Math.max(22, Math.round(width / 38));
 
       // Subtle pointer-reactive Aurora radial spotlight
       const spotX = width * mouseX;
@@ -112,6 +69,39 @@ export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgrou
       }
       ctx.fillStyle = spotGrad;
       ctx.fillRect(0, 0, width, height);
+
+      const ribbons = [
+        {
+          yRatio: 0.24,
+          amp: 34,
+          freq: 0.0022,
+          speed: 0.00055,
+          phase: 0.0,
+          strokeWidth: 1.6,
+          fillAlpha: isDark ? 0.065 : 0.055,
+          strokeAlpha: isDark ? 0.24 : 0.18,
+        },
+        {
+          yRatio: 0.46,
+          amp: 46,
+          freq: 0.0017,
+          speed: -0.00042,
+          phase: 2.1,
+          strokeWidth: 1.4,
+          fillAlpha: isDark ? 0.05 : 0.045,
+          strokeAlpha: isDark ? 0.2 : 0.15,
+        },
+        {
+          yRatio: 0.72,
+          amp: 28,
+          freq: 0.0026,
+          speed: 0.00038,
+          phase: 4.3,
+          strokeWidth: 1.2,
+          fillAlpha: isDark ? 0.045 : 0.04,
+          strokeAlpha: isDark ? 0.16 : 0.12,
+        },
+      ];
 
       // Flowing COS Aurora silk waves
       for (const r of ribbons) {
@@ -147,24 +137,57 @@ export function CosAuroraBackground({ theme, paused = false }: CosAuroraBackgrou
         ctx.fill();
       }
 
-      if (!reducedMotion && !paused) {
-        rafId = window.requestAnimationFrame(drawFrame);
+      if (scheduleNext && !reducedMotion && !paused && !document.hidden) {
+        rafId = window.requestAnimationFrame((ts) => drawFrame(ts, true));
+      }
+    };
+
+    const resize = () => {
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      if (nextWidth === width && nextHeight === height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = nextWidth;
+      height = nextHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame(performance.now(), false);
+    };
+
+    redrawRef.current = () => {
+      drawFrame(performance.now(), false);
+    };
+
+    const onVisibilityChange = () => {
+      window.cancelAnimationFrame(rafId);
+      if (!document.hidden && !reducedMotion && !paused) {
+        rafId = window.requestAnimationFrame((ts) => drawFrame(ts, true));
       }
     };
 
     resize();
-    if (!reducedMotion && !paused) {
-      rafId = window.requestAnimationFrame(drawFrame);
+    if (!reducedMotion && !paused && !document.hidden) {
+      rafId = window.requestAnimationFrame((ts) => drawFrame(ts, true));
     }
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
+      redrawRef.current = null;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [theme, paused]);
+  }, [paused]);
+
+  useEffect(() => {
+    redrawRef.current?.();
+  }, [theme]);
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">

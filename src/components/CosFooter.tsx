@@ -25,7 +25,7 @@ export function CosFooter({ language, onOpenInfoModal }: CosFooterProps) {
   };
 
   return (
-    <footer className="relative z-10 w-full border-t border-[#E2E8F0] dark:border-white/[0.14] bg-[#FFFFFF]/88 dark:bg-[#181B21]/86 backdrop-blur-md">
+    <footer className="relative z-10 w-full border-t border-[#E2E8F0] dark:border-white/[0.14] bg-[#FFFFFF]/96 dark:bg-[#181B21]/96">
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-9 lg:gap-12">
           {/* Brand & Clean Tagline */}

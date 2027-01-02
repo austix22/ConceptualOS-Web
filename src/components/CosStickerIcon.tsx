@@ -65,7 +65,7 @@ export function CosStickerIcon({
       viewBox="-1 -1 26 26"
       fill="none"
       aria-hidden="true"
-      className={`shrink-0 overflow-visible drop-shadow-[0_3px_5px_rgba(15,23,42,0.18)] dark:drop-shadow-[0_4px_7px_rgba(0,0,0,0.55)] ${className}`}
+      className={`shrink-0 overflow-visible drop-shadow-[0_3px_5px_rgba(15,23,42,0.22)] ${className}`}
     >
       <defs>
         <linearGradient id={gradId} x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">

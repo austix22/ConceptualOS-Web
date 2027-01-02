@@ -74,7 +74,11 @@ export function CosHubOverlaySection({ language }: CosHubOverlaySectionProps) {
         <CosReveal variant="left" delay={60} duration={700} className="lg:col-span-7 relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-4 -inset-y-3 rounded-[24px] blur-3xl cos-gradient-bg cos-aurora-drift -z-10"
+            className="pointer-events-none absolute -inset-x-7 -inset-y-6 rounded-[32px] cos-aurora-drift -z-10"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 45%, rgba(56,189,248,0.82), rgba(124,108,246,0.62) 54%, transparent 74%)',
+            }}
           />
 
           <div className="w-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_14px_38px_-10px_rgba(24,37,56,0.12)] dark:shadow-[0_18px_46px_-12px_rgba(0,0,0,0.6)] p-3 sm:p-4">

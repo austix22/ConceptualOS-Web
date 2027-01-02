@@ -77,7 +77,7 @@ export function CosHeader({
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b border-[#E2E8F0] dark:border-white/[0.14] bg-[#FFFFFF]/88 dark:bg-[#181B21]/86 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-260 ${
+      className={`sticky top-0 z-40 w-full border-b border-[#E2E8F0] dark:border-white/[0.14] bg-[#FFFFFF]/96 dark:bg-[#181B21]/96 transition-[background-color,border-color,box-shadow] duration-140 ${
         isScrolled
           ? 'shadow-[0_8px_24px_-12px_rgba(24,37,56,0.14)] dark:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.55)]'
           : 'shadow-none'
