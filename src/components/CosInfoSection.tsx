@@ -23,6 +23,37 @@ function DiscordIcon() {
   );
 }
 
+function KofiCupIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M3.5 6.5C3.5 5.67157 4.17157 5 5 5H16.5C17.3284 5 18 5.67157 18 6.5V13.25C18 16.4256 15.4256 19 12.25 19H9.25C6.07436 19 3.5 16.4256 3.5 13.25V6.5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 7.5H19.5C20.8807 7.5 22 8.61929 22 10C22 11.3807 20.8807 12.5 19.5 12.5H18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10.75 15.1C10.75 15.1 7.6 13.15 7.6 10.95C7.6 9.85 8.45 9.05 9.45 9.05C10.08 9.05 10.52 9.38 10.75 9.82C10.98 9.38 11.42 9.05 12.05 9.05C13.05 9.05 13.9 9.85 13.9 10.95C13.9 13.15 10.75 15.1 10.75 15.1Z"
+        className="fill-[#7C6CF6] dark:fill-[#A78BFA]"
+      />
+    </svg>
+  );
+}
+
 /**
  * Clean COS Launcher Info & FAQ section card matching the dock module showcase style.
  */
@@ -138,26 +169,53 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                 href={SOCIAL_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cos-focus-ring group/item sm:col-span-2 text-left rounded-[10px] bg-[#EEF2FF]/75 dark:bg-[#191D33]/85 border border-[#C7D2FE]/80 dark:border-[#6366F1]/25 p-4.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#222742] hover:shadow-[0_12px_26px_-10px_rgba(79,70,229,0.18)] dark:hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] active:scale-[0.99]"
+                className="cos-focus-ring group/item text-left rounded-[10px] bg-[#EEF2FF]/75 dark:bg-[#191D33]/85 border border-[#C7D2FE]/80 dark:border-[#6366F1]/25 p-4.5 sm:p-5 flex flex-col justify-between gap-3.5 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#222742] hover:shadow-[0_12px_26px_-10px_rgba(79,70,229,0.18)] dark:hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] active:scale-[0.985]"
               >
-                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div className="flex items-center justify-between gap-2">
                   <span className="w-10 h-10 rounded-[10px] bg-[#E0E7FF] dark:bg-[#5865F2]/25 text-[#4F46E5] dark:text-[#A5B4FC] inline-flex items-center justify-center shrink-0">
                     <DiscordIcon />
                   </span>
-                  <div className="min-w-0">
-                    <h3 className="text-[19px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#4F46E5] dark:group-hover/item:text-[#A5B4FC] transition-colors">
-                      {ui.closing.discordTitle}
-                    </h3>
-                    <p className="mt-1 text-[16px] sm:text-[16.5px] leading-[1.5] font-medium text-[#334155] dark:text-[#CBD5E1]">
-                      {ui.closing.discordSummary}
-                    </p>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] bg-[#4F46E5] dark:bg-[#5865F2] text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_3px_10px_rgba(79,70,229,0.28)] transition-transform duration-180 group-hover/item:translate-x-0.5">
+                    <span>{ui.closing.discordAction}</span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.3} />
+                  </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 self-start sm:self-center h-9 px-4 rounded-[8px] bg-[#4F46E5] dark:bg-[#5865F2] text-white text-[14.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_4px_12px_rgba(79,70,229,0.28)] transition-transform duration-180 group-hover/item:translate-x-0.5">
-                  <span>{ui.closing.discordAction}</span>
-                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.3} />
-                </span>
+                <div>
+                  <h3 className="text-[19px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#4F46E5] dark:group-hover/item:text-[#A5B4FC] transition-colors">
+                    {ui.closing.discordTitle}
+                  </h3>
+                  <p className="mt-1.5 text-[16px] sm:text-[16.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                    {ui.closing.discordSummary}
+                  </p>
+                </div>
+              </a>
+
+              {/* Card 4: Donaciones en Ko-fi */}
+              <a
+                href={SOCIAL_LINKS.kofi}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cos-focus-ring group/item text-left rounded-[10px] bg-[#F5F3FF]/80 dark:bg-[#1E1B32]/85 border border-[#DDD6FE]/85 dark:border-[#8B5CF6]/25 p-4.5 sm:p-5 flex flex-col justify-between gap-3.5 cursor-pointer transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFFFFF] dark:hover:bg-[#272340] hover:shadow-[0_12px_26px_-10px_rgba(124,108,246,0.2)] dark:hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] active:scale-[0.985]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#2A2548] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
+                    <KofiCupIcon />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] cos-gradient-bg text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_3px_10px_rgba(14,165,233,0.28)] transition-transform duration-180 group-hover/item:translate-x-0.5">
+                    <span>{ui.closing.kofiAction}</span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.3} />
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-[19px] font-extrabold text-[#182538] dark:text-[#F8FAFC] group-hover/item:text-[#7C6CF6] dark:group-hover/item:text-[#A78BFA] transition-colors">
+                    {ui.closing.kofiTitle}
+                  </h3>
+                  <p className="mt-1.5 text-[16px] sm:text-[16.5px] leading-[1.55] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                    {ui.closing.kofiSummary}
+                  </p>
+                </div>
               </a>
             </CosReveal>
           </div>

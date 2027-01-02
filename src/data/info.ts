@@ -59,7 +59,11 @@ export const INFO_MODAL_COPY = {
       discordTitle: 'Canal oficial de Discord',
       discordSummary:
         'Únete a nuestra comunidad para soporte, avances, guías y sugerencias.',
-      discordAction: 'Unirse al servidor',
+      discordAction: 'Unirse a Discord',
+      kofiTitle: 'Apoya con una donación',
+      kofiSummary:
+        'Si te gusta COS Launcher y quieres apoyarme con una donación voluntaria, puedes invitarme un café.',
+      kofiAction: 'Donar en Ko-fi',
     },
     footer: {
       tagline: 'Frontend independiente y sin anuncios.',
@@ -121,7 +125,11 @@ export const INFO_MODAL_COPY = {
       discordTitle: 'Official Discord Channel',
       discordSummary:
         'Join our community for support, sneak peeks, guides, and feedback.',
-      discordAction: 'Join server',
+      discordAction: 'Join Discord',
+      kofiTitle: 'Support with a donation',
+      kofiSummary:
+        'If you enjoy COS Launcher and want to support development with a voluntary donation, you can buy me a coffee.',
+      kofiAction: 'Donate on Ko-fi',
     },
     footer: {
       tagline: 'Independent, ad-free game frontend.',
