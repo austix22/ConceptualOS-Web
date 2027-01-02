@@ -130,11 +130,10 @@ export default function App() {
       {/* Clean Footer */}
       <CosFooter language={language} onOpenInfoModal={setInfoModalTab} />
 
-      {/* Unified Floating Info Window (Acerca de · Apoya el proyecto · FAQ) */}
+      {/* Floating Info Window (Acerca de / Preguntas Frecuentes) */}
       <CosInfoModal
         activeTab={infoModalTab}
         language={language}
-        onChangeTab={setInfoModalTab}
         onClose={() => setInfoModalTab(null)}
       />
 
