@@ -179,16 +179,6 @@ export function CosHeroShowcase({
           className="cos-hero-enter lg:col-span-7 relative w-full"
           style={{ animationDelay: '160ms' }}
         >
-          {/* Subtle breathing Aurora ambient halo (pure radial gradient, no expensive GPU blur pass) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-8 -inset-y-7 rounded-[36px] cos-aurora-drift -z-10"
-            style={{
-              background:
-                'radial-gradient(ellipse at 35% 40%, rgba(56,189,248,0.85), rgba(124,108,246,0.65) 52%, transparent 74%)',
-            }}
-          />
-
           <div
             className="w-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#181B21] border border-[#E2E8F0] dark:border-white/[0.14] shadow-[0_16px_42px_-12px_rgba(24,37,56,0.14),0_4px_14px_-4px_rgba(24,37,56,0.06)] dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.65)] p-2.5 sm:p-3.5 transition-transform duration-260"
             onMouseEnter={() => setIsHovered(true)}

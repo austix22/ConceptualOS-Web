@@ -58,15 +58,6 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
             className="absolute top-0 inset-x-0 h-[3px] cos-gradient-flow"
           />
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-28 -top-28 w-[380px] h-[380px] rounded-full cos-aurora-drift"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(56,189,248,0.78), rgba(124,108,246,0.58) 46%, transparent 72%)',
-            }}
-          />
-
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left: COS App Icon + Section Title & Subtitle */}
             <CosReveal variant="left" delay={60} className="lg:col-span-4">
@@ -164,7 +155,7 @@ export function CosInfoSection({ language, onOpenInfoModal }: CosInfoSectionProp
                   <span className="w-10 h-10 rounded-[10px] bg-[#E0F2FE] dark:bg-[#2A2548] text-[#0284C7] dark:text-[#38BDF8] inline-flex items-center justify-center shrink-0">
                     <KofiCupIcon />
                   </span>
-                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] cos-gradient-bg text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 shadow-[0_3px_10px_rgba(14,165,233,0.28)] transition-transform duration-180 group-hover/item:translate-x-0.5">
+                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] cos-gradient-bg text-white text-[13.5px] font-bold whitespace-nowrap shrink-0 transition-transform duration-180 group-hover/item:translate-x-0.5">
                     <span>{ui.closing.kofiAction}</span>
                     <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.3} />
                   </span>

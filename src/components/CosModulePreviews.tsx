@@ -57,26 +57,6 @@ export function CosModulePreview({ id, language }: CosModulePreviewProps) {
       className="group/card relative w-full min-h-[245px] py-5 sm:py-0 sm:h-[270px] rounded-[10px] overflow-hidden bg-[#E7ECF3]/80 dark:bg-[#101216]/90 border border-[#E2E8F0] dark:border-white/[0.12] flex items-center justify-center select-none"
       style={{ perspective: '950px' }}
     >
-      {/* Ambient module aura */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-65 dark:opacity-55"
-        style={{
-          background:
-            id === 'novedades'
-              ? 'radial-gradient(circle at 75% 25%, rgba(225,29,72,0.22), transparent 64%)'
-              : id === 'logros'
-                ? 'radial-gradient(circle at 72% 25%, rgba(245,158,11,0.22), transparent 64%)'
-                : id === 'tienda'
-                  ? 'radial-gradient(circle at 70% 25%, rgba(234,88,12,0.20), transparent 64%)'
-                  : id === 'album'
-                    ? 'radial-gradient(circle at 50% 25%, rgba(14,165,233,0.24), transparent 66%)'
-                    : id === 'mandos'
-                      ? 'radial-gradient(circle at 50% 25%, rgba(22,163,74,0.22), transparent 66%)'
-                      : 'radial-gradient(circle at 65% 25%, rgba(124,108,246,0.22), transparent 66%)',
-        }}
-      />
-
       {id === 'novedades' && (
         <div
           className="relative w-[94%] max-w-[365px] space-y-2.5 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/card:[transform:rotateX(5deg)_rotateY(-6deg)_translateY(-3px)]"

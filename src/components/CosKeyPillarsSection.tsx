@@ -13,16 +13,6 @@ const SCRAPER_SOURCES = ['ScreenScraper', 'SteamGridDB', 'IGDB'] as const;
 function CosLargeGamepadVisual() {
   return (
     <div className="relative overflow-hidden rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/85 border border-[#E2E8F0] dark:border-white/[0.10] py-3 px-4 flex items-center justify-center min-h-[108px]">
-      {/* Subtle COS ambient halo behind controller (pure radial gradient, no GPU blur pass) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute w-52 h-24 rounded-full opacity-55 dark:opacity-75 transition-opacity duration-300 group-hover/card:opacity-95"
-        style={{
-          background:
-            'radial-gradient(ellipse, rgba(56,189,248,0.26), rgba(124,108,246,0.16) 52%, transparent 74%)',
-        }}
-      />
-
       <CosGamepadArt
         width={154}
         height={92}
