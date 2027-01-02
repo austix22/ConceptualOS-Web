@@ -17,6 +17,7 @@ export const SOCIAL_LINKS = {
   supportEmail: 'conceptualos.dev@gmail.com',
   youtube: 'https://www.youtube.com/@ConceptualOS',
   kofi: 'https://ko-fi.com/austix',
+  discord: 'https://discord.gg/ggK2gRMvu',
 } as const;
 
 export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
@@ -101,6 +102,8 @@ export const COPY = {
       description:
         'Organiza tus juegos, consolas y emuladores en una interfaz limpia y rápida, lista para usar con mando o pantalla táctil.',
       downloadCta: 'Descargar en Google Play',
+      discordCta: 'Únete a Discord',
+      discordAria: 'Únete al canal oficial de Discord de COS Launcher',
     },
     showcase: {
       prevSlide: 'Captura anterior',
@@ -127,6 +130,8 @@ export const COPY = {
       description:
         'Organize your games, consoles, and emulators in a clean, responsive interface ready for both controller and touch.',
       downloadCta: 'Download on Google Play',
+      discordCta: 'Join Discord',
+      discordAria: 'Join the official COS Launcher Discord channel',
     },
     showcase: {
       prevSlide: 'Previous screenshot',

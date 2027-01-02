@@ -56,6 +56,10 @@ export const INFO_MODAL_COPY = {
         'Consulta los detalles del proyecto independiente y resuelve las dudas más frecuentes en un solo lugar.',
       aboutSummary: 'Proyecto independiente, ligero y 100 % libre de anuncios.',
       faqSummary: 'Compatibilidad Android, mandos, carátulas y logros.',
+      discordTitle: 'Canal oficial de Discord',
+      discordSummary:
+        'Únete a nuestra comunidad para soporte, avances, guías y sugerencias.',
+      discordAction: 'Unirse al servidor',
     },
     footer: {
       tagline: 'Frontend independiente y sin anuncios.',
@@ -114,6 +118,10 @@ export const INFO_MODAL_COPY = {
         'Explore the story behind the project and find quick answers to the most common questions.',
       aboutSummary: 'Independent, lightweight, and 100% ad-free project.',
       faqSummary: 'Android compatibility, controllers, artwork, and trophies.',
+      discordTitle: 'Official Discord Channel',
+      discordSummary:
+        'Join our community for support, sneak peeks, guides, and feedback.',
+      discordAction: 'Join server',
     },
     footer: {
       tagline: 'Independent, ad-free game frontend.',
