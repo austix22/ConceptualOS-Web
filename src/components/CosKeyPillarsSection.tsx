@@ -117,7 +117,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
               </p>
             </div>
 
-            <div className="rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/85 border border-[#E2E8F0] dark:border-white/[0.10] p-3.5 space-y-2.5 min-h-[108px] flex flex-col justify-center">
+            <div className="rounded-[10px] bg-[#E7ECF3]/80 dark:bg-[#101216]/85 border border-[#E2E8F0] dark:border-white/[0.10] p-3 sm:p-3.5 space-y-2.5 min-h-[108px] flex flex-col justify-center">
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[14.5px] sm:text-[15px] font-extrabold">
                 {SCRAPER_SOURCES.map((source, idx) => (
                   <button
@@ -134,7 +134,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-3 gap-2 text-center text-[14.5px] sm:text-[15px] font-semibold">
+              <div className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)_minmax(0,1fr)] sm:grid-cols-3 gap-1.5 sm:gap-2 text-center text-[12.5px] min-[390px]:text-[13.5px] sm:text-[15px] font-semibold">
                 {scraperAssets.map((asset, idx) => {
                   const isActive = activeScraperIdx === idx;
                   return (
@@ -142,7 +142,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
                       key={asset}
                       type="button"
                       onClick={() => setActiveScraperIdx(idx)}
-                      className={`relative overflow-hidden rounded-[8px] py-1.5 px-1 border transition-[background-color,border-color,color,transform] duration-260 cursor-pointer ${
+                      className={`relative overflow-hidden rounded-[8px] py-1.5 px-1.5 sm:px-1 border transition-[background-color,border-color,color,transform] duration-260 cursor-pointer ${
                         isActive
                           ? 'cos-gradient-bg border-transparent text-white font-bold shadow-xs scale-[1.03]'
                           : 'bg-[#FFFFFF] dark:bg-[#181B21] border-[#E2E8F0] dark:border-white/[0.12] text-[#334155] dark:text-[#CBD5E1]'
@@ -154,7 +154,7 @@ export function CosKeyPillarsSection({ language }: CosKeyPillarsSectionProps) {
                           className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent cos-cover-glint"
                         />
                       )}
-                      <span className="relative z-10">{asset}</span>
+                      <span className="relative z-10 whitespace-nowrap">{asset}</span>
                     </button>
                   );
                 })}
